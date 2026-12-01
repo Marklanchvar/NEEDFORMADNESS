@@ -164,6 +164,21 @@ public class ContO
     	int n8 = 0;
     	boolean b3 = false;
     	int n9 = 0;
+    	
+    	boolean isFlip11 = false;
+    	boolean isFlip12 = false;
+    	boolean isFlip13 = false;
+    	boolean isDark14 = false;
+    	boolean isDark15 = false;
+    	boolean isOutline10 = false;
+    	boolean isShade9 = false;
+    	boolean isShade8 = false;
+    	boolean isShade7 = false;
+    	boolean isShade6 = false;
+    	boolean isShade5 = false;
+    	boolean isShade4 = false;
+    	boolean isElectric = false;
+    	
     	try {
     		final DataInputStream dataInputStream = new DataInputStream(new ByteArrayInputStream(buf));
     		String line;
@@ -180,6 +195,21 @@ public class ContO
     					if (n9 == 0) {
     						b3 = false;
     					}
+    					
+    					isFlip11 = false;
+    					isFlip12 = false;
+    					isFlip13 = false;
+    					isDark14 = false;
+    					isDark15 = false;
+    					isOutline10 = false;
+    					isShade9 = false;
+    					isShade8 = false;
+    					isShade7 = false;
+    					isShade6 = false;
+    					isShade5 = false;
+    					isShade4 = false;
+    					isElectric = false;
+    					
     				}
     				if (n != 0) {
     					if (string.startsWith("gr(")) {
@@ -213,6 +243,47 @@ public class ContO
     					if (string.startsWith("noOutline")) {
     						b3 = true;
     					}
+    					
+    					if (string.startsWith("flip11")) {
+    						isFlip11 = true;
+    					}
+    					if (string.startsWith("flip12")) {
+    						isFlip12 = true;
+    					}
+    					if (string.startsWith("flip13")) {
+    						isFlip13 = true;
+    					}
+    					if (string.startsWith("dark14")) {
+    						isDark14 = true;
+    					}
+    					if (string.startsWith("dark15")) {
+    						isDark15 = true;
+    					}
+    					if (string.startsWith("outline10")) {
+    						isOutline10 = true;
+    					}
+    					if (string.startsWith("shade9")) {
+    						isShade9 = true;
+    					}
+    					if (string.startsWith("shade8")) {
+    						isShade8 = true;
+    					}
+    					if (string.startsWith("shade7")) {
+    						isShade7 = true;
+    					}
+    					if (string.startsWith("shade6")) {
+    						isShade6 = true;
+    					}
+    					if (string.startsWith("shade5")) {
+    						isShade5 = true;
+    					}
+    					if (string.startsWith("shade4")) {
+    						isShade4 = true;
+    					}
+    					if (string.startsWith("electric")) {
+    						isElectric = true;
+    					}
+    					
     					if (string.startsWith("p(")) {
     						array3[n3] = (int)(this.getvalue("p", string, 0) * n4 * n5 * array2[0]);
     						array4[n3] = (int)(this.getvalue("p", string, 1) * n4 * array2[1]);
@@ -226,6 +297,21 @@ public class ContO
     				}
     				if (string.startsWith("</p>")) {
     					this.p[this.npl] = new Plane(this.m, this.t, array3, array5, array4, n3, array6, n8, getvalue, getvalue2, 0, 0, 0, this.disline, 0, b, n7, b3);
+    					
+    					this.p[this.npl].isFlip11 = isFlip11 || getvalue == -11;
+    					this.p[this.npl].isFlip12 = isFlip12 || getvalue == -12;
+    					this.p[this.npl].isFlip13 = isFlip13 || getvalue == -13;
+    					this.p[this.npl].isDark14 = isDark14 || getvalue == -14;
+    					this.p[this.npl].isDark15 = isDark15 || getvalue == -15;
+    					this.p[this.npl].isOutline10 = isOutline10 || getvalue == -10;
+    					this.p[this.npl].isShade9 = isShade9 || getvalue == -9;
+    					this.p[this.npl].isShade8 = isShade8 || getvalue == -8;
+    					this.p[this.npl].isShade7 = isShade7 || getvalue == -7;
+    					this.p[this.npl].isShade6 = isShade6 || getvalue == -6;
+    					this.p[this.npl].isShade5 = isShade5 || getvalue == -5;
+    					this.p[this.npl].isShade4 = isShade4 || getvalue == -4;
+    					this.p[this.npl].isElectric = isElectric || getvalue == -18;
+    					
     					if (array6[0] == this.fcol[0] && array6[1] == this.fcol[1] && array6[2] == this.fcol[2] && n8 == 0) {
     						this.p[this.npl].colnum = 1;
     					}
@@ -474,11 +560,27 @@ public class ContO
         this.wrad = contO.wrad;
         this.sprkat = contO.sprkat;
         this.p = new Plane[contO.npl];
+        
         for (int i = 0; i < this.npl; ++i) {
-            if (contO.p[i].master == 1) {
-                contO.p[i].n = 20;
-            }
-            this.p[i] = new Plane(this.m, this.t, contO.p[i].ox, contO.p[i].oz, contO.p[i].oy, contO.p[i].n, contO.p[i].oc, contO.p[i].glass, contO.p[i].gr, contO.p[i].fs, contO.p[i].wx, contO.p[i].wy, contO.p[i].wz, contO.disline, contO.p[i].bfase, contO.p[i].road, contO.p[i].light, contO.p[i].solo);
+        	if (contO.p[i].master == 1) {
+        		contO.p[i].n = 20;
+        	}
+        	this.p[i] = new Plane(this.m, this.t, contO.p[i].ox, contO.p[i].oz, contO.p[i].oy, contO.p[i].n, contO.p[i].oc, contO.p[i].glass, contO.p[i].gr, contO.p[i].fs, contO.p[i].wx, contO.p[i].wy, contO.p[i].wz, contO.disline, contO.p[i].bfase, contO.p[i].road, contO.p[i].light, contO.p[i].solo);
+
+        	this.p[i].isFlip11 = contO.p[i].isFlip11;
+        	this.p[i].isFlip12 = contO.p[i].isFlip12;
+        	this.p[i].isFlip13 = contO.p[i].isFlip13;
+        	this.p[i].isDark14 = contO.p[i].isDark14;
+        	this.p[i].isDark15 = contO.p[i].isDark15;
+        	this.p[i].isOutline10 = contO.p[i].isOutline10;
+        	this.p[i].isShade9 = contO.p[i].isShade9;
+        	this.p[i].isShade8 = contO.p[i].isShade8;
+        	this.p[i].isShade7 = contO.p[i].isShade7;
+        	this.p[i].isShade6 = contO.p[i].isShade6;
+        	this.p[i].isShade5 = contO.p[i].isShade5;
+        	this.p[i].isShade4 = contO.p[i].isShade4;
+        	this.p[i].isElectric = contO.p[i].isElectric;
+
         }
         this.x = x2;
         this.y = y2;

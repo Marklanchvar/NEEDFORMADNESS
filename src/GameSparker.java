@@ -948,13 +948,13 @@ public class GameSparker extends Applet implements Runnable
             boolean isGaming = (xtGraphics.fase == 0 || xtGraphics.fase == -1 || xtGraphics.fase == -3);
             if (isGaming && !startFrame) {
             	startFrame = !startFrame;
-            	actat = 350;
+            	actat = 470;
             } else if (!isGaming && startFrame) {
             	startFrame = !startFrame;
             	actat = 350;
             }
             	if (nfr == 10) {
-            		if (endTime - lastTime < (isGaming ? 400 : 400)) {
+            		if (endTime - lastTime < (isGaming ? 500 : 400)) {
             			actat++;
             		}
             		else {

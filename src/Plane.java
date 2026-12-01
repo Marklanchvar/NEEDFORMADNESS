@@ -51,6 +51,20 @@ public class Plane
 	int pb;
 	int flx;
 	int colnum;
+	
+	boolean isFlip11;
+	boolean isFlip12;
+	boolean isFlip13;
+	boolean isDark14;
+	boolean isDark15;
+	boolean isOutline10;
+	boolean isShade9;
+	boolean isShade8;
+	boolean isShade7;
+	boolean isShade6;
+	boolean isShade5;
+	boolean isShade4;
+	boolean isElectric;
 
 	private int cachedRgb = -1;
 	private Color cachedColor;
@@ -65,6 +79,19 @@ public class Plane
 	}
 
 	public Plane(final Medium m, final Trackers t, final float[] planeX, final float[] planeY, final float[] planeZ, final int n, final int[] color, final int glass, final int gr, final int fs, final float wx2, final float wy2, final float wz2, final int disline, final int bfase, final boolean road, final int light, final boolean solo) {
+		this.isFlip11 = false;
+		this.isFlip12 = false;
+		this.isFlip13 = false;
+		this.isDark14 = false;
+		this.isDark15 = false;
+		this.isOutline10 = false;
+		this.isShade9 = false;
+		this.isShade8 = false;
+		this.isShade7 = false;
+		this.isShade6 = false;
+		this.isShade5 = false;
+		this.isShade4 = false;
+		this.isElectric = false;
 		this.c = new int[3];
 		this.oc = new int[3];
 		this.hsb = new float[3];
@@ -273,7 +300,7 @@ public class Plane
 				plane3DZ[i] = this.oy[i] + objectY;
 				plane3DY[i] = this.oz[i] + objectZ;
 			}
-			if ((this.gr == -11 || this.gr == -12 || this.gr == -13) && this.m.lastmaf == 1) {
+			if ((this.isFlip11 || this.isFlip12 || this.isFlip13) && this.m.lastmaf == 1) {
 				for (int j = 0; j < this.n; ++j) {
 					plane3DX[j] = -this.ox[j] + objectX;
 					plane3DZ[j] = this.oy[j] + objectY;
@@ -788,16 +815,16 @@ public class Plane
 			if (this.fs == 22 && this.av < 11200) {
 				this.m.lastmaf = lastmaf;
 			}
-			if (this.gr == -13 && (!this.m.lastcheck || apparentSize != -1)) {
+			if (this.isFlip13 && (!this.m.lastcheck || apparentSize != -1)) {
 				fillVisible = 0;
 			}
 			if (this.master == 2 && this.av > 3000 && !this.m.crs) {
 				fillVisible = 0;
 			}
-			if ((this.gr == -14 || this.gr == -15 || this.gr == -12) && (this.av > 11000 || b4 || lastmaf == -111) && !this.m.trk) {
+			if ((this.isDark14 || this.isDark15 || this.isFlip12) && (this.av > 11000 || b4 || lastmaf == -111) && !this.m.trk) {
 				fillVisible = 0;
 			}
-			if (this.gr == -11 && this.av > 11000 && !this.m.trk) {
+			if (this.isFlip11 && this.av > 11000 && !this.m.trk) {
 				fillVisible = 0;
 			}
 			if (this.glass == 2 && (this.m.trk || this.av > 6700)) {
@@ -826,19 +853,19 @@ public class Plane
 				if (n66 < 0.37F) {
 					n66 = 0.37F;
 				}
-				if (this.gr == -9) {
+				if (this.isShade9) {
 					n66 = 0.7f;
 				}
-				if (this.gr == -4) {
+				if (this.isShade4) {
 					n66 = 0.74f;
 				}
-				if (this.gr != -7 && !this.m.trk && b4) {
+				if (!this.isShade7 && !this.m.trk && b4) {
 					n66 = 0.32f;
 				}
-				if (this.gr == -8 || this.gr == -14 || this.gr == -15) {
+				if (this.isShade8 || this.isDark14 || this.isDark15) {
 					n66 = 1.0f;
 				}
-				if (this.gr == -11 || this.gr == -12) {
+				if (this.isFlip11 || this.isFlip12) {
 					n66 = 0.6f;
 					if (apparentSize == -1) {
 						if (this.m.cpflik || (this.m.nochekflk && !this.m.lastcheck)) {
@@ -849,7 +876,7 @@ public class Plane
 						}
 					}
 				}
-				if (this.gr == -13 && apparentSize == -1) {
+				if (this.isFlip13 && apparentSize == -1) {
 					if (this.m.cpflik) {
 						n66 = 0.0f;
 					}
@@ -857,10 +884,10 @@ public class Plane
 						n66 = 0.76f;
 					}
 				}
-				if (this.gr == -6) {
+				if (this.isShade6) {
 					n66 = 0.62f;
 				}
-				if (this.gr == -5) {
+				if (this.isShade5) {
 					n66 = 0.55f;
 				}
 			}
@@ -881,7 +908,7 @@ public class Plane
 			int red = color.getRed();
 			int green = color.getGreen();
 			int blue = color.getBlue();
-			if (this.m.lightson && (this.light != 0 || ((this.gr == -11 || this.gr == -12) && apparentSize == -1))) {
+			if (this.m.lightson && (this.light != 0 || ((this.isFlip11 || this.isFlip12) && apparentSize == -1))) {
 				red = this.oc[0];
 				if (red > 255) {
 					red = 255;
@@ -1025,7 +1052,7 @@ public class Plane
 				doStroke = true;
 			}
 
-			if (this.gr == -10) {
+			if (this.isOutline10) {
 				if (!this.m.trk) {
 					strokeR = this.c[0];
 					strokeG = this.c[1];
@@ -1080,7 +1107,7 @@ public class Plane
 				}
 			}
 
-			if (this.gr == -18 && !this.m.trk) {
+			if (this.isElectric && !this.m.trk) {
 				strokeR = this.c[0];
 				strokeG = this.c[1];
 				strokeB = this.c[2];
