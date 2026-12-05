@@ -328,7 +328,7 @@ public class GameSparker extends Applet implements Runnable
             	//xtGraphics.trackbg(true);
             	medium.d(this.rd);
                 if (checkPoints.stage != -3) {
-                    medium.aroundtrack(checkPoints);
+                    medium.aroundtrack(checkPoints, 400);
                     if (medium.hit == 5000 && this.mvect < 40) {
                         ++this.mvect;
                     }
@@ -460,7 +460,7 @@ public class GameSparker extends Applet implements Runnable
                 else {
                     if (xtGraphics.starcnt == 130) {
                         medium.adv = 1900;
-                        medium.zy = 40;
+                        Medium.zy = 40;
                         medium.vxz = 70;
                         this.rd.setColor(Color.WHITE);
                         this.rd.fillRect(0, 0, 800, 450);
@@ -479,11 +479,11 @@ public class GameSparker extends Applet implements Runnable
                                 this.shaka = 25;
                             }
                         }
-                        this.mvect = 65 + Math.abs(this.lmxz - medium.xz) / 5 * 100;
+                        this.mvect = 65 + Math.abs(this.lmxz - Medium.xz) / 5 * 100;
                         if (this.mvect > 90) {
                             this.mvect = 90;
                         }
-                        this.lmxz = medium.xz;
+                        this.lmxz = Medium.xz;
                     }
                     if (this.view == 3) {
                         medium.around(array2[0], false);
@@ -491,11 +491,11 @@ public class GameSparker extends Applet implements Runnable
                     }
                     if (this.view == 4) {
                         medium.watch(array2[0], array3[0].mxz);
-                        this.mvect = 65 + Math.abs(this.lmxz - medium.xz) / 5 * 100;
+                        this.mvect = 65 + Math.abs(this.lmxz - Medium.xz) / 5 * 100;
                         if (this.mvect > 90) {
                             this.mvect = 90;
                         }
-                        this.lmxz = medium.xz;
+                        this.lmxz = Medium.xz;
                     }
                     xtGraphics.stat(array3[0], array2[0], checkPoints, this.u[0], false);
                 }
@@ -1224,14 +1224,14 @@ public class GameSparker extends Applet implements Runnable
                     medium.mgen = this.getint("mountains", string, 0);
                 }
                 if (string.startsWith("set")) {
-                    int getint5 = this.getint("set", string, 0);
+                    int contIDX5 = this.getint("set", string, 0);
                     boolean b = true;
-                    if (getint5 >= 65 && getint5 <= 75 && checkPoints.notb) {
+                    if (contIDX5 >= carModels.length + 49 && contIDX5 <= carModels.length + 69 && checkPoints.notb) {
                         b = false;
                     }
                     if (b) {
-                        getint5 += 6;
-                        array[this.nob] = new ContO(array2[getint5], this.getint("set", string, 1), medium.ground - array2[getint5].grat, this.getint("set", string, 2), this.getint("set", string, 3));
+                        contIDX5 += carModels.length - 10;
+                        array[this.nob] = new ContO(array2[contIDX5], this.getint("set", string, 1), medium.ground - array2[contIDX5].grat, this.getint("set", string, 2), this.getint("set", string, 3));
                         if (string.indexOf(")p") != -1) {
                             checkPoints.x[checkPoints.n] = this.getint("set", string, 1);
                             checkPoints.z[checkPoints.n] = this.getint("set", string, 2);
@@ -1259,13 +1259,13 @@ public class GameSparker extends Applet implements Runnable
                     }
                 }
                 if (string.startsWith("chk")) {
-                    int getint6 = this.getint("chk", string, 0);
-                    getint6 += 6;
-                    float getint7 = medium.ground - array2[getint6].grat;
-                    if (getint6 == 70) {
+                    int contIDX6 = this.getint("chk", string, 0);
+                    contIDX6 += carModels.length - 10;
+                    float getint7 = medium.ground - array2[contIDX6].grat;
+                    if (contIDX6 == carModels.length + 54) {
                         getint7 = this.getint("chk", string, 4);
                     }
-                    array[this.nob] = new ContO(array2[getint6], this.getint("chk", string, 1), getint7, this.getint("chk", string, 2), this.getint("chk", string, 3));
+                    array[this.nob] = new ContO(array2[contIDX6], this.getint("chk", string, 1), getint7, this.getint("chk", string, 2), this.getint("chk", string, 3));
                     checkPoints.x[checkPoints.n] = this.getint("chk", string, 1);
                     checkPoints.z[checkPoints.n] = this.getint("chk", string, 2);
                     checkPoints.y[checkPoints.n] = getint7;
@@ -1284,9 +1284,9 @@ public class GameSparker extends Applet implements Runnable
                     this.notb = this.nob;
                 }
                 if (string.startsWith("fix")) {
-                    int getint8 = this.getint("fix", string, 0);
-                    getint8 += 6;
-                    array[this.nob] = new ContO(array2[getint8], this.getint("fix", string, 1), this.getint("fix", string, 3), this.getint("fix", string, 2), this.getint("fix", string, 4));
+                    int contIDX8 = this.getint("fix", string, 0);
+                    contIDX8 += carModels.length - 10;
+                    array[this.nob] = new ContO(array2[contIDX8], this.getint("fix", string, 1), this.getint("fix", string, 3), this.getint("fix", string, 2), this.getint("fix", string, 4));
                     checkPoints.fx[checkPoints.fn] = this.getint("fix", string, 1);
                     checkPoints.fz[checkPoints.fn] = this.getint("fix", string, 2);
                     checkPoints.fy[checkPoints.fn] = this.getint("fix", string, 3);
@@ -1336,7 +1336,7 @@ public class GameSparker extends Applet implements Runnable
                     final int n2 = getint = this.getint("maxr", string, 1);
                     final int getint10 = this.getint("maxr", string, 2);
                     for (int k = 0; k < getint9; ++k) {
-                        array[this.nob] = new ContO(array2[45], n2, medium.ground - array2[45].grat, k * 4800 + getint10, 0);
+                        array[this.nob] = new ContO(array2[carModels.length + 29], n2, medium.ground - array2[45].grat, k * 4800 + getint10, 0);
                         ++this.nob;
                     }
                     trackers.y[trackers.nt] = -5000;
@@ -1361,7 +1361,7 @@ public class GameSparker extends Applet implements Runnable
                     final int n3 = getint2 = this.getint("maxl", string, 1);
                     final int getint12 = this.getint("maxl", string, 2);
                     for (int l = 0; l < getint11; ++l) {
-                        array[this.nob] = new ContO(array2[45], n3, medium.ground - array2[45].grat, l * 4800 + getint12, 180);
+                        array[this.nob] = new ContO(array2[carModels.length + 29], n3, medium.ground - array2[45].grat, l * 4800 + getint12, 180);
                         ++this.nob;
                     }
                     trackers.y[trackers.nt] = -5000;
@@ -1386,7 +1386,7 @@ public class GameSparker extends Applet implements Runnable
                     final int n4 = getint3 = this.getint("maxt", string, 1);
                     final int getint14 = this.getint("maxt", string, 2);
                     for (int n5 = 0; n5 < getint13; ++n5) {
-                        array[this.nob] = new ContO(array2[45], n5 * 4800 + getint14, medium.ground - array2[45].grat, n4, 90);
+                        array[this.nob] = new ContO(array2[carModels.length + 29], n5 * 4800 + getint14, medium.ground - array2[45].grat, n4, 90);
                         ++this.nob;
                     }
                     trackers.y[trackers.nt] = -5000;
@@ -1411,7 +1411,7 @@ public class GameSparker extends Applet implements Runnable
                     final int n6 = getint4 = this.getint("maxb", string, 1);
                     final int getint16 = this.getint("maxb", string, 2);
                     for (int n7 = 0; n7 < getint15; ++n7) {
-                        array[this.nob] = new ContO(array2[45], n7 * 4800 + getint16, medium.ground - array2[45].grat, n6, -90);
+                        array[this.nob] = new ContO(array2[carModels.length + 29], n7 * 4800 + getint16, medium.ground - array2[45].grat, n6, -90);
                         ++this.nob;
                     }
                     trackers.y[trackers.nt] = -5000;
@@ -1456,7 +1456,7 @@ public class GameSparker extends Applet implements Runnable
             else {
                 medium.lightn = -1;
             }
-                medium.nochekflk = false;
+                medium.nochekflk = true;
             for (int n8 = 0; n8 < xtGraphics.nplayers; ++n8) {
                 this.u[n8].reset(checkPoints, xtGraphics.sc[n8]);
             }
@@ -1484,11 +1484,7 @@ public class GameSparker extends Applet implements Runnable
                 medium.crs = false;
                 xtGraphics.fase = 5;
             }
-                int stage = checkPoints.stage;
-                if (stage > 32) {
-                    stage -= 32;
-                }
-                xtGraphics.asay = "Stage " + stage + ":  " + checkPoints.name + " ";
+                xtGraphics.asay = "Stage " + checkPoints.stage + ":  " + checkPoints.name + " ";
             record.reset(array);
         }
         else if (xtGraphics.fase == 2) {

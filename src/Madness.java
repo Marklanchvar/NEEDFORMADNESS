@@ -69,8 +69,8 @@ public class Madness extends Panel
         });
         Madness.frame.add("Center", Madness.applet);
         Madness.frame.setVisible(true);
-        Madness.frame.setMinimumSize(new Dimension(800, 450));
-        Madness.frame.setSize(800, 450);
+        Madness.frame.setMinimumSize(new Dimension(800, 500));
+        Madness.frame.setSize(800, 500);
         Madness.frame.setExtendedState(6);
         Madness.applet.init();
         Madness.applet.start();

@@ -1407,17 +1407,12 @@ public class xtGraphics extends Panel implements Runnable
     
     public void inishstageselect(final CheckPoints checkPoints) {
     	Medium.cy = 225;
-        if (checkPoints.stage > 32) {
-            checkPoints.stage = (int)(Math.random() * 32.0) + 1;
-        }
-        {
             if (this.unlocked != 32 || this.justwon) {
                 checkPoints.stage = this.unlocked;
             }
             else if (this.winner) {
-                checkPoints.stage = (int)(Math.random() * 32.0);
+                checkPoints.stage = (int)(Math.random() * 31.0);
             }
-        }
         this.fase = 2;
     }
     
@@ -1480,10 +1475,10 @@ public class xtGraphics extends Panel implements Runnable
     		this.rd.setFont(new Font("SansSerif", 1, 13));
     		this.ftm = this.rd.getFontMetrics();
     		if (checkPoints.stage != 32) {
-    			this.drawcs(80, "Stage " + checkPoints.stage + "  >", 255, 128, 0, 3);
+    			this.drawcs(80, "Stage " + checkPoints.stage, 255, 128, 0, 3);
     		}
     		else {
-    			this.drawcs(80, "The End  >", 255, 128, 0, 3);
+    			this.drawcs(80, "Final Stage", 255, 128, 0, 3);
     		}
     		aflk = !aflk;
     		if (this.aflk) {
@@ -1897,10 +1892,10 @@ public class xtGraphics extends Panel implements Runnable
         if (control.handb || control.enter) {
             this.m.trk = false;
             this.m.crs = false;
-            this.m.ih = 0;
-            this.m.iw = 0;
-            this.m.h = 450;
-            this.m.w = 800;
+            Medium.ih = 0;
+            Medium.iw = 0;
+            Medium.h = 450;
+            Medium.w = 800;
             Medium.focus_point = 400;
             Medium.cx = 400;
             Medium.cy = 225;
@@ -2228,11 +2223,11 @@ public class xtGraphics extends Panel implements Runnable
         Medium.cx = 200;
         Medium.cy = 300;
         Medium.cz = 50;
-        this.m.xz = 0;
-        this.m.zy = 10;
-        this.m.x = array[menuCar].x - Medium.cx;
-        this.m.y = array[menuCar].y - Medium.cy - Utils.sin(m.zy) * (array[menuCar].maxR + 400) + array[menuCar].grat;
-        this.m.z = array[menuCar].z - Medium.cz - Utils.cos(m.zy) * (array[menuCar].maxR + 400);
+        Medium.xz = 0;
+        Medium.zy = 10;
+        Medium.x = array[menuCar].x - Medium.cx;
+        Medium.y = array[menuCar].y - Medium.cy - Utils.sin(Medium.zy) * (array[menuCar].maxR + 400) + array[menuCar].grat;
+        Medium.z = array[menuCar].z - Medium.cz - Utils.cos(Medium.zy) * (array[menuCar].maxR + 400);
         this.m.ground = 0;
         this.m.d(this.rd);
         array[menuCar].d(this.rd);
@@ -2534,19 +2529,19 @@ public class xtGraphics extends Panel implements Runnable
         this.mouson = -1;
         this.m.trk = false;
         this.m.crs = true;
-        this.m.ih = 0;
-        this.m.iw = 0;
-        this.m.h = 450;
-        this.m.w = 800;
+        Medium.ih = 0;
+        Medium.iw = 0;
+        Medium.h = 450;
+        Medium.w = 800;
         Medium.focus_point = 400;
         Medium.cx = 400;
         Medium.cy = 225;
         Medium.cz = 50;
-        this.m.x = 0;
-        this.m.y = 0;
-        this.m.z = 0;
-        this.m.xz = 0;
-        this.m.zy = 0;
+        Medium.x = 0;
+        Medium.y = 0;
+        Medium.z = 0;
+        Medium.xz = 0;
+        Medium.zy = 0;
     }
     
     public void carselect(final Control control, final ContO[] array, final Mad mad, final int mouseX, final int mouseY, final boolean mouseHold) {
@@ -2558,14 +2553,13 @@ public class xtGraphics extends Panel implements Runnable
         
         this.m.trk = false;
         this.m.crs = true;
-        Medium.focus_point = 400;
         Medium.cx = 400;
         Medium.cy = 250;
-        this.m.zy = 20;
-        this.m.x = -Medium.cx;
-        this.m.y = -Medium.cy - Utils.sin(m.zy) * (array[this.sc[0]].maxR + 500);
-        this.m.z = -Medium.cz - Utils.cos(m.zy) * (array[this.sc[0]].maxR + 500);
-        this.m.ground = -m.y;
+        Medium.zy = 20;
+        Medium.x = -Medium.cx;
+        Medium.y = -Medium.cy - Utils.sin(Medium.zy) * (array[this.sc[0]].maxR + 500);
+        Medium.z = -Medium.cz - Utils.cos(Medium.zy) * (array[this.sc[0]].maxR + 500);
+        this.m.ground = -Medium.y;
 
 		array[this.sc[0]].x = 0;
 		array[this.sc[0]].z = 0;
@@ -3014,11 +3008,11 @@ public class xtGraphics extends Panel implements Runnable
                     this.rd.fillRect(570, 211, 4, 125);
                     array[n4].y = y;
                     this.m.crs = true;
-                    this.m.x = -400;
-                    this.m.y = 0;
-                    this.m.z = -50;
-                    this.m.xz = 0;
-                    this.m.zy = 0;
+                    Medium.x = -400;
+                    Medium.y = 0;
+                    Medium.z = -50;
+                    Medium.xz = 0;
+                    Medium.zy = 0;
                     this.m.ground = 2470;
                     array[n4].z = 1000;
                     array[n4].x = 0;
@@ -4557,7 +4551,7 @@ public class xtGraphics extends Panel implements Runnable
         }
 
         float k;
-        for (k = n7 + this.m.xz; k < 0; k += 360) {}
+        for (k = n7 + Medium.xz; k < 0; k += 360) {}
         while (k > 180) {
             k -= 360;
         }

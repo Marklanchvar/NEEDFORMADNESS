@@ -318,8 +318,8 @@ public class Plane
 				Utils.rot(plane3DX, plane3DZ, objectX, objectY, xy, this.n);
 				Utils.rot(plane3DZ, plane3DY, objectY, objectZ, zy, this.n);
 				Utils.rot(plane3DX, plane3DY, objectX, objectZ, xz, this.n);
-				Utils.rot(plane3DX, plane3DY, Medium.cx, Medium.cz, this.m.xz, this.n);
-				Utils.rot(plane3DZ, plane3DY, Medium.cy, Medium.cz, this.m.zy, this.n);
+				Utils.rot(plane3DX, plane3DY, Medium.cx, Medium.cz, Medium.xz, this.n);
+				Utils.rot(plane3DZ, plane3DY, Medium.cy, Medium.cz, Medium.zy, this.n);
 				final int[] spazX = new int[this.n];
 				final int[] spazY = new int[this.n];
 				for (int l = 0; l < this.n; ++l) {
@@ -416,8 +416,8 @@ public class Plane
 				Utils.rot(plane3DX, plane3DZ, objectX, objectY, xy, 3);
 				Utils.rot(plane3DZ, plane3DY, objectY, objectZ, zy, 3);
 				Utils.rot(plane3DX, plane3DY, objectX, objectZ, xz, 3);
-				Utils.rot(plane3DX, plane3DY, Medium.cx, Medium.cz, this.m.xz, 3);
-				Utils.rot(plane3DZ, plane3DY, Medium.cy, Medium.cz, this.m.zy, 3);
+				Utils.rot(plane3DX, plane3DY, Medium.cx, Medium.cz, Medium.xz, 3);
+				Utils.rot(plane3DZ, plane3DY, Medium.cy, Medium.cz, Medium.zy, 3);
 				for (int n19 = 0; n19 < 3; ++n19) {
 					array6[n19] = Utils.xs(plane3DX[n19], plane3DY[n19]);
 					array7[n19] = Utils.ys(plane3DZ[n19], plane3DY[n19]);
@@ -481,8 +481,8 @@ public class Plane
 				Utils.rot(plane3DX, plane3DZ, objectX, objectY, xy, 3);
 				Utils.rot(plane3DZ, plane3DY, objectY, objectZ, zy, 3);
 				Utils.rot(plane3DX, plane3DY, objectX, objectZ, xz, 3);
-				Utils.rot(plane3DX, plane3DY, Medium.cx, Medium.cz, this.m.xz, 3);
-				Utils.rot(plane3DZ, plane3DY, Medium.cy, Medium.cz, this.m.zy, 3);
+				Utils.rot(plane3DX, plane3DY, Medium.cx, Medium.cz, Medium.xz, 3);
+				Utils.rot(plane3DZ, plane3DY, Medium.cy, Medium.cz, Medium.zy, 3);
 				for (int n24 = 0; n24 < 3; ++n24) {
 					array6[n24] = Utils.xs(plane3DX[n24], plane3DY[n24]);
 					array7[n24] = Utils.ys(plane3DZ[n24], plane3DY[n24]);
@@ -609,8 +609,8 @@ public class Plane
 			if (chipZ[0] > this.m.ground) {
 				this.chip = 19;
 			}
-			Utils.rot(chipX, chipY, Medium.cx, Medium.cz, this.m.xz, 3);
-			Utils.rot(chipZ, chipY, Medium.cy, Medium.cz, this.m.zy, 3);
+			Utils.rot(chipX, chipY, Medium.cx, Medium.cz, Medium.xz, 3);
+			Utils.rot(chipZ, chipY, Medium.cy, Medium.cz, Medium.zy, 3);
 			final int[] chipScrnX = new int[3];
 			final int[] chipScrnY = new int[3];
 			for (int n32 = 0; n32 < 3; ++n32) {
@@ -652,7 +652,7 @@ public class Plane
 			}
 			this.projf /= 3.0f;
 		}
-		Utils.rot(plane3DX, plane3DY, Medium.cx, Medium.cz, this.m.xz, this.n);
+		Utils.rot(plane3DX, plane3DY, Medium.cx, Medium.cz, Medium.xz, this.n);
 		boolean b4 = false;
 		final int[] array24 = new int[this.n];
 		final int[] array25 = new int[this.n];
@@ -692,7 +692,7 @@ public class Plane
 				b4 = false;
 			}
 		}
-		Utils.rot(plane3DZ, plane3DY, Medium.cy, Medium.cz, this.m.zy, this.n);
+		Utils.rot(plane3DZ, plane3DY, Medium.cy, Medium.cz, Medium.zy, this.n);
 
 		av = 0;
 		for (int n62 = 0; n62 < this.n; ++n62) {
@@ -709,16 +709,16 @@ public class Plane
 		for (int n51 = 0; n51 < this.n; ++n51) {
 			polygon2DX[n51] = Utils.xs(plane3DX[n51], plane3DY[n51]);
 			polygon2DY[n51] = Utils.ys(plane3DZ[n51], plane3DY[n51]);
-			if (polygon2DY[n51] < this.m.ih || plane3DY[n51] < 0) {
+			if (polygon2DY[n51] < Medium.ih || plane3DY[n51] < Medium.cz) {
 				++pointsOut;
 			}
-			if (polygon2DY[n51] > this.m.h || plane3DY[n51] < 0) {
+			if (polygon2DY[n51] > Medium.h || plane3DY[n51] < Medium.cz) {
 				++pointsOut;
 			}
-			if (polygon2DX[n51] < this.m.iw || plane3DY[n51] < 0) {
+			if (polygon2DX[n51] < Medium.iw || plane3DY[n51] < Medium.cz) {
 				++pointsOut;
 			}
-			if (polygon2DX[n51] > this.m.w || plane3DY[n51] < 0) {
+			if (polygon2DX[n51] > Medium.w || plane3DY[n51] < Medium.cz) {
 				++pointsOut;
 			}
 			if (plane3DY[n51] < 0) {
@@ -1169,14 +1169,14 @@ public class Plane
 			}
 			final float midX = accumX / this.n;
 			final float midZ = accumZ / this.n;
-			int ncx = (int) ((midX - this.t.sx + this.m.x) / 3000);
+			int ncx = (int) ((midX - this.t.sx + Medium.x) / 3000);
 			if (ncx > this.t.ncx) {
 				ncx = this.t.ncx;
 			}
 			if (ncx < 0) {
 				ncx = 0;
 			}
-			int ncz = (int) ((midZ - this.t.sz + this.m.z) / 3000);
+			int ncz = (int) ((midZ - this.t.sz + Medium.z) / 3000);
 			if (ncz > this.t.ncz) {
 				ncz = this.t.ncz;
 			}
@@ -1186,17 +1186,17 @@ public class Plane
 			for (int n18 = this.t.sect[ncx][ncz].length - 1; n18 >= 0; --n18) {
 				final int n19 = this.t.sect[ncx][ncz][n18];
 				int n20 = 0;
-				if (Math.abs(this.t.zy[n19]) != 90 && Math.abs(this.t.xy[n19]) != 90 && Math.abs(midX - (this.t.x[n19] - this.m.x)) < this.t.radx[n19] && Math.abs(midZ - (this.t.z[n19] - this.m.z)) < this.t.radz[n19] && !this.t.decor[n19]) {
+				if (Math.abs(this.t.zy[n19]) != 90 && Math.abs(this.t.xy[n19]) != 90 && Math.abs(midX - (this.t.x[n19] - Medium.x)) < this.t.radx[n19] && Math.abs(midZ - (this.t.z[n19] - Medium.z)) < this.t.radz[n19] && !this.t.decor[n19]) {
 					++n20;
 				}
 				if (n20 != 0) {
 					for (int n21 = 0; n21 < this.n; ++n21) {
-						shadow3DZ[n21] = this.t.y[n19] - this.m.y;
+						shadow3DZ[n21] = this.t.y[n19] - Medium.y;
 						if (this.t.zy[n19] != 0) {
-							shadow3DZ[n21] += ((shadow3DY[n21] - (this.t.z[n19] - this.m.z - this.t.radz[n19])) * Utils.sin(this.t.zy[n19]) / Utils.sin(90 - this.t.zy[n19]) - this.t.radz[n19] * Utils.sin(this.t.zy[n19]) / Utils.sin(90 - this.t.zy[n19]));
+							shadow3DZ[n21] += ((shadow3DY[n21] - (this.t.z[n19] - Medium.z - this.t.radz[n19])) * Utils.sin(this.t.zy[n19]) / Utils.sin(90 - this.t.zy[n19]) - this.t.radz[n19] * Utils.sin(this.t.zy[n19]) / Utils.sin(90 - this.t.zy[n19]));
 						}
 						if (this.t.xy[n19] != 0) {
-							shadow3DZ[n21] += ((shadow3DX[n21] - (this.t.x[n19] - this.m.x - this.t.radx[n19])) * Utils.sin(this.t.xy[n19]) / Utils.sin(90 - this.t.xy[n19]) - this.t.radx[n19] * Utils.sin(this.t.xy[n19]) / Utils.sin(90 - this.t.xy[n19]));
+							shadow3DZ[n21] += ((shadow3DX[n21] - (this.t.x[n19] - Medium.x - this.t.radx[n19])) * Utils.sin(this.t.xy[n19]) / Utils.sin(90 - this.t.xy[n19]) - this.t.radx[n19] * Utils.sin(this.t.xy[n19]) / Utils.sin(90 - this.t.xy[n19]));
 						}
 					}
 					break;
@@ -1214,22 +1214,22 @@ public class Plane
 			}
 		}
 		if (n24 != 0) {
-			Utils.rot(shadow3DX, shadow3DY, Medium.cx, Medium.cz, this.m.xz, this.n);
-			Utils.rot(shadow3DZ, shadow3DY, Medium.cy, Medium.cz, this.m.zy, this.n);
+			Utils.rot(shadow3DX, shadow3DY, Medium.cx, Medium.cz, Medium.xz, this.n);
+			Utils.rot(shadow3DZ, shadow3DY, Medium.cy, Medium.cz, Medium.zy, this.n);
 			int outOfBounds = 0;
 			for (int n31 = 0; n31 < this.n; ++n31) {
 				shadow2DX[n31] = Utils.xs(shadow3DX[n31], shadow3DY[n31]);
 				shadow2DY[n31] = Utils.ys(shadow3DZ[n31], shadow3DY[n31]);
-				if (shadow2DY[n31] < this.m.ih || shadow3DY[n31] < 0) {
+				if (shadow2DY[n31] < Medium.ih || shadow3DY[n31] < Medium.cz) {
 					++outOfBounds;
 				}
-				if (shadow2DY[n31] > this.m.h || shadow3DY[n31] < 0) {
+				if (shadow2DY[n31] > Medium.h || shadow3DY[n31] < Medium.cz) {
 					++outOfBounds;
 				}
-				if (shadow2DX[n31] < this.m.iw || shadow3DY[n31] < 0) {
+				if (shadow2DX[n31] < Medium.iw || shadow3DY[n31] < Medium.cz) {
 					++outOfBounds;
 				}
-				if (shadow2DX[n31] > this.m.w || shadow3DY[n31] < 0) {
+				if (shadow2DX[n31] > Medium.w || shadow3DY[n31] < Medium.cz) {
 					++outOfBounds;
 				}
 			}
@@ -1243,20 +1243,6 @@ public class Plane
 			graphics2D.fillPolygon(shadow2DX, shadow2DY, this.n);
 			graphics2D.setComposite(AlphaComposite.getInstance(3));
 		}
-	}
-
-	public int xs(final float n, float cz) {
-		if (cz < Medium.cz) {
-			cz = Medium.cz;
-		}
-		return (int) ((cz - Medium.focus_point) * (Medium.cx - n) / cz + n);
-	}
-
-	public int ys(final float n, float cz) {
-		if (cz < Medium.cz) {
-			cz = Medium.cz;
-		}
-		return (int) ((cz - Medium.focus_point) * (Medium.cy - n) / cz + n);
 	}
 
 	public void rot(final float[] array, final float[] array2, final float cx, final float cz, final float xz, final int n4) {
