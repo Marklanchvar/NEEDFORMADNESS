@@ -71,6 +71,7 @@ public class Madness extends Panel
         Madness.frame.add("Center", Madness.applet);
         Madness.frame.pack();
         Madness.frame.setMinimumSize(Madness.frame.getSize());
+        Madness.frame.setLocationRelativeTo(null);
         Madness.frame.setVisible(true);
         Madness.applet.init();
         Madness.applet.start();
