@@ -27,6 +27,9 @@ import java.applet.Applet;
 
 public class GameSparker extends Applet implements Runnable
 {
+	final String[] carModels = { "2000tornados", "formula7", "canyenaro", "lescrab", "nimi", "maxrevenge", "leadoxide", "koolkat", "drifter", "policecops", "mustang", "king", "audir8", "masheen", "radicalone", "drmonster" };
+    final String[] trackModels = { "road", "froad", "twister2", "twister1", "turn", "offroad", "bumproad", "offturn", "nroad", "nturn", "roblend", "noblend", "rnblend", "roadend", "offroadend", "hpground", "ramp30", "cramp35", "dramp15", "dhilo15", "slide10", "takeoff", "sramp22", "offbump", "offramp", "sofframp", "halfpipe", "spikes", "rail", "thewall", "checkpoint", "fixpoint", "offcheckpoint", "sideoff", "bsideoff", "uprise", "riseroad", "sroad", "soffroad", "tside", "launchpad", "thenet", "speedramp", "offhill", "slider", "uphill", "roll1", "roll2", "roll3", "roll4", "roll5", "roll6", "opile1", "opile2", "aircheckpoint", "tree1", "tree2", "tree3", "tree4", "tree5", "tree6", "tree7", "tree8", "cac1", "cac2", "cac3" };
+    
     static final float nanoMilli = .0000001F;
 	Graphics2D rd;
     BufferedImage offImage = new BufferedImage(800, 450, 1);
@@ -1495,8 +1498,6 @@ public class GameSparker extends Applet implements Runnable
     }
     
     public void loadbase(final ContO[] array, final Medium medium, final Trackers trackers, final xtGraphics xtGraphics, final boolean b) {
-        final String[] array2 = { "2000tornados", "formula7", "canyenaro", "lescrab", "nimi", "maxrevenge", "leadoxide", "koolkat", "drifter", "policecops", "mustang", "king", "audir8", "masheen", "radicalone", "drmonster" };
-        final String[] array3 = { "road", "froad", "twister2", "twister1", "turn", "offroad", "bumproad", "offturn", "nroad", "nturn", "roblend", "noblend", "rnblend", "roadend", "offroadend", "hpground", "ramp30", "cramp35", "dramp15", "dhilo15", "slide10", "takeoff", "sramp22", "offbump", "offramp", "sofframp", "halfpipe", "spikes", "rail", "thewall", "checkpoint", "fixpoint", "offcheckpoint", "sideoff", "bsideoff", "uprise", "riseroad", "sroad", "soffroad", "tside", "launchpad", "thenet", "speedramp", "offhill", "slider", "uphill", "roll1", "roll2", "roll3", "roll4", "roll5", "roll6", "opile1", "opile2", "aircheckpoint", "tree1", "tree2", "tree3", "tree4", "tree5", "tree6", "tree7", "tree8", "cac1", "cac2", "cac3" };
         int n = 0;
         xtGraphics.dnload += 6;
         try {
@@ -1509,14 +1510,14 @@ public class GameSparker extends Applet implements Runnable
             }
             for (ZipEntry zipEntry = zipInputStream.getNextEntry(); zipEntry != null; zipEntry = zipInputStream.getNextEntry()) {
                 int n2 = 0;
-                for (int i = 0; i < array2.length; ++i) {
-                    if (zipEntry.getName().startsWith(array2[i])) {
+                for (int i = 0; i < carModels.length; ++i) {
+                    if (zipEntry.getName().startsWith(carModels[i])) {
                         n2 = i;
                     }
                 }
-                for (int j = 0; j < array3.length; ++j) {
-                    if (zipEntry.getName().startsWith(array3[j])) {
-                        n2 = j + 16;
+                for (int j = 0; j < trackModels.length; ++j) {
+                    if (zipEntry.getName().startsWith(trackModels[j])) {
+                        n2 = j + carModels.length;
                     }
                 }
                 int k = (int)zipEntry.getSize();
