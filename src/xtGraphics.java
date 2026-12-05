@@ -2757,17 +2757,8 @@ public class xtGraphics extends Panel implements Runnable
             control.enter = false;
         }
         if (b2) {
+            // Custom car slots removed — ignore view-profile path for custom makers
             this.app.mouses = 0;
-            this.onviewpro = true;
-            this.cd.viewname = this.cd.createdby[this.sc[0] - 16];
-            this.m.crs = false;
-            this.fase = 1177;
-            this.sc[0] = this.onmsc;
-            if (this.sc[0] >= 16) {
-                this.sc[0] = 15;
-            }
-            this.osc = this.sc[0];
-            this.flexpix = null;
             control.handb = false;
             control.enter = false;
         }
@@ -3205,12 +3196,8 @@ public class xtGraphics extends Panel implements Runnable
                     n7 = 17.0f;
                 }
 
-                this.sc[j] = (int)(Math.random() * (24.0f + 8.0f * (n / n7)));
-                if (this.sc[j] >= 16) {
-                    final int[] sc = this.sc;
-                    final int n8 = j;
-                    sc[n8] -= 16;
-                }
+                // Only original 16 cars remain (custom slots removed)
+                this.sc[j] = (int)(Math.random() * 16.0f);
 
                 array[j] = true;
                 for (int k = 0; k < 8; ++k) {
@@ -3350,16 +3337,7 @@ public class xtGraphics extends Panel implements Runnable
             }
         }
 
-        {
-            int n18 = 0;
-            for (int n19 = 0; n19 < this.cd.nlcars - 16; ++n19) {
-                if (n18 == 0) {
-                    for (int n20 = 1; n20 < n2; ++n20) {
-                        array[n20] = false;
-                    }
-                }
-            }
-        }
+        // Custom car pool removed — no extra AI cars from nlcars
     }
 }
     public void ctachm(final int mouseX, final int mouseY, final int mouseClick, final Control control) {
