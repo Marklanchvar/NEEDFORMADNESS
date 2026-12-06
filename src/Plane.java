@@ -11,6 +11,9 @@ public class Plane
 	float[] ox;
 	float[] oy;
 	float[] oz;
+	float[] x;
+	float[] y;
+	float[] z;
 	int n;
 	int[] c;
 	int[] oc;
@@ -137,6 +140,9 @@ public class Plane
 		this.ox = new float[this.n];
 		this.oz = new float[this.n];
 		this.oy = new float[this.n];
+		this.x = new float[this.n];
+		this.z = new float[this.n];
+		this.y = new float[this.n];
 		for (int i = 0; i < this.n; ++i) {
 			this.ox[i] = planeX[i];
 			this.oy[i] = planeZ[i];
@@ -282,7 +288,10 @@ public class Plane
 		this.projf /= 3.0f;
 	}
 
-	public void d(final Graphics2D graphics2D, final float objectX, final float objectY, final float objectZ, final float xz, final float xy, final float zy, final float wxz, final float wzy, boolean outlineInvisible, final float apparentSize) {
+	public void d(final Graphics2D graphics2D, final ContO object, boolean outlineInvisible, final float apparentSize) {
+		final float objectX = object.x - Medium.x;
+		final float objectY = object.y - Medium.y;
+		final float objectZ = object.z - Medium.z;
 		if (this.master == 1) {
 			if (this.av > 3000 && !this.m.crs) {
 				this.n = 12;
@@ -291,40 +300,37 @@ public class Plane
 				this.n = 20;
 			}
 		}
-		final float[] plane3DX = new float[this.n];
-		final float[] plane3DY = new float[this.n];
-		final float[] plane3DZ = new float[this.n];
 		if (this.embos == 0) {
 			for (int i = 0; i < this.n; ++i) {
-				plane3DX[i] = this.ox[i] + objectX;
-				plane3DZ[i] = this.oy[i] + objectY;
-				plane3DY[i] = this.oz[i] + objectZ;
+				this.x[i] = this.ox[i] + objectX;
+				this.z[i] = this.oy[i] + objectY;
+				this.y[i] = this.oz[i] + objectZ;
 			}
 			if ((this.isFlip11 || this.isFlip12 || this.isFlip13) && this.m.lastmaf == 1) {
 				for (int j = 0; j < this.n; ++j) {
-					plane3DX[j] = -this.ox[j] + objectX;
-					plane3DZ[j] = this.oy[j] + objectY;
-					plane3DY[j] = -this.oz[j] + objectZ;
+					this.x[j] = -this.ox[j] + objectX;
+					this.z[j] = this.oy[j] + objectY;
+					this.y[j] = -this.oz[j] + objectZ;
 				}
 			}
 		}
 		else {
 			if (this.embos <= 11 && this.m.random() > 0.5 && this.glass != 1) {
 				for (int k = 0; k < this.n; ++k) {
-					plane3DX[k] = (int)(this.ox[k] + objectX + (15.0f - this.m.random() * 30.0f));
-					plane3DZ[k] = (int)(this.oy[k] + objectY + (15.0f - this.m.random() * 30.0f));
-					plane3DY[k] = (int)(this.oz[k] + objectZ + (15.0f - this.m.random() * 30.0f));
+					this.x[k] = (int)(this.ox[k] + objectX + (15.0f - this.m.random() * 30.0f));
+					this.z[k] = (int)(this.oy[k] + objectY + (15.0f - this.m.random() * 30.0f));
+					this.y[k] = (int)(this.oz[k] + objectZ + (15.0f - this.m.random() * 30.0f));
 				}
-				Utils.rot(plane3DX, plane3DZ, objectX, objectY, xy, this.n);
-				Utils.rot(plane3DZ, plane3DY, objectY, objectZ, zy, this.n);
-				Utils.rot(plane3DX, plane3DY, objectX, objectZ, xz, this.n);
-				Utils.rot(plane3DX, plane3DY, Medium.cx, Medium.cz, Medium.xz, this.n);
-				Utils.rot(plane3DZ, plane3DY, Medium.cy, Medium.cz, Medium.zy, this.n);
+				Utils.rot(this.x, this.z, objectX, objectY, object.xy, this.n);
+				Utils.rot(this.z, this.y, objectY, objectZ, object.zy, this.n);
+				Utils.rot(this.x, this.y, objectX, objectZ, object.xz, this.n);
+				Utils.rot(this.x, this.y, Medium.cx, Medium.cz, Medium.xz, this.n);
+				Utils.rot(this.z, this.y, Medium.cy, Medium.cz, Medium.zy, this.n);
 				final int[] spazX = new int[this.n];
 				final int[] spazY = new int[this.n];
 				for (int l = 0; l < this.n; ++l) {
-					spazX[l] = Utils.xs(plane3DX[l], plane3DY[l]);
-					spazY[l] = Utils.ys(plane3DZ[l], plane3DY[l]);
+					spazX[l] = Utils.xs(this.x[l], this.y[l]);
+					spazY[l] = Utils.ys(this.z[l], this.y[l]);
 				}
 				graphics2D.setColor(COLOR_SPAZ);
 				graphics2D.fillPolygon(spazX, spazY, this.n);
@@ -374,53 +380,53 @@ public class Plane
 				int n10 = 1;
 				int n11 = 1;
 				float abs;
-				for (abs = Math.abs(zy); abs > 270; abs -= 360) {}
+				for (abs = Math.abs(object.zy); abs > 270; abs -= 360) {}
 				if (Math.abs(abs) > 90) {
 					n10 = -1;
 				}
 				float abs2;
-				for (abs2 = Math.abs(xy); abs2 > 270; abs2 -= 360) {}
+				for (abs2 = Math.abs(object.xy); abs2 > 270; abs2 -= 360) {}
 				if (Math.abs(abs2) > 90) {
 					n11 = -1;
 				}
 				final int[] array6 = new int[3];
 				final int[] array7 = new int[3];
-				plane3DX[0] = this.ox[this.pa] + objectX;
-				plane3DZ[0] = this.oy[this.pa] + objectY;
-				plane3DY[0] = this.oz[this.pa] + objectZ;
-				plane3DX[1] = this.ox[this.pb] + objectX;
-				plane3DZ[1] = this.oy[this.pb] + objectY;
-				plane3DY[1] = this.oz[this.pb] + objectZ;
-				while (Math.abs(plane3DX[0] - plane3DX[1]) > 100) {
-					if (plane3DX[1] > plane3DX[0]) {
-						plane3DX[1] -= 30;
+				this.x[0] = this.ox[this.pa] + objectX;
+				this.z[0] = this.oy[this.pa] + objectY;
+				this.y[0] = this.oz[this.pa] + objectZ;
+				this.x[1] = this.ox[this.pb] + objectX;
+				this.z[1] = this.oy[this.pb] + objectY;
+				this.y[1] = this.oz[this.pb] + objectZ;
+				while (Math.abs(this.x[0] - this.x[1]) > 100) {
+					if (this.x[1] > this.x[0]) {
+						this.x[1] -= 30;
 					}
 					else {
-						plane3DX[1] += 30;
+						this.x[1] += 30;
 					}
 				}
-				while (Math.abs(plane3DY[0] - plane3DY[1]) > 100) {
-					if (plane3DY[1] > plane3DY[0]) {
-						plane3DY[1] -= 30;
+				while (Math.abs(this.y[0] - this.y[1]) > 100) {
+					if (this.y[1] > this.y[0]) {
+						this.y[1] -= 30;
 					}
 					else {
-						plane3DY[1] += 30;
+						this.y[1] += 30;
 					}
 				}
-				final int n16 = (int)(Math.abs(plane3DX[0] - plane3DX[1]) / 3 * (0.5 - this.m.random()));
-				final int n17 = (int)(Math.abs(plane3DY[0] - plane3DY[1]) / 3 * (0.5 - this.m.random()));
-				plane3DX[2] = (plane3DX[0] + plane3DX[1]) / 2 + n16;
-				plane3DY[2] = (plane3DY[0] + plane3DY[1]) / 2 + n17;
-				final int n18 = (int)((Math.abs(plane3DX[0] - plane3DX[1]) + Math.abs(plane3DY[0] - plane3DY[1])) / 1.5 * (this.m.random() / 2.0f + 0.5));
-				plane3DZ[2] = (plane3DZ[0] + plane3DZ[1]) / 2 - n10 * n11 * n18;
-				Utils.rot(plane3DX, plane3DZ, objectX, objectY, xy, 3);
-				Utils.rot(plane3DZ, plane3DY, objectY, objectZ, zy, 3);
-				Utils.rot(plane3DX, plane3DY, objectX, objectZ, xz, 3);
-				Utils.rot(plane3DX, plane3DY, Medium.cx, Medium.cz, Medium.xz, 3);
-				Utils.rot(plane3DZ, plane3DY, Medium.cy, Medium.cz, Medium.zy, 3);
+				final int n16 = (int)(Math.abs(this.x[0] - this.x[1]) / 3 * (0.5 - this.m.random()));
+				final int n17 = (int)(Math.abs(this.y[0] - this.y[1]) / 3 * (0.5 - this.m.random()));
+				this.x[2] = (this.x[0] + this.x[1]) / 2 + n16;
+				this.y[2] = (this.y[0] + this.y[1]) / 2 + n17;
+				final int n18 = (int)((Math.abs(this.x[0] - this.x[1]) + Math.abs(this.y[0] - this.y[1])) / 1.5 * (this.m.random() / 2.0f + 0.5));
+				this.z[2] = (this.z[0] + this.z[1]) / 2 - n10 * n11 * n18;
+				Utils.rot(this.x, this.z, objectX, objectY, object.xy, 3);
+				Utils.rot(this.z, this.y, objectY, objectZ, object.zy, 3);
+				Utils.rot(this.x, this.y, objectX, objectZ, object.xz, 3);
+				Utils.rot(this.x, this.y, Medium.cx, Medium.cz, Medium.xz, 3);
+				Utils.rot(this.z, this.y, Medium.cy, Medium.cz, Medium.zy, 3);
 				for (int n19 = 0; n19 < 3; ++n19) {
-					array6[n19] = Utils.xs(plane3DX[n19], plane3DY[n19]);
-					array7[n19] = Utils.ys(plane3DZ[n19], plane3DY[n19]);
+					array6[n19] = Utils.xs(this.x[n19], this.y[n19]);
+					array7[n19] = Utils.ys(this.z[n19], this.y[n19]);
 				}
 				int r = (int)(255.0f + 255.0f * (this.m.snap[0] / 400.0f));
 				if (r > 255) {
@@ -445,47 +451,47 @@ public class Plane
 				}
 				graphics2D.setColor(cachedColor(r, g, b2));
 				graphics2D.fillPolygon(array6, array7, 3);
-				plane3DX[0] = this.ox[this.pa] + objectX;
-				plane3DZ[0] = this.oy[this.pa] + objectY;
-				plane3DY[0] = this.oz[this.pa] + objectZ;
-				plane3DX[1] = this.ox[this.pb] + objectX;
-				plane3DZ[1] = this.oy[this.pb] + objectY;
-				plane3DY[1] = this.oz[this.pb] + objectZ;
-				while (Math.abs(plane3DX[0] - plane3DX[1]) > 100) {
-					if (plane3DX[1] > plane3DX[0]) {
-						final float[] array12 = plane3DX;
+				this.x[0] = this.ox[this.pa] + objectX;
+				this.z[0] = this.oy[this.pa] + objectY;
+				this.y[0] = this.oz[this.pa] + objectZ;
+				this.x[1] = this.ox[this.pb] + objectX;
+				this.z[1] = this.oy[this.pb] + objectY;
+				this.y[1] = this.oz[this.pb] + objectZ;
+				while (Math.abs(this.x[0] - this.x[1]) > 100) {
+					if (this.x[1] > this.x[0]) {
+						final float[] array12 = this.x;
 						final int n20 = 1;
 						array12[n20] -= 30;
 					}
 					else {
-						final float[] array13 = plane3DX;
+						final float[] array13 = this.x;
 						final int n21 = 1;
 						array13[n21] += 30;
 					}
 				}
-				while (Math.abs(plane3DY[0] - plane3DY[1]) > 100) {
-					if (plane3DY[1] > plane3DY[0]) {
-						final float[] array14 = plane3DY;
+				while (Math.abs(this.y[0] - this.y[1]) > 100) {
+					if (this.y[1] > this.y[0]) {
+						final float[] array14 = this.y;
 						final int n22 = 1;
 						array14[n22] -= 30;
 					}
 					else {
-						final float[] array15 = plane3DY;
+						final float[] array15 = this.y;
 						final int n23 = 1;
 						array15[n23] += 30;
 					}
 				}
-				plane3DX[2] = (plane3DX[0] + plane3DX[1]) / 2 + n16;
-				plane3DY[2] = (plane3DY[0] + plane3DY[1]) / 2 + n17;
-				plane3DZ[2] = (plane3DZ[0] + plane3DZ[1]) / 2 - n10 * n11 * (int)(n18 * 0.8);
-				Utils.rot(plane3DX, plane3DZ, objectX, objectY, xy, 3);
-				Utils.rot(plane3DZ, plane3DY, objectY, objectZ, zy, 3);
-				Utils.rot(plane3DX, plane3DY, objectX, objectZ, xz, 3);
-				Utils.rot(plane3DX, plane3DY, Medium.cx, Medium.cz, Medium.xz, 3);
-				Utils.rot(plane3DZ, plane3DY, Medium.cy, Medium.cz, Medium.zy, 3);
+				this.x[2] = (this.x[0] + this.x[1]) / 2 + n16;
+				this.y[2] = (this.y[0] + this.y[1]) / 2 + n17;
+				this.z[2] = (this.z[0] + this.z[1]) / 2 - n10 * n11 * (int)(n18 * 0.8);
+				Utils.rot(this.x, this.z, objectX, objectY, object.xy, 3);
+				Utils.rot(this.z, this.y, objectY, objectZ, object.zy, 3);
+				Utils.rot(this.x, this.y, objectX, objectZ, object.xz, 3);
+				Utils.rot(this.x, this.y, Medium.cx, Medium.cz, Medium.xz, 3);
+				Utils.rot(this.z, this.y, Medium.cy, Medium.cz, Medium.zy, 3);
 				for (int n24 = 0; n24 < 3; ++n24) {
-					array6[n24] = Utils.xs(plane3DX[n24], plane3DY[n24]);
-					array7[n24] = Utils.ys(plane3DZ[n24], plane3DY[n24]);
+					array6[n24] = Utils.xs(this.x[n24], this.y[n24]);
+					array7[n24] = Utils.ys(this.z[n24], this.y[n24]);
 				}
 				int r2 = (int)(255.0f + 255.0f * (this.m.snap[0] / 400.0f));
 				if (r2 > 255) {
@@ -513,22 +519,22 @@ public class Plane
 			}
 			for (int n25 = 0; n25 < this.n; ++n25) {
 				if (this.typ == 1) {
-					plane3DX[n25] = (int)(this.ox[n25] * n9 + objectX);
+					this.x[n25] = (int)(this.ox[n25] * n9 + objectX);
 				}
 				else {
-					plane3DX[n25] = this.ox[n25] + objectX;
+					this.x[n25] = this.ox[n25] + objectX;
 				}
 				if (this.typ == 2) {
-					plane3DZ[n25] = (int)(this.oy[n25] * n9 + objectY);
+					this.z[n25] = (int)(this.oy[n25] * n9 + objectY);
 				}
 				else {
-					plane3DZ[n25] = this.oy[n25] + objectY;
+					this.z[n25] = this.oy[n25] + objectY;
 				}
 				if (this.typ == 3) {
-					plane3DY[n25] = (int)(this.oz[n25] * n9 + objectZ);
+					this.y[n25] = (int)(this.oz[n25] * n9 + objectZ);
 				}
 				else {
-					plane3DY[n25] = this.oz[n25] + objectZ;
+					this.y[n25] = this.oz[n25] + objectZ;
 				}
 			}
 			if (this.embos != 70) {
@@ -539,10 +545,10 @@ public class Plane
 			}
 		}
 		if (this.wz != 0) {
-			Utils.rot(plane3DZ, plane3DY, this.wy + objectY, this.wz + objectZ, wzy, this.n);
+			Utils.rot(this.z, this.y, this.wy + objectY, this.wz + objectZ, object.wzy, this.n);
 		}
 		if (this.wx != 0) {
-			Utils.rot(plane3DX, plane3DY, this.wx + objectX, this.wz + objectZ, wxz, this.n);
+			Utils.rot(this.x, this.y, this.wx + objectX, this.wz + objectZ, object.wxz, this.n);
 		}
 		if (this.chip == 1 && (this.m.random() > 0.6 || this.bfase == 0)) {
 			this.chip = 0;
@@ -552,9 +558,9 @@ public class Plane
 		}
 		if (this.chip != 0) {
 			if (this.chip == 1) {
-				this.cxz = xz;
-				this.cxy = xy;
-				this.czy = zy;
+				this.cxz = object.xz;
+				this.cxy = object.xy;
+				this.czy = object.zy;
 				final int n26 = (int)(this.m.random() * this.n);
 				this.cox[0] = this.ox[n26];
 				this.coz[0] = this.oz[n26];
@@ -638,28 +644,28 @@ public class Plane
 				this.chip = 0;
 			}
 		}
-		Utils.rot(plane3DX, plane3DZ, objectX, objectY, xy, this.n);
-		Utils.rot(plane3DZ, plane3DY, objectY, objectZ, zy, this.n);
-		Utils.rot(plane3DX, plane3DY, objectX, objectZ, xz, this.n);
+		Utils.rot(this.x, this.z, objectX, objectY, object.xy, this.n);
+		Utils.rot(this.z, this.y, objectY, objectZ, object.zy, this.n);
+		Utils.rot(this.x, this.y, objectX, objectZ, object.xz, this.n);
 		if (!this.m.trk) {
 			this.projf = 1.0f;
 			for (int n34 = 0; n34 < 3; ++n34) {
 				for (int n35 = 0; n35 < 3; ++n35) {
 					if (n35 != n34) {
-						this.projf *= (float)(Math.sqrt((plane3DX[n34] - plane3DX[n35]) * (plane3DX[n34] - plane3DX[n35]) + (plane3DY[n34] - plane3DY[n35]) * (plane3DY[n34] - plane3DY[n35])) / 100.0);
+						this.projf *= (float)(Math.sqrt((this.x[n34] - this.x[n35]) * (this.x[n34] - this.x[n35]) + (this.y[n34] - this.y[n35]) * (this.y[n34] - this.y[n35])) / 100.0);
 					}
 				}
 			}
 			this.projf /= 3.0f;
 		}
-		Utils.rot(plane3DX, plane3DY, Medium.cx, Medium.cz, Medium.xz, this.n);
+		Utils.rot(this.x, this.y, Medium.cx, Medium.cz, Medium.xz, this.n);
 		boolean b4 = false;
 		final int[] array24 = new int[this.n];
 		final int[] array25 = new int[this.n];
 		int n36 = 500;
 		for (int n37 = 0; n37 < this.n; ++n37) {
-			array24[n37] = Utils.xs(plane3DX[n37], plane3DY[n37]);
-			array25[n37] = Utils.ys(plane3DZ[n37], plane3DY[n37]);
+			array24[n37] = Utils.xs(this.x[n37], this.y[n37]);
+			array25[n37] = Utils.ys(this.z[n37], this.y[n37]);
 		}
 		int n38 = 0;
 		int n39 = 1;
@@ -677,29 +683,22 @@ public class Plane
 			n38 = n39;
 			n39 = n42;
 		}
-		if (this.spy(plane3DX[n38], plane3DY[n38]) > this.spy(plane3DX[n39], plane3DY[n39])) {
+		if (this.spy(this.x[n38], this.y[n38]) > this.spy(this.x[n39], this.y[n39])) {
 			b4 = true;
 			int n43 = 0;
 			for (int n44 = 0; n44 < this.n; ++n44) {
-				if (plane3DY[n44] < 50 && plane3DZ[n44] > Medium.cy) {
+				if (this.y[n44] < 50 && this.z[n44] > Medium.cy) {
 					b4 = false;
 				}
-				else if (plane3DZ[n44] == plane3DZ[0]) {
+				else if (this.z[n44] == this.z[0]) {
 					++n43;
 				}
 			}
-			if (n43 == this.n && plane3DZ[0] > Medium.cy) {
+			if (n43 == this.n && this.z[0] > Medium.cy) {
 				b4 = false;
 			}
 		}
-		Utils.rot(plane3DZ, plane3DY, Medium.cy, Medium.cz, Medium.zy, this.n);
-
-		av = 0;
-		for (int n62 = 0; n62 < this.n; ++n62) {
-			av += plane3DY[n62];
-		}
-		av /= this.n;
-		av += gr;
+		Utils.rot(this.z, this.y, Medium.cy, Medium.cz, Medium.zy, this.n);
 
 		int fillVisible = 1;
 		final int[] polygon2DX = new int[this.n];
@@ -707,21 +706,21 @@ public class Plane
 		int pointsOut = 0;
 		int pointsBehind = 0;
 		for (int n51 = 0; n51 < this.n; ++n51) {
-			polygon2DX[n51] = Utils.xs(plane3DX[n51], plane3DY[n51]);
-			polygon2DY[n51] = Utils.ys(plane3DZ[n51], plane3DY[n51]);
-			if (polygon2DY[n51] < Medium.ih || plane3DY[n51] < Medium.cz) {
+			polygon2DX[n51] = Utils.xs(this.x[n51], this.y[n51]);
+			polygon2DY[n51] = Utils.ys(this.z[n51], this.y[n51]);
+			if (polygon2DY[n51] < Medium.ih || this.y[n51] < Medium.cz) {
 				++pointsOut;
 			}
-			if (polygon2DY[n51] > Medium.h || plane3DY[n51] < Medium.cz) {
+			if (polygon2DY[n51] > Medium.h || this.y[n51] < Medium.cz) {
 				++pointsOut;
 			}
-			if (polygon2DX[n51] < Medium.iw || plane3DY[n51] < Medium.cz) {
+			if (polygon2DX[n51] < Medium.iw || this.y[n51] < Medium.cz) {
 				++pointsOut;
 			}
-			if (polygon2DX[n51] > Medium.w || plane3DY[n51] < Medium.cz) {
+			if (polygon2DX[n51] > Medium.w || this.y[n51] < Medium.cz) {
 				++pointsOut;
 			}
-			if (plane3DY[n51] < 0) {
+			if (this.y[n51] < 0) {
 				++pointsBehind;
 			}
 		}
@@ -1143,6 +1142,7 @@ public class Plane
 				}
 			}
 		}
+	
 	}
 
 	public void s(final Graphics2D graphics2D, final float f, final float h, final float o, final float xz, final float xy, final float zy, final int n7) {
@@ -1244,18 +1244,18 @@ public class Plane
 			graphics2D.setComposite(AlphaComposite.getInstance(3));
 		}
 	}
+	
+	public void av() {
 
-	public void rot(final float[] array, final float[] array2, final float cx, final float cz, final float xz, final int n4) {
-		if (xz != 0) {
-			for (int i = 0; i < n4; ++i) {
-				final float n5 = array[i];
-				final float n6 = array2[i];
-				array[i] = cx + ((n5 - cx) * Utils.cos(xz) - (n6 - cz) * Utils.sin(xz));
-				array2[i] = cz + ((n5 - cx) * Utils.sin(xz) + (n6 - cz) * Utils.cos(xz));
-			}
+		av = 0;
+		for (int n62 = 0; n62 < this.n; ++n62) {
+			av += this.y[n62];
 		}
-	}
+		av /= this.n;
+		av += gr;
 
+	}
+	
 	public float spy(final float array, final float array2) {
 		return (float)Math.sqrt((array - Medium.cx) * (array - Medium.cx) + array2 * array2);
 	}

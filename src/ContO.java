@@ -1045,6 +1045,9 @@ public class ContO
                     }
                     this.dsprk(graphics2D, true);
                 }
+                for (int n10 = 0; n10 < this.npl; ++n10) {
+                    this.p[n10].av();
+                }
                 final int[] array = new int[this.npl];
                 final int[] array2 = new int[this.npl];
                 for (int n10 = 0; n10 < this.npl; ++n10) {
@@ -1078,7 +1081,7 @@ public class ContO
                     array2[array[n11]] = n11;
                 }
                 for (int n17 = 0; n17 < this.npl; ++n17) {
-                    this.p[array2[n17]].d(graphics2D, this.x - Medium.x, this.y - Medium.y, this.z - Medium.z, this.xz, this.xy, this.zy, this.wxz, this.wzy, this.noline, n4);
+                    this.p[array2[n17]].d(graphics2D, this, this.noline, n4);
                 }
                 if (this.shadow) {
                 	if (this.stg != null)
