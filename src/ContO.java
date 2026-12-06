@@ -1,6 +1,7 @@
 import java.awt.AlphaComposite;
 import java.awt.Color;
 import java.awt.Graphics2D;
+import java.util.Arrays;
 import java.util.Random;
 import java.io.DataInputStream;
 import java.io.ByteArrayInputStream;
@@ -1048,45 +1049,14 @@ public class ContO
                 for (int n10 = 0; n10 < this.npl; ++n10) {
                     this.p[n10].av();
                 }
-                final int[] array = new int[this.npl];
-                final int[] array2 = new int[this.npl];
-                for (int n10 = 0; n10 < this.npl; ++n10) {
-                    array[n10] = 0;
-                }
-                for (int n11 = 0; n11 < this.npl; ++n11) {
-                    for (int n12 = n11 + 1; n12 < this.npl; ++n12) {
-                        if (this.p[n11].av != this.p[n12].av) {
-                            if (this.p[n11].av < this.p[n12].av) {
-                                final int[] array3 = array;
-                                final int n13 = n11;
-                                ++array3[n13];
-                            }
-                            else {
-                                final int[] array4 = array;
-                                final int n14 = n12;
-                                ++array4[n14];
-                            }
-                        }
-                        else if (n11 > n12) {
-                            final int[] array5 = array;
-                            final int n15 = n11;
-                            ++array5[n15];
-                        }
-                        else {
-                            final int[] array6 = array;
-                            final int n16 = n12;
-                            ++array6[n16];
-                        }
-                    }
-                    array2[array[n11]] = n11;
-                }
+                Arrays.sort(p, 0, npl);
                 for (int n17 = 0; n17 < this.npl; ++n17) {
-                    this.p[array2[n17]].d(graphics2D, this, this.noline, n4);
+                	this.p[n17].d(graphics2D, this, this.noline, n4);
                 }
                 if (this.shadow) {
                 	if (this.stg != null)
-                    for (int n18 = 0; n18 < 20; ++n18) {
-                        if (this.stg[n18] != 0) {
+                		for (int n18 = 0; n18 < 20; ++n18) {
+                			if (this.stg[n18] != 0) {
                             this.pdust(n18, graphics2D, false);
                         }
                     }

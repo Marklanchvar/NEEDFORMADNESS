@@ -116,7 +116,7 @@ public class GameSparker extends Applet implements Runnable
             array3[i] = new Mad(carDefine, medium, record, xtGraphics, i);
             this.u[i] = new Control(medium);
         }
-        this.readcookies(xtGraphics, carDefine, array);
+        this.readdata(xtGraphics, carDefine, array);
         xtGraphics.stoploading();
         this.requestFocus();
         System.gc();
@@ -325,8 +325,7 @@ public class GameSparker extends Applet implements Runnable
                 this.mvect = 20;
             }
             if (xtGraphics.fase == 1) { //stage select
-            	//xtGraphics.trackbg(true);
-            	medium.d(this.rd);
+            	xtGraphics.trackbg(true);
                 if (checkPoints.stage != -3) {
                     medium.aroundtrack(checkPoints, 400);
                     if (medium.hit == 5000 && this.mvect < 40) {
@@ -886,9 +885,9 @@ public class GameSparker extends Applet implements Runnable
                 if (n7 == 0) {
                     xtGraphics.sendwin(checkPoints);
                     if (xtGraphics.winner && checkPoints.stage != 32 && checkPoints.stage == xtGraphics.unlocked) {
-                        ++xtGraphics.unlocked;
-                        this.setcarcookie(xtGraphics.sc[0], carDefine.names[xtGraphics.sc[0]], xtGraphics.unlocked);
-                        --xtGraphics.unlocked;
+                    	xtGraphics.unlocked++;
+                        this.savedata(xtGraphics.sc[0], carDefine.names[xtGraphics.sc[0]], xtGraphics.unlocked);
+                    	xtGraphics.unlocked--;
                     }
                 }
                 if (n7 <= 0) {
@@ -951,13 +950,13 @@ public class GameSparker extends Applet implements Runnable
             boolean isGaming = (xtGraphics.fase == 0 || xtGraphics.fase == -1 || xtGraphics.fase == -3);
             if (isGaming && !startFrame) {
             	startFrame = !startFrame;
-            	actat = 470;
+            	actat = 350;
             } else if (!isGaming && startFrame) {
             	startFrame = !startFrame;
             	actat = 350;
             }
             	if (nfr == 10) {
-            		if (endTime - lastTime < (isGaming ? 500 : 400)) {
+            		if (endTime - lastTime < (isGaming ? 400 : 400)) {
             			actat++;
             		}
             		else {
@@ -1586,25 +1585,24 @@ public class GameSparker extends Applet implements Runnable
         this.exwist = true;
     }
     
-    public void setcarcookie(final int i, final String str, final int array2) {
+    public void savedata(final int i, final String str, final int array2) {
         try {
-            final File file = new File("" + Madness.fpath + "data/user.data");
-            final String[] array3 = { "", "", "", "", "" };
+            final File file = new File("" + Madness.fpath + "data/save.txt");
+            final String[] array3 = { "", ""};
             if (file.exists()) {
                 final BufferedReader bufferedReader = new BufferedReader(new FileReader(file));
                 String line;
-                for (int n2 = 0; (line = bufferedReader.readLine()) != null && n2 < 5; ++n2) {
+                for (int n2 = 0; (line = bufferedReader.readLine()) != null && n2 < 2; ++n2) {
                     array3[n2] = line;
                 }
                 bufferedReader.close();
             }
-                array3[1] = "lastcar(" + i + "," + str + ")";
             
-                array3[2] = "NFM(" + i + "," + array2 + ")";
-            
-            array3[4] = "graphics(" + Madness.moto + "," + Madness.anti + "," + Madness.smooth + ")";
+            array3[0] = "graphics(" + Madness.moto + "," + Madness.anti + "," + Madness.smooth + ")";
+            array3[1] = "NFM(" + i + "," + array2 + ")";
+
             final BufferedWriter bufferedWriter = new BufferedWriter(new FileWriter(file));
-            for (int j = 0; j < 5; ++j) {
+            for (int j = 0; j < 2; ++j) {
                 bufferedWriter.write(array3[j]);
                 bufferedWriter.newLine();
             }
@@ -1614,31 +1612,20 @@ public class GameSparker extends Applet implements Runnable
         catch (final Exception ex) {}
     }
     
-    public void readcookies(final xtGraphics xtGraphics, final CarDefine carDefine, final ContO[] array) {
+    public void readdata(final xtGraphics xtGraphics, final CarDefine carDefine, final ContO[] array) {
         xtGraphics.nickname = "";
         try {
-            final File file = new File("" + Madness.fpath + "data/user.data");
-            final String[] array2 = { "", "", "", "", "" };
+            final File file = new File("" + Madness.fpath + "data/save.txt");
+            final String[] array2 = { "", ""};
             if (file.exists()) {
                 final BufferedReader bufferedReader = new BufferedReader(new FileReader(file));
                 String line;
-                for (int n = 0; (line = bufferedReader.readLine()) != null && n < 5; ++n) {
+                for (int n = 0; (line = bufferedReader.readLine()) != null && n < 2; ++n) {
                     array2[n] = line;
                 }
                 bufferedReader.close();
             }
-            if (array2[2].startsWith("NFM")) {
-                final int getint = this.getint("NFM", array2[2], 0);
-                if (getint >= 0 && getint < 16) {
-                    xtGraphics.osc = getint;
-                    xtGraphics.firstime = false;
-                }
-                final int getint2 = this.getint("NFM", array2[2], 1);
-                if (getint2 >= 1 && getint2 <= 32) {
-                    xtGraphics.unlocked = getint2;
-                }
-            }
-            if (array2[4].startsWith("graphics")) {
+            if (array2[0].startsWith("graphics")) {
                 final int getint5 = this.getint("graphics", array2[4], 0);
                 if (getint5 >= 0 && getint5 <= 1) {
                     Madness.moto = getint5;
@@ -1652,14 +1639,16 @@ public class GameSparker extends Applet implements Runnable
                     Madness.smooth = getint7;
                 }
             }
-            if (array2[1].startsWith("lastcar")) {
-                final int getint7 = this.getint("lastcar", array2[1], 0);
-                carDefine.lastcar = this.getstring("lastcar", array2[1], 7);
-                if (getint7 >= 0 && getint7 < 36) {
-                    xtGraphics.osc = getint7;
+            if (array2[1].startsWith("NFM")) {
+                final int getint = this.getint("NFM", array2[2], 0);
+                if (getint >= 0 && getint <= carModels.length) {
+                    xtGraphics.sc[0] = getint;
                     xtGraphics.firstime = false;
                 }
-                
+                final int getint2 = this.getint("NFM", array2[2], 1);
+                if (getint2 >= 1 && getint2 <= 32) {
+                    xtGraphics.unlocked = getint2;
+                }
             }
         }
         catch (final Exception ex2) {}

@@ -3,7 +3,7 @@ import java.awt.Graphics2D;
 import java.awt.AlphaComposite;
 import java.awt.Color;
 
-public class Plane
+public class Plane implements Comparable<Plane> 
 {
 	private static final Color COLOR_SPAZ = new Color (0xE6E6E6);
 	Medium m;
@@ -1263,4 +1263,15 @@ public class Plane
 	public float py(final float n, final float n2) {
 		return (n * n + n2 * n2);
 	}
+	
+	@Override
+    public int compareTo(final Plane o) {
+        if (av != o.av) {
+            if (av < o.av)
+                return 1;
+            else
+                return -1;
+        }
+        return 0;
+    }
 }

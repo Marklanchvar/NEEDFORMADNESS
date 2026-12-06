@@ -300,9 +300,7 @@ public class xtGraphics extends Panel implements Runnable
     int gxdu;
     int gydu;
     int playhi;
-    int lsc;
     int mouson;
-    int onmsc;
     boolean noclass;
     int gatey;
     int[] pgatx;
@@ -490,9 +488,7 @@ public class xtGraphics extends Panel implements Runnable
         this.gxdu = -14;
         this.gydu = 283;
         this.playhi = 0;
-        this.lsc = -1;
         this.mouson = -1;
-        this.onmsc = -1;
         this.noclass = false;
         this.gatey = 300;
         this.pgatx = new int[] { 211, 240, 280, 332, 399, 466, 517, 558, 586 };
@@ -1302,6 +1298,8 @@ public class xtGraphics extends Panel implements Runnable
     }
     
     public void credits(final Control control, final int n, final int n2, final int n3) {
+        this.intertrack[2].loadimod(false);
+        this.intertrack[2].play();
         if (this.flipo == 0) {
             this.powerup.play();
             this.flipo = 1;
@@ -2255,18 +2253,15 @@ public class xtGraphics extends Panel implements Runnable
             control.down = false;
         }
         	if (this.drawb(opbtn, 440, 194, 2, aflk, playhi < 0, 0, control)) {
-                this.intertrack[0].stop();
-                this.intertrack[1].loadimod(false);
-                this.intertrack[1].play();
+            	this.intertrack[0].stop();
         		if (this.firstime) {
-        			this.oldfase = 10;
+        			this.oldfase = -9;
         			this.fase = 11;
         			this.firstime = false;
         		}
         		else {
-                   this.fase = -9;
+        			this.fase = -9;
         		}
-            	this.intertrack[0].stop();
         	}
         	if (this.drawb(smalopbtn, 472, 274, 2, aflk, false, 1, control)) {
                 this.intertrack[0].stop();
@@ -2275,13 +2270,12 @@ public class xtGraphics extends Panel implements Runnable
         		this.firstime = false;
         	}
         	if (this.drawb(smalopbtn, 472, 322, 2, aflk, false, 2, control)) {
+                this.intertrack[0].stop();
         		this.oldfase = 10;
         		this.fase = 9999;
         	}
         	if (this.drawb(smalopbtn, 472, 370, 2, aflk, false, 3, control)) {
                 this.intertrack[0].stop();
-                this.intertrack[2].loadimod(false);
-                this.intertrack[2].play();
         		this.fase = 8;
         	}
         	this.flipo = 0;
@@ -2515,17 +2509,17 @@ public class xtGraphics extends Panel implements Runnable
     }
     
     public void inishcarselect(final ContO[] array) {
+    	this.intertrack[1].loadimod(false);
+    	this.intertrack[1].play();
         this.nplayers = 1;
         this.im = 0;
         this.xstart = new int[] { 0, -350, 350, -350, 350, -350, 350, 0 };
         this.zstart = new int[] { -380, -760, -760, 0, 0, 760, 760, 380 };
-        this.onmsc = -1;
         this.noclass = false;
         this.flatrstart = 0;
         this.m.lightson = false;
         this.pnext = 0;
         this.pback = 0;
-        this.lsc = -1;
         this.mouson = -1;
         this.m.trk = false;
         this.m.crs = true;
@@ -2599,10 +2593,6 @@ public class xtGraphics extends Panel implements Runnable
         	}
         	else {
         		if (this.flipo == 10) {
-        			if (this.nextc >= 20) {
-        				this.sc[0] = this.nextc - 20;
-        				this.lsc = -1;
-        			}
         			if (this.nextc == 1) {
         				++this.sc[0];
         			}
@@ -2735,7 +2725,7 @@ public class xtGraphics extends Panel implements Runnable
                 this.m.crs = false;
                     this.fase = 3;
                 if (this.sc[0] < 16) {
-                    this.app.setcarcookie(this.sc[0], this.cd.names[this.sc[0]], this.unlocked);
+                    this.app.savedata(this.sc[0], this.cd.names[this.sc[0]], this.unlocked);
                 }
                     this.osc = this.sc[0];
                 this.flexpix = null;
@@ -6133,6 +6123,9 @@ public class xtGraphics extends Panel implements Runnable
         }
         if (this.drawcarb(true, null, "Finish", 400, 200, this.app.xm, this.app.ym, this.app.moused) || this.app.u[0].exit) {
         	fase = oldfase;
+        }
+        if (this.drawcarb(true, null, "Unlock All", 400, 250, this.app.xm, this.app.ym, this.app.moused) || this.app.u[0].exit) {
+        	this.unlocked = 32;
         }
 		
 	}
