@@ -1626,26 +1626,26 @@ public class GameSparker extends Applet implements Runnable
                 bufferedReader.close();
             }
             if (array2[0].startsWith("graphics")) {
-                final int getint5 = this.getint("graphics", array2[0], 0);
+                final int getint5 = this.getint("graphics", array2[4], 0);
                 if (getint5 >= 0 && getint5 <= 1) {
                     Madness.moto = getint5;
                 }
-                final int getint6 = this.getint("graphics", array2[0], 1);
+                final int getint6 = this.getint("graphics", array2[4], 1);
                 if (getint6 >= 0 && getint6 <= 1) {
                     Madness.anti = getint6;
                 }
-                final int getint7 = this.getint("graphics", array2[0], 2);
+                final int getint7 = this.getint("graphics", array2[4], 2);
                 if (getint7 >= 0 && getint7 <= 1) {
                     Madness.smooth = getint7;
                 }
             }
             if (array2[1].startsWith("NFM")) {
-                final int getint = this.getint("NFM", array2[1], 0);
+                final int getint = this.getint("NFM", array2[2], 0);
                 if (getint >= 0 && getint <= carModels.length) {
                     xtGraphics.sc[0] = getint;
                     xtGraphics.firstime = false;
                 }
-                final int getint2 = this.getint("NFM", array2[1], 1);
+                final int getint2 = this.getint("NFM", array2[2], 1);
                 if (getint2 >= 1 && getint2 <= 32) {
                     xtGraphics.unlocked = getint2;
                 }
