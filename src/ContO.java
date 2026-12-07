@@ -1083,6 +1083,130 @@ public class ContO
             }
         }
     }
+    public void draw(final Graphics2D graphics2D) {
+    	if (this.dist != 0) {
+    		this.dist = 0;
+    	}
+
+    	final float contoX = this.x - Medium.x;
+    	final float contoY = this.y - Medium.y;
+    	final float contoZ = this.z - Medium.z;
+    	Utils.rot(contoX, contoZ, Medium.cx, Medium.cz, Medium.xz);
+    	Utils.rot(contoY, contoZ, Medium.cy, Medium.cz, Medium.zy);
+    	final boolean inX = Utils.xs(contoX + this.maxR, contoZ) > Medium.iw && Utils.xs(contoX - this.maxR, contoZ) < Medium.w;
+    	final boolean inY = Utils.ys(contoY + this.maxR, contoZ) > Medium.ih && Utils.xs(contoY - this.maxR, contoZ) < Medium.h;
+    	if (inX) {
+    		if (this.shadow) {
+    			if (!this.m.crs) {
+    				if (contoY < 2000) {
+    					boolean b = false;
+    					if (this.t.ncx != 0 || this.t.ncz != 0) {
+    						int ncx = (int) ((this.x - this.t.sx) / 3000);
+    						if (ncx > this.t.ncx) {
+    							ncx = this.t.ncx;
+    						}
+    						if (ncx < 0) {
+    							ncx = 0;
+    						}
+    						int ncz = (int) ((this.z - this.t.sz) / 3000);
+    						if (ncz > this.t.ncz) {
+    							ncz = this.t.ncz;
+    						}
+    						if (ncz < 0) {
+    							ncz = 0;
+    						}
+    						for (int i = this.t.sect[ncx][ncz].length - 1; i >= 0; --i) {
+    							final int n5 = this.t.sect[ncx][ncz][i];
+    							if (Math.abs(this.t.zy[n5]) != 90 && Math.abs(this.t.xy[n5]) != 90 && Math.abs(this.x - this.t.x[n5]) < this.t.radx[n5] + this.maxR && Math.abs(this.z - this.t.z[n5]) < this.t.radz[n5] + this.maxR && !this.t.decor[n5]) {
+    								b = true;
+    								break;
+    							}
+    						}
+    					}
+    					if (b) {
+    						for (int j = 0; j < this.npl; ++j) {
+    							this.p[j].s(graphics2D, this.x - Medium.x, this.y - Medium.y, this.z - Medium.z, this.xz, this.xy, this.zy, 0);
+    						}
+    					}
+    					else {
+    						if (inY) {
+    							for (int k = 0; k < this.npl; ++k) {
+    								this.p[k].s(graphics2D, this.x - Medium.x, this.y - Medium.y, this.z - Medium.z, this.xz, this.xy, this.zy, 1);
+    							}
+    						}
+    					}
+    					this.m.addsp(this.x - Medium.x, this.z - Medium.z, (int)(this.maxR * 0.8));
+    				}
+    				else {
+    					this.lowshadow(graphics2D, 100);
+    				}
+    			}
+    			else {
+    				for (int l = 0; l < this.npl; ++l) {
+    					this.p[l].s(graphics2D, this.x - Medium.x, this.y - Medium.y, this.z - Medium.z, this.xz, this.xy, this.zy, 2);
+    				}
+    			}
+
+    			if (inY) {
+    				if (this.elec && this.m.noelec == 0) {
+    					this.electrify(graphics2D);
+    				}
+    				if (this.fix) {
+    					this.fixit(graphics2D);
+    				}
+    				if (this.checkpoint != 0 && this.checkpoint - 1 == this.m.checkpoint) {
+    					//n4 = -1;
+    				}
+    				if (this.shadow) {
+    					this.dist = (int)Math.sqrt((Medium.x + Medium.cx - this.x) * (Medium.x + Medium.cx - this.x) + (Medium.z - this.z) * (Medium.z - this.z) + (Medium.y + Medium.cy - this.y) * (Medium.y + Medium.cy - this.y));
+    					for (int n9 = 0; n9 < 20; ++n9) {
+    						if (this.stg != null) {
+    							if (this.stg[n9] != 0) {
+    								this.pdust(n9, graphics2D, true);
+    							}
+    						}
+    					}
+    					this.dsprk(graphics2D, true);
+    				}
+    				for (int n10 = 0; n10 < this.npl; ++n10) {
+    					this.p[n10].av();
+    				}
+    				Arrays.sort(p, 0, npl);
+    				for (int n17 = 0; n17 < this.npl; ++n17) {
+    					this.p[n17].d(graphics2D, this, this.noline, 100);
+    				}
+    				if (this.shadow) {
+    					if (this.stg != null)
+    						for (int n18 = 0; n18 < 20; ++n18) {
+    							if (this.stg[n18] != 0) {
+    								this.pdust(n18, graphics2D, false);
+    							}
+    						}
+    					this.dsprk(graphics2D, false);
+    				}
+    				this.dist = (int)(Math.sqrt((int)Math.sqrt((Medium.x + Medium.cx - this.x) * (Medium.x + Medium.cx - this.x) + (Medium.z - this.z) * (Medium.z - this.z) + (Medium.y + Medium.cy - this.y) * (Medium.y + Medium.cy - this.y))) * this.grounded);
+    			}
+    		}
+    	}
+    	if (this.shadow && this.dist == 0) {
+    		for (int n19 = 0; n19 < 20; ++n19) {
+    			if (this.stg != null)
+    				if (this.stg[n19] != 0) {
+    					this.stg[n19] = 0;
+    				}
+    		}
+    		for (int n20 = 0; n20 < 100; ++n20) {
+    			if (this.rtg != null)
+    				if (this.rtg[n20] != 0) {
+    					this.rtg[n20] = 0;
+    				}
+    		}
+    		if (this.sprk != 0) {
+    			this.sprk = 0;
+    		}
+    	}
+
+    }
     
     public void lowshadow(final Graphics2D graphics2D, final float n32) {
         final int[] array = new int[4];

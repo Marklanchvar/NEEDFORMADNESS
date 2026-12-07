@@ -411,7 +411,7 @@ public class GameSparker extends Applet implements Runnable
                         ++n34;
                     }
                     else {
-                        array2[n35].d(this.rd);
+                        array2[n35].draw(this.rd);
                     }
                 }
                 final int[] array17 = new int[n34];
@@ -435,7 +435,7 @@ public class GameSparker extends Applet implements Runnable
                     array18[array17[n37]] = n37;
                 }
                 for (int n41 = 0; n41 < n34; ++n41) {
-                    array2[array16[array18[n41]]].d(this.rd);
+                    array2[array16[array18[n41]]].draw(this.rd);
                 }
                 if (xtGraphics.starcnt == 0) {
                     for (int n42 = 0; n42 < xtGraphics.nplayers; ++n42) {
