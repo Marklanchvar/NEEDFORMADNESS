@@ -1122,74 +1122,24 @@ public class Mad
             			}
             		}
             		if (trackers.zy[trackerID] != 0 && trackers.zy[trackerID] != 90 && trackers.zy[trackerID] != -90) {
-            			final float n90 = 90 + trackers.zy[trackerID];
-            			float n91 = 1.0f + (50 - Math.abs(trackers.zy[trackerID])) / 30.0f;
-            			if (n91 < 1.0f) {
-            				n91 = 1.0f;
-            			}
-            			final float n92 = trackers.y[trackerID] + ((wheelY[n56] - trackers.y[trackerID]) * Utils.cos(n90) - (wheelZ[n56] - trackers.z[trackerID]) * Utils.sin(n90));
-            			float n93 = trackers.z[trackerID] + ((wheelY[n56] - trackers.y[trackerID]) * Utils.sin(n90) + (wheelZ[n56] - trackers.z[trackerID]) * Utils.cos(n90));
-            			if (n93 > trackers.z[trackerID] && n93 < trackers.z[trackerID] + 200) {
-            				this.scy[n56] -= (n93 - trackers.z[trackerID]) / n91;
-            				n93 = (float)trackers.z[trackerID];
-            			}
-            			if (n93 > trackers.z[trackerID] - 30) {
+                        if (this.handleRampCollision(trackers, trackerID, n56, trackers.zy[trackerID], true, wheelX, wheelY, wheelZ, wheelTracked, b3, surfaceType, contO)) {
             				if (trackers.skd[trackerID] == 2) {
             					++touchingRamp;
             				}
             				else {
             					++touchingNormal;
             				}
-            				this.wtouch = true;
-            				this.gtouch = false;
-            				if (this.capsized && (trackers.skd[trackerID] == 0 || trackers.skd[trackerID] == 1)) {
-            					contO.sprk(wheelX[n56], wheelY[n56], wheelZ[n56], this.scx[n56], this.scy[n56], this.scz[n56], 1);
-            					if (this.im == this.xt.im) {
-            						this.xt.gscrape(this.scx[n56], this.scy[n56], this.scz[n56]);
-            					}
-            				}
-            				if (!b3 && surfaceType != 0) {
-            					contO.dust(n56, wheelX[n56], wheelY[n56], wheelZ[n56], this.scx[n56], this.scz[n56], 1.4f * this.cd.simag[this.cn], 0, this.capsized && this.mtouch);
-            				}
             			}
-            			wheelY[n56] = trackers.y[trackerID] + ((n92 - trackers.y[trackerID]) * Utils.cos(-n90) - (n93 - trackers.z[trackerID]) * Utils.sin(-n90));
-            			wheelZ[n56] = trackers.z[trackerID] + ((n92 - trackers.y[trackerID]) * Utils.sin(-n90) + (n93 - trackers.z[trackerID]) * Utils.cos(-n90));
-            			wheelTracked[n56] = true;
             		}
             		if (trackers.xy[trackerID] != 0 && trackers.xy[trackerID] != 90 && trackers.xy[trackerID] != -90) {
-            			final float n95 = 90 + trackers.xy[trackerID];
-            			float n96 = 1.0f + (50 - Math.abs(trackers.xy[trackerID])) / 30.0f;
-            			if (n96 < 1.0f) {
-            				n96 = 1.0f;
-            			}
-            			final float n97 = trackers.y[trackerID] + ((wheelY[n56] - trackers.y[trackerID]) * Utils.cos(n95) - (wheelX[n56] - trackers.x[trackerID]) * Utils.sin(n95));
-            			float n98 = trackers.x[trackerID] + ((wheelY[n56] - trackers.y[trackerID]) * Utils.sin(n95) + (wheelX[n56] - trackers.x[trackerID]) * Utils.cos(n95));
-            			if (n98 > trackers.x[trackerID] && n98 < trackers.x[trackerID] + 200) {
-            				this.scy[n56] -= (n98 - trackers.x[trackerID]) / n96;
-            				n98 = (float)trackers.x[trackerID];
-            			}
-            			if (n98 > trackers.x[trackerID] - 30) {
+                        if (this.handleRampCollision(trackers, trackerID, n56, trackers.xy[trackerID], false, wheelX, wheelY, wheelZ, wheelTracked, b3, surfaceType, contO)) {
             				if (trackers.skd[trackerID] == 2) {
             					++touchingRamp;
             				}
             				else {
             					++touchingNormal;
             				}
-            				this.wtouch = true;
-            				this.gtouch = false;
-            				if (this.capsized && (trackers.skd[trackerID] == 0 || trackers.skd[trackerID] == 1)) {
-            					contO.sprk(wheelX[n56], wheelY[n56], wheelZ[n56], this.scx[n56], this.scy[n56], this.scz[n56], 1);
-            					if (this.im == this.xt.im) {
-            						this.xt.gscrape(this.scx[n56], this.scy[n56], this.scz[n56]);
-            					}
-            				}
-            				if (!b3 && surfaceType != 0) {
-            					contO.dust(n56, wheelX[n56], wheelY[n56], wheelZ[n56], this.scx[n56], this.scz[n56], 1.4f * this.cd.simag[this.cn], 0, this.capsized && this.mtouch);
-            				}
             			}
-            			wheelY[n56] = trackers.y[trackerID] + ((n97 - trackers.y[trackerID]) * Utils.cos(-n95) - (n98 - trackers.x[trackerID]) * Utils.sin(-n95));
-            			wheelX[n56] = trackers.x[trackerID] + ((n97 - trackers.y[trackerID]) * Utils.sin(-n95) + (n98 - trackers.x[trackerID]) * Utils.cos(-n95));
-            			wheelTracked[n56] = true;
             		}
             	}
 
@@ -1824,6 +1774,43 @@ public class Mad
         }
     }
     
+    private boolean handleRampCollision(final Trackers trackers, final int trackerID, final int wheelIndex, final float slope, final boolean alongZ, final float[] wheelX, final float[] wheelY, final float[] wheelZ, final boolean[] wheelTracked, final boolean b3, final int surfaceType, final ContO contO) {
+        final float horizontalCenter = alongZ ? trackers.z[trackerID] : trackers.x[trackerID];
+        final float[] wheelHorizontal = alongZ ? wheelZ : wheelX;
+        final float angle = 90 + slope;
+        float slopeFactor = 1.0f + (50 - Math.abs(slope)) / 30.0f;
+        if (slopeFactor < 1.0f) {
+            slopeFactor = 1.0f;
+        }
+
+        final float localY = trackers.y[trackerID] + ((wheelY[wheelIndex] - trackers.y[trackerID]) * Utils.cos(angle) - (wheelHorizontal[wheelIndex] - horizontalCenter) * Utils.sin(angle));
+        float localHorizontal = horizontalCenter + ((wheelY[wheelIndex] - trackers.y[trackerID]) * Utils.sin(angle) + (wheelHorizontal[wheelIndex] - horizontalCenter) * Utils.cos(angle));
+        if (localHorizontal > horizontalCenter && localHorizontal < horizontalCenter + 200) {
+            this.scy[wheelIndex] -= (localHorizontal - horizontalCenter) / slopeFactor;
+            localHorizontal = horizontalCenter;
+        }
+
+        final boolean touching = localHorizontal > horizontalCenter - 30;
+        if (touching) {
+            this.wtouch = true;
+            this.gtouch = false;
+            if (this.capsized && (trackers.skd[trackerID] == 0 || trackers.skd[trackerID] == 1)) {
+                contO.sprk(wheelX[wheelIndex], wheelY[wheelIndex], wheelZ[wheelIndex], this.scx[wheelIndex], this.scy[wheelIndex], this.scz[wheelIndex], 1);
+                if (this.im == this.xt.im) {
+                    this.xt.gscrape(this.scx[wheelIndex], this.scy[wheelIndex], this.scz[wheelIndex]);
+                }
+            }
+            if (!b3 && surfaceType != 0) {
+                contO.dust(wheelIndex, wheelX[wheelIndex], wheelY[wheelIndex], wheelZ[wheelIndex], this.scx[wheelIndex], this.scz[wheelIndex], 1.4f * this.cd.simag[this.cn], 0, this.capsized && this.mtouch);
+            }
+        }
+
+        wheelY[wheelIndex] = trackers.y[trackerID] + ((localY - trackers.y[trackerID]) * Utils.cos(-angle) - (localHorizontal - horizontalCenter) * Utils.sin(-angle));
+        wheelHorizontal[wheelIndex] = horizontalCenter + ((localY - trackers.y[trackerID]) * Utils.sin(-angle) + (localHorizontal - horizontalCenter) * Utils.cos(-angle));
+        wheelTracked[wheelIndex] = true;
+        return touching;
+    }
+
     public void distruct(final ContO contO) {
         for (int i = 0; i < contO.npl; ++i) {
             if (contO.p[i].wz == 0 || contO.p[i].gr == -17 || contO.p[i].gr == -16) {
