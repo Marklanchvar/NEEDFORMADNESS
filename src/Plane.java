@@ -1165,7 +1165,7 @@ public class Plane implements Comparable<Plane>
 			float accumZ = 0;
 			for (int k = 0; k < this.n; ++k) {
 				accumX += shadow3DX[k];
-				accumZ += shadow3DZ[k];
+				accumZ += shadow3DY[k];
 			}
 			final float midX = accumX / this.n;
 			final float midZ = accumZ / this.n;
@@ -1183,20 +1183,32 @@ public class Plane implements Comparable<Plane>
 			if (ncz < 0) {
 				ncz = 0;
 			}
+			final float[] trackerLocalX = new float[this.n];
+			final float[] trackerLocalZ = new float[this.n];
 			for (int n18 = this.t.sect[ncx][ncz].length - 1; n18 >= 0; --n18) {
 				final int n19 = this.t.sect[ncx][ncz][n18];
-				int n20 = 0;
-				if (Math.abs(this.t.zy[n19]) != 90 && Math.abs(this.t.xy[n19]) != 90 && Math.abs(midX - (this.t.x[n19] - Medium.x)) < this.t.radx[n19] && Math.abs(midZ - (this.t.z[n19] - Medium.z)) < this.t.radz[n19] && !this.t.decor[n19]) {
-					++n20;
-				}
-				if (n20 != 0) {
+				if (Math.abs(this.t.zy[n19]) != 90 && Math.abs(this.t.xy[n19]) != 90 && !this.t.decor[n19]) {
+					System.arraycopy(shadow3DX, 0, trackerLocalX, 0, this.n);
+					System.arraycopy(shadow3DY, 0, trackerLocalZ, 0, this.n);
+					Utils.rot(trackerLocalX, trackerLocalZ, this.t.cx[n19] - Medium.x, this.t.cz[n19] - Medium.z, -this.t.xz[n19], this.n);
+					float localMidX = 0;
+					float localMidZ = 0;
+					for (int n20 = 0; n20 < this.n; ++n20) {
+						localMidX += trackerLocalX[n20];
+						localMidZ += trackerLocalZ[n20];
+					}
+					localMidX /= this.n;
+					localMidZ /= this.n;
+					if (Math.abs(localMidX - (this.t.x[n19] - Medium.x)) >= this.t.radx[n19] || Math.abs(localMidZ - (this.t.z[n19] - Medium.z)) >= this.t.radz[n19]) {
+						continue;
+					}
 					for (int n21 = 0; n21 < this.n; ++n21) {
 						shadow3DZ[n21] = this.t.y[n19] - Medium.y;
 						if (this.t.zy[n19] != 0) {
-							shadow3DZ[n21] += ((shadow3DY[n21] - (this.t.z[n19] - Medium.z - this.t.radz[n19])) * Utils.sin(this.t.zy[n19]) / Utils.sin(90 - this.t.zy[n19]) - this.t.radz[n19] * Utils.sin(this.t.zy[n19]) / Utils.sin(90 - this.t.zy[n19]));
+							shadow3DZ[n21] += ((trackerLocalZ[n21] - (this.t.z[n19] - Medium.z - this.t.radz[n19])) * Utils.sin(this.t.zy[n19]) / Utils.sin(90 - this.t.zy[n19]) - this.t.radz[n19] * Utils.sin(this.t.zy[n19]) / Utils.sin(90 - this.t.zy[n19]));
 						}
 						if (this.t.xy[n19] != 0) {
-							shadow3DZ[n21] += ((shadow3DX[n21] - (this.t.x[n19] - Medium.x - this.t.radx[n19])) * Utils.sin(this.t.xy[n19]) / Utils.sin(90 - this.t.xy[n19]) - this.t.radx[n19] * Utils.sin(this.t.xy[n19]) / Utils.sin(90 - this.t.xy[n19]));
+							shadow3DZ[n21] += ((trackerLocalX[n21] - (this.t.x[n19] - Medium.x - this.t.radx[n19])) * Utils.sin(this.t.xy[n19]) / Utils.sin(90 - this.t.xy[n19]) - this.t.radx[n19] * Utils.sin(this.t.xy[n19]) / Utils.sin(90 - this.t.xy[n19]));
 						}
 					}
 					break;

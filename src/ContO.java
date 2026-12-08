@@ -966,16 +966,20 @@ public class ContO
         if (this.dist != 0) {
             this.dist = 0;
         }
-        final float contX = this.x - Medium.x;
-        final float contY = this.y - Medium.y;
-        final float contZ = this.z - Medium.z;
-        Utils.rot(contX, contY, Medium.cx, Medium.cz, Medium.xz);
-        Utils.rot(contZ, contY, Medium.cy, Medium.cz, Medium.zy);
-        int apparentSize = Utils.xs(contX + this.maxR, contY) - Utils.xs(contX - this.maxR, contY);
-        if (Utils.xs(contX + this.maxR * 2, contY) > Medium.iw && Utils.xs(contX - this.maxR * 2, contY) < Medium.w && contY > -this.maxR && (contY < this.m.fade[this.disline] + this.maxR || this.m.trk) && (apparentSize > this.disp || this.m.trk) && (!this.decor || !this.m.trk)) {
+        final float[] contX = {this.x - Medium.x};
+        final float[] contY = {this.y - Medium.y};
+        final float[] contZ = {this.z - Medium.z};
+        Utils.rot(contX, contZ, Medium.cx, Medium.cz, Medium.xz, 1);
+        Utils.rot(contY, contZ, Medium.cy, Medium.cz, Medium.zy, 1);
+        int left = Utils.xs(contX[0] + this.maxR * 2, contZ[0]);
+        int right = Utils.xs(contX[0] - this.maxR * 2, contZ[0]);
+        int up = Utils.ys(contY[0] + this.maxR, contZ[0]);
+        int down = Utils.ys(contY[0] - this.maxR, contZ[0]);
+        int apparentSize = Utils.xs(contX[0] + this.maxR, contZ[0]) - Utils.xs(contX[0] - this.maxR, contZ[0]);
+        if (left > Medium.iw && right < Medium.w && contZ[0] > -this.maxR && (contZ[0] < this.m.fade[this.disline] + this.maxR || this.m.trk) && (apparentSize > this.disp || this.m.trk) && (!this.decor || !this.m.trk)) {
             if (this.shadow) {
                 if (!this.m.crs) {
-                    if (contY < 2000) {
+                    if (contZ[0] < 2000) {
                         boolean b = false;
                         if (this.t.ncx != 0 || this.t.ncz != 0) {
                             int ncx = (int) ((this.x - this.t.sx) / 3000);
@@ -992,9 +996,14 @@ public class ContO
                             if (ncz < 0) {
                                 ncz = 0;
                             }
+                            final float[] shadowCenterX = {this.x};
+                            final float[] shadowCenterZ = {this.z};
                             for (int i = this.t.sect[ncx][ncz].length - 1; i >= 0; --i) {
                                 final int n5 = this.t.sect[ncx][ncz][i];
-                                if (Math.abs(this.t.zy[n5]) != 90 && Math.abs(this.t.xy[n5]) != 90 && Math.abs(this.x - this.t.x[n5]) < this.t.radx[n5] + this.maxR && Math.abs(this.z - this.t.z[n5]) < this.t.radz[n5] + this.maxR && !this.t.decor[n5]) {
+                                shadowCenterX[0] = this.x;
+                                shadowCenterZ[0] = this.z;
+                                Utils.rot(shadowCenterX, shadowCenterZ, this.t.cx[n5], this.t.cz[n5], -this.t.xz[n5], 1);
+                                if (Math.abs(this.t.zy[n5]) != 90 && Math.abs(this.t.xy[n5]) != 90 && Math.abs(shadowCenterX[0] - this.t.x[n5]) < this.t.radx[n5] + this.maxR && Math.abs(shadowCenterZ[0] - this.t.z[n5]) < this.t.radz[n5] + this.maxR && !this.t.decor[n5]) {
                                     b = true;
                                     break;
                                 }
@@ -1006,8 +1015,8 @@ public class ContO
                             }
                         }
                         else {
-                            final float n6 = Medium.cy + ((this.m.ground - Medium.cy) * Utils.cos(Medium.zy) - (contZ - Medium.cz) * Utils.sin(Medium.zy));
-                            final float n7 = Medium.cz + ((this.m.ground - Medium.cy) * Utils.sin(Medium.zy) + (contZ - Medium.cz) * Utils.cos(Medium.zy));
+                            final float n6 = Medium.cy + (int)((this.m.ground - Medium.cy) * Utils.cos(Medium.zy) - (contY[0] - Medium.cz) * Utils.sin(Medium.zy));
+                            final float n7 = Medium.cz + (int)((this.m.ground - Medium.cy) * Utils.sin(Medium.zy) + (contY[0] - Medium.cz) * Utils.cos(Medium.zy));
                             if (Utils.ys(n6 + this.maxR, n7) > 0 && Utils.ys(n6 - this.maxR, n7) < Medium.h) {
                                 for (int k = 0; k < this.npl; ++k) {
                                     this.p[k].s(graphics2D, this.x - Medium.x, this.y - Medium.y, this.z - Medium.z, this.xz, this.xy, this.zy, 1);
@@ -1017,7 +1026,7 @@ public class ContO
                         this.m.addsp(this.x - Medium.x, this.z - Medium.z, (int)(this.maxR * 0.8));
                     }
                     else {
-                        this.lowshadow(graphics2D, contY);
+                        this.lowshadow(graphics2D, contZ[0]);
                     }
                 }
                 else {
@@ -1026,8 +1035,7 @@ public class ContO
                     }
                 }
             }
-            final float n8 = Medium.cy + ((this.y - Medium.y - Medium.cy) * Utils.cos(Medium.zy) - (contZ - Medium.cz) * Utils.sin(Medium.zy));
-            if (Utils.ys(n8 + this.maxR, contY) > Medium.ih && Utils.ys(n8 - this.maxR, contY) < Medium.h) {
+            if (up > Medium.ih && down < Medium.h) {
                 if (this.elec && this.m.noelec == 0) {
                     this.electrify(graphics2D);
                 }
@@ -1048,12 +1056,12 @@ public class ContO
                     }
                     this.dsprk(graphics2D, true);
                 }
-                for (int n10 = 0; n10 < this.npl; ++n10) {
-                    this.p[n10].av();
-                }
                 Arrays.sort(p, 0, npl);
                 for (int n17 = 0; n17 < this.npl; ++n17) {
                 	this.p[n17].d(graphics2D, this, this.noline, apparentSize);
+                }
+                for (int n10 = 0; n10 < this.npl; ++n10) {
+                    this.p[n10].av();
                 }
                 if (this.shadow) {
                 	if (this.stg != null)

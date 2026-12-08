@@ -628,18 +628,18 @@ public class Mad
                 }
             }
         }
-        final float[] array = new float[4];
-        final float[] array2 = new float[4];
-        final float[] array3 = new float[4];
+        final float[] wheelX = new float[4];
+        final float[] wheelZ = new float[4];
+        final float[] wheelY = new float[4];
         for (int n13 = 0; n13 < 4; ++n13) {
-            array[n13] = (float)(contO.keyx[n13] + contO.x);
-            array3[n13] = (float)(grat + contO.y);
-            array2[n13] = (float)(contO.z + contO.keyz[n13]);
+            wheelX[n13] = (float)(contO.keyx[n13] + contO.x);
+            wheelY[n13] = (float)(grat + contO.y);
+            wheelZ[n13] = (float)(contO.z + contO.keyz[n13]);
             this.scy[n13] += 7F;
         }
-        Utils.rot(array, array3, contO.x, contO.y, this.pxy, 4);
-        Utils.rot(array3, array2, contO.y, contO.z, this.pzy, 4);
-        Utils.rot(array, array2, contO.x, contO.z, contO.xz, 4);
+        Utils.rot(wheelX, wheelY, contO.x, contO.y, this.pxy, 4);
+        Utils.rot(wheelY, wheelZ, contO.y, contO.z, this.pzy, 4);
+        Utils.rot(wheelX, wheelZ, contO.x, contO.z, contO.xz, 4);
         boolean b3 = false;
         final float n15 = ((this.scx[0] + this.scx[1] + this.scx[2] + this.scx[3]) / 4.0f);
         final float n16 = ((this.scz[0] + this.scz[1] + this.scz[2] + this.scz[3]) / 4.0f);
@@ -658,9 +658,9 @@ public class Mad
             }
         }
         for (int n18 = 0; n18 < 4; ++n18) {
-            array3[n18] += this.scy[n18];
-            array[n18] += (this.scx[0] + this.scx[1] + this.scx[2] + this.scx[3]) / 4.0f;
-            array2[n18] += (this.scz[0] + this.scz[1] + this.scz[2] + this.scz[3]) / 4.0f;
+            wheelY[n18] += this.scy[n18];
+            wheelX[n18] += (this.scx[0] + this.scx[1] + this.scx[2] + this.scx[3]) / 4.0f;
+            wheelZ[n18] += (this.scz[0] + this.scz[1] + this.scz[2] + this.scz[3]) / 4.0f;
         }
         int ncx = (int)((contO.x - trackers.sx) / 3000);
         if (ncx > trackers.ncx) {
@@ -703,13 +703,13 @@ public class Mad
             if (surfaceType == 2) {
                 n25 *= (float)0.55;
             }
-            float n26 = -(this.speed * Utils.sin(contO.xz) * Utils.cos(this.pzy));
-            float n27 = (this.speed * Utils.cos(contO.xz) * Utils.cos(this.pzy));
-            float n28 = -(this.speed * Utils.sin(this.pzy));
+            float speedZ = -(this.speed * Utils.sin(contO.xz) * Utils.cos(this.pzy));
+            float speedX = (this.speed * Utils.cos(contO.xz) * Utils.cos(this.pzy));
+            float speedY = -(this.speed * Utils.sin(this.pzy));
             if (this.capsized || this.dest || checkPoints.haltall) {
-                n26 = 0;
-                n27 = 0;
-                n28 = 0;
+                speedZ = 0;
+                speedX = 0;
+                speedY = 0;
                 n25 = this.cd.grip[this.cn] / 5.0f;
                 if (this.speed > 0.0f) {
                     this.speed -= 2.0f;
@@ -738,8 +738,8 @@ public class Mad
             float n29 = 0.0f;
             float n30 = 0.0f;
             for (int n31 = 0; n31 < 4; ++n31) {
-                if (Math.abs(this.scx[n31] - n26) > n25) {
-                    if (this.scx[n31] < n26) {
+                if (Math.abs(this.scx[n31] - speedZ) > n25) {
+                    if (this.scx[n31] < speedZ) {
                     	this.scx[n31] += n25;
                     }
                     else {
@@ -747,10 +747,10 @@ public class Mad
                     }
                 }
                 else {
-                    this.scx[n31] = (float)n26;
+                    this.scx[n31] = (float)speedZ;
                 }
-                if (Math.abs(this.scz[n31] - n27) > n25) {
-                    if (this.scz[n31] < n27) {
+                if (Math.abs(this.scz[n31] - speedX) > n25) {
+                    if (this.scz[n31] < speedX) {
                     	this.scz[n31] += n25;
                     }
                     else {
@@ -758,10 +758,10 @@ public class Mad
                     }
                 }
                 else {
-                    this.scz[n31] = (float)n27;
+                    this.scz[n31] = (float)speedX;
                 }
-                if (Math.abs(this.scy[n31] - n28) > n25) {
-                    if (this.scy[n31] < n28) {
+                if (Math.abs(this.scy[n31] - speedY) > n25) {
+                    if (this.scy[n31] < speedY) {
                         this.scy[n31] += n25;
                     }
                     else {
@@ -769,7 +769,7 @@ public class Mad
                     }
                 }
                 else {
-                    this.scy[n31] = (float)n28;
+                    this.scy[n31] = (float)speedY;
                 }
                 if (n25 < this.cd.grip[this.cn]) {
                     if (this.txz != contO.xz) {
@@ -784,7 +784,7 @@ public class Mad
                             n38 = 1.2f;
                         }
                         if (this.m.random() > 0.65) {
-                            contO.dust(n31, array[n31], array3[n31], array2[n31], this.scx[n31], this.scz[n31], n38 * this.cd.simag[this.cn], this.tilt, this.capsized && this.mtouch);
+                            contO.dust(n31, wheelX[n31], wheelY[n31], wheelZ[n31], this.scx[n31], this.scz[n31], n38 * this.cd.simag[this.cn], this.tilt, this.capsized && this.mtouch);
                             if (this.im == this.xt.im && !this.capsized) {
                                 this.xt.skid(surfaceType, (float)Math.sqrt(this.scx[n31] * this.scx[n31] + this.scz[n31] * this.scz[n31]));
                             }
@@ -792,10 +792,10 @@ public class Mad
                     }
                     else {
                         if (surfaceType == 1 && this.m.random() > 0.8) {
-                            contO.dust(n31, array[n31], array3[n31], array2[n31], this.scx[n31], this.scz[n31], 1.1f * this.cd.simag[this.cn], this.tilt, this.capsized && this.mtouch);
+                            contO.dust(n31, wheelX[n31], wheelY[n31], wheelZ[n31], this.scx[n31], this.scz[n31], 1.1f * this.cd.simag[this.cn], this.tilt, this.capsized && this.mtouch);
                         }
                         if ((surfaceType == 2 || surfaceType == 3) && this.m.random() > 0.6) {
-                            contO.dust(n31, array[n31], array3[n31], array2[n31], this.scx[n31], this.scz[n31], 1.15f * this.cd.simag[this.cn], this.tilt, this.capsized && this.mtouch);
+                            contO.dust(n31, wheelX[n31], wheelY[n31], wheelZ[n31], this.scx[n31], this.scz[n31], 1.15f * this.cd.simag[this.cn], this.tilt, this.capsized && this.mtouch);
                         }
                     }
                 }
@@ -854,7 +854,7 @@ public class Mad
         float heightAccumulator = 0.0f;
         for (int n42 = 0; n42 < 4; ++n42) {
             wheelGrounded[n42] = (wheelCapsized[n42] = false);
-            if (array3[n42] > 245F) {
+            if (wheelY[n42] > 245F) {
                 ++speedAccumulator;
                 this.wtouch = true;
                 this.gtouch = true;
@@ -870,11 +870,11 @@ public class Mad
                     else {
                         n44 = (float)(n43 + 1.2);
                     }
-                    contO.dust(n42, array[n42], array3[n42], array2[n42], this.scx[n42], this.scz[n42], n44 * this.cd.simag[this.cn], 0, this.capsized && this.mtouch);
+                    contO.dust(n42, wheelX[n42], wheelY[n42], wheelZ[n42], this.scx[n42], this.scz[n42], n44 * this.cd.simag[this.cn], 0, this.capsized && this.mtouch);
                 }
-                array3[n42] = 250.0f;
+                wheelY[n42] = 250.0f;
                 wheelGrounded[n42] = true;
-                heightAccumulator += array3[n42] - 250.0f;
+                heightAccumulator += wheelY[n42] - 250.0f;
                 float n45 = (Math.abs(Utils.sin(this.pxy)) + Math.abs(Utils.sin(this.pzy))) / 3.0f;
                 if (n45 > 0.4) {
                     n45 = 0.4f;
@@ -897,40 +897,40 @@ public class Mad
             final float n48 = heightAccumulator / speedAccumulator;
             for (int n49 = 0; n49 < 4; ++n49) {
                 if (!wheelGrounded[n49]) {
-                    array3[n49] -= n48;
+                    wheelY[n49] -= n48;
                 }
             }
         }
         int touchingNormal = 0;
         for (int n52 = 0; n52 < trackers.sect[ncx][ncz].length; ++n52) {
-            final int n53 = trackers.sect[ncx][ncz][n52];
+            final int trackerID = trackers.sect[ncx][ncz][n52];
             int touchingRamp = 0;
             int touchingFlat = 0;
-            float tXZ = trackers.xz[n53];
-            float tcX = trackers.cx[n53];
-            float tcZ = trackers.cz[n53];
+            float tXZ = trackers.xz[trackerID];
+            float tcX = trackers.cx[trackerID];
+            float tcZ = trackers.cz[trackerID];
 
-        	if (trackers.xz[n53] != 0F) {
-        		Utils.rot(array, array2, tcX, tcZ, -tXZ, 4);
+        	if (trackers.xz[trackerID] != 0F) {
+        		Utils.rot(wheelX, wheelZ, tcX, tcZ, -tXZ, 4);
         		Utils.rot(scx, scz, 0, 0, -tXZ, 4);
         	}
             
             for (int n56 = 0; n56 < 4; ++n56) {
             	
-            	if (wheelCapsized[n56] && (trackers.skd[n53] == 0 || trackers.skd[n53] == 1) && array[n56] > trackers.x[n53] - trackers.radx[n53] && array[n56] < trackers.x[n53] + trackers.radx[n53] && array2[n56] > trackers.z[n53] - trackers.radz[n53] && array2[n56] < trackers.z[n53] + trackers.radz[n53]) {
-            		contO.sprk(array[n56], array3[n56], array2[n56], this.scx[n56], this.scy[n56], this.scz[n56], 1);
+            	if (wheelCapsized[n56] && (trackers.skd[trackerID] == 0 || trackers.skd[trackerID] == 1) && wheelX[n56] > trackers.x[trackerID] - trackers.radx[trackerID] && wheelX[n56] < trackers.x[trackerID] + trackers.radx[trackerID] && wheelZ[n56] > trackers.z[trackerID] - trackers.radz[trackerID] && wheelZ[n56] < trackers.z[trackerID] + trackers.radz[trackerID]) {
+            		contO.sprk(wheelX[n56], wheelY[n56], wheelZ[n56], this.scx[n56], this.scy[n56], this.scz[n56], 1);
             		if (this.im == this.xt.im) {
             			this.xt.gscrape(this.scx[n56], this.scy[n56], this.scz[n56]);
             		}
             	}
             	
-            	if (!wheelTracked[n56] && array[n56] > trackers.x[n53] - trackers.radx[n53] && array[n56] < trackers.x[n53] + trackers.radx[n53] && array2[n56] > trackers.z[n53] - trackers.radz[n53] && array2[n56] < trackers.z[n53] + trackers.radz[n53] && array3[n56] > trackers.y[n53] - trackers.rady[n53] && array3[n56] < trackers.y[n53] + trackers.rady[n53] && (!trackers.decor[n53])) {
-            		if (trackers.xy[n53] == 0 && trackers.zy[n53] == 0 && trackers.y[n53] != 250 && array3[n56] > trackers.y[n53] - 5) {
+            	if (!wheelTracked[n56] && wheelX[n56] > trackers.x[trackerID] - trackers.radx[trackerID] && wheelX[n56] < trackers.x[trackerID] + trackers.radx[trackerID] && wheelZ[n56] > trackers.z[trackerID] - trackers.radz[trackerID] && wheelZ[n56] < trackers.z[trackerID] + trackers.radz[trackerID] && wheelY[n56] > trackers.y[trackerID] - trackers.rady[trackerID] && wheelY[n56] < trackers.y[trackerID] + trackers.rady[trackerID] && !trackers.decor[trackerID]) {
+            		if (trackers.xy[trackerID] == 0 && trackers.zy[trackerID] == 0 && trackers.y[trackerID] != 250 && wheelY[n56] > trackers.y[trackerID] - 5) {
             			++touchingFlat;
             			this.wtouch = true;
             			this.gtouch = true;
             			if (!b3 && this.scy[n56] != 7.0f) {
-            				float n57 = this.scy[n56] / 333.33f;
+            				float n57 = this.scy[n56] * .003F;
             				if (n57 > 0.3) {
             					n57 = 0.3f;
             				}
@@ -941,11 +941,11 @@ public class Mad
             				else {
             					n58 = (float)(n57 + 1.2);
             				}
-            				contO.dust(n56, array[n56], array3[n56], array2[n56], this.scx[n56], this.scz[n56], n58 * this.cd.simag[this.cn], 0, this.capsized && this.mtouch);
+            				contO.dust(n56, wheelX[n56], wheelY[n56], wheelZ[n56], this.scx[n56], this.scz[n56], n58 * this.cd.simag[this.cn], 0, this.capsized && this.mtouch);
             			}
-            			array3[n56] = (float)trackers.y[n53];
-            			if (this.capsized && (trackers.skd[n53] == 0 || trackers.skd[n53] == 1)) {
-            				contO.sprk(array[n56], array3[n56], array2[n56], this.scx[n56], this.scy[n56], this.scz[n56], 1);
+            			wheelY[n56] = (float)trackers.y[trackerID];
+            			if (this.capsized && (trackers.skd[trackerID] == 0 || trackers.skd[trackerID] == 1)) {
+            				contO.sprk(wheelX[n56], wheelY[n56], wheelZ[n56], this.scx[n56], this.scy[n56], this.scz[n56], 1);
             				if (this.im == this.xt.im) {
             					this.xt.gscrape(this.scx[n56], this.scy[n56], this.scz[n56]);
             				}
@@ -960,33 +960,25 @@ public class Mad
             			}
             			this.regy(n56, Math.abs(this.scy[n56] * n60), contO);
             			if (this.scy[n56] > 0.0f) {
-            				final float[] scy5 = this.scy;
-            				final int n61 = n56;
-            				scy5[n61] -= Math.abs(this.scy[n56] * n60);
+            				this.scy[n56] -= Math.abs(this.scy[n56] * n60);
             			}
             			wheelTracked[n56] = true;
             		}
-            		if (trackers.zy[n53] == -90 && array2[n56] < trackers.z[n53] + trackers.radz[n53] && (this.scz[n56] < 0.0f || trackers.radz[n53] == 287)) {
+            		if (trackers.zy[trackerID] == -90 && wheelZ[n56] < trackers.z[trackerID] + trackers.radz[trackerID] && (this.scz[n56] < 0.0f || trackers.radz[trackerID] == 287)) {
             			for (int n62 = 0; n62 < 4; ++n62) {
-            				if (n56 != n62 && array2[n62] >= trackers.z[n53] + trackers.radz[n53]) {
-            					final float[] array11 = array2;
-            					final int n63 = n62;
-            					array11[n63] -= array2[n56] - (trackers.z[n53] + trackers.radz[n53]);
+            				if (n56 != n62 && wheelZ[n62] >= trackers.z[trackerID] + trackers.radz[trackerID]) {
+            					wheelZ[n62] -= wheelZ[n56] - (trackers.z[trackerID] + trackers.radz[trackerID]);
             				}
             			}
-            			array2[n56] = (float)(trackers.z[n53] + trackers.radz[n53]);
-            			if (trackers.skd[n53] != 2) {
-            				final int[] array12 = this.crank[0];
-            				final int n64 = n56;
-            				++array12[n64];
+            			wheelZ[n56] = (float)(trackers.z[trackerID] + trackers.radz[trackerID]);
+            			if (trackers.skd[trackerID] != 2) {
+            				++this.crank[0][n56];
             			}
-            			if (trackers.skd[n53] == 5 && this.m.random() > this.m.random()) {
-            				final int[] array13 = this.crank[0];
-            				final int n65 = n56;
-            				++array13[n65];
+            			if (trackers.skd[trackerID] == 5 && this.m.random() > this.m.random()) {
+            				++this.crank[0][n56];
             			}
             			if (this.crank[0][n56] > 1) {
-            				contO.sprk(array[n56], array3[n56], array2[n56], this.scx[n56], this.scy[n56], this.scz[n56], 0);
+            				contO.sprk(wheelX[n56], wheelY[n56], wheelZ[n56], this.scx[n56], this.scy[n56], this.scz[n56], 0);
             				if (this.im == this.xt.im) {
             					this.xt.scrape(this.scx[n56], this.scy[n56], this.scz[n56]);
             				}
@@ -1002,38 +994,30 @@ public class Mad
             			if (n67 < 1.1) {
             				n67 = 1.1f;
             			}
-            			this.regz(n56, Math.abs(this.scz[n56] * n67 * trackers.dam[n53]), contO);
-            			final float[] scz3 = this.scz;
-            			final int n68 = n56;
-            			scz3[n68] += Math.abs(this.scz[n56] * n67);
+            			this.regz(n56, Math.abs(this.scz[n56] * n67 * trackers.dam[trackerID]), contO);
+            			this.scz[n56] += Math.abs(this.scz[n56] * n67);
             			this.skid = 2;
             			b2 = true;
             			wheelTracked[n56] = true;
-            			if (!trackers.notwall[n53]) {
-            				control.wall = n53;
+            			if (!trackers.notwall[trackerID]) {
+            				control.wall = trackerID;
             			}
             		}
-            		if (trackers.zy[n53] == 90 && array2[n56] > trackers.z[n53] - trackers.radz[n53] && (this.scz[n56] > 0.0f || trackers.radz[n53] == 287)) {
+            		if (trackers.zy[trackerID] == 90 && wheelZ[n56] > trackers.z[trackerID] - trackers.radz[trackerID] && (this.scz[n56] > 0.0f || trackers.radz[trackerID] == 287)) {
             			for (int n69 = 0; n69 < 4; ++n69) {
-            				if (n56 != n69 && array2[n69] <= trackers.z[n53] - trackers.radz[n53]) {
-            					final float[] array14 = array2;
-            					final int n70 = n69;
-            					array14[n70] -= array2[n56] - (trackers.z[n53] - trackers.radz[n53]);
+            				if (n56 != n69 && wheelZ[n69] <= trackers.z[trackerID] - trackers.radz[trackerID]) {
+            					wheelZ[n69] -= wheelZ[n56] - (trackers.z[trackerID] - trackers.radz[trackerID]);
             				}
             			}
-            			array2[n56] = (float)(trackers.z[n53] - trackers.radz[n53]);
-            			if (trackers.skd[n53] != 2) {
-            				final int[] array15 = this.crank[1];
-            				final int n71 = n56;
-            				++array15[n71];
+            			wheelZ[n56] = (float)(trackers.z[trackerID] - trackers.radz[trackerID]);
+            			if (trackers.skd[trackerID] != 2) {
+            				++this.crank[1][n56];
             			}
-            			if (trackers.skd[n53] == 5 && this.m.random() > this.m.random()) {
-            				final int[] array16 = this.crank[1];
-            				final int n72 = n56;
-            				++array16[n72];
+            			if (trackers.skd[trackerID] == 5 && this.m.random() > this.m.random()) {
+            				++this.crank[1][n56];
             			}
             			if (this.crank[1][n56] > 1) {
-            				contO.sprk(array[n56], array3[n56], array2[n56], this.scx[n56], this.scy[n56], this.scz[n56], 0);
+            				contO.sprk(wheelX[n56], wheelY[n56], wheelZ[n56], this.scx[n56], this.scy[n56], this.scz[n56], 0);
             				if (this.im == this.xt.im) {
             					this.xt.scrape(this.scx[n56], this.scy[n56], this.scz[n56]);
             				}
@@ -1049,38 +1033,31 @@ public class Mad
             			if (n74 < 1.1) {
             				n74 = 1.1f;
             			}
-            			this.regz(n56, -Math.abs(this.scz[n56] * n74 * trackers.dam[n53]), contO);
-            			final float[] scz4 = this.scz;
-            			final int n75 = n56;
-            			scz4[n75] -= Math.abs(this.scz[n56] * n74);
+            			this.regz(n56, -Math.abs(this.scz[n56] * n74 * trackers.dam[trackerID]), contO);
+            			this.scz[n56] -= Math.abs(this.scz[n56] * n74);
             			this.skid = 2;
             			b2 = true;
             			wheelTracked[n56] = true;
-            			if (!trackers.notwall[n53]) {
-            				control.wall = n53;
+            			if (!trackers.notwall[trackerID]) {
+            				control.wall = trackerID;
             			}
             		}
-            		if (trackers.xy[n53] == -90 && array[n56] < trackers.x[n53] + trackers.radx[n53] && (this.scx[n56] < 0.0f || trackers.radx[n53] == 287)) {
+            		if (trackers.xy[trackerID] == -90 && wheelX[n56] < trackers.x[trackerID] + trackers.radx[trackerID] && (this.scx[n56] < 0.0f || trackers.radx[trackerID] == 287)) {
             			for (int n76 = 0; n76 < 4; ++n76) {
-            				if (n56 != n76 && array[n76] >= trackers.x[n53] + trackers.radx[n53]) {
-            					final float[] array17 = array;
-            					final int n77 = n76;
-            					array17[n77] -= array[n56] - (trackers.x[n53] + trackers.radx[n53]);
+            				if (n56 != n76 && wheelX[n76] >= trackers.x[trackerID] + trackers.radx[trackerID]) {
+            					wheelX[n76] -= wheelX[n56] - (trackers.x[trackerID] + trackers.radx[trackerID]);
             				}
             			}
-            			array[n56] = (float)(trackers.x[n53] + trackers.radx[n53]);
-            			if (trackers.skd[n53] != 2) {
-            				final int[] array18 = this.crank[2];
+            			wheelX[n56] = (float)(trackers.x[trackerID] + trackers.radx[trackerID]);
+            			if (trackers.skd[trackerID] != 2) {
             				final int n78 = n56;
-            				++array18[n78];
+            				++this.crank[2][n78];
             			}
-            			if (trackers.skd[n53] == 5 && this.m.random() > this.m.random()) {
-            				final int[] array19 = this.crank[2];
-            				final int n79 = n56;
-            				++array19[n79];
+            			if (trackers.skd[trackerID] == 5 && this.m.random() > this.m.random()) {
+            				++this.crank[2][n56];
             			}
             			if (this.crank[2][n56] > 1) {
-            				contO.sprk(array[n56], array3[n56], array2[n56], this.scx[n56], this.scy[n56], this.scz[n56], 0);
+            				contO.sprk(wheelX[n56], wheelY[n56], wheelZ[n56], this.scx[n56], this.scy[n56], this.scz[n56], 0);
             				if (this.im == this.xt.im) {
             					this.xt.scrape(this.scx[n56], this.scy[n56], this.scz[n56]);
             				}
@@ -1096,38 +1073,30 @@ public class Mad
             			if (n81 < 1.1) {
             				n81 = 1.1f;
             			}
-            			this.regx(n56, Math.abs(this.scx[n56] * n81 * trackers.dam[n53]), contO);
-            			final float[] scx3 = this.scx;
-            			final int n82 = n56;
-            			scx3[n82] += Math.abs(this.scx[n56] * n81);
+            			this.regx(n56, Math.abs(this.scx[n56] * n81 * trackers.dam[trackerID]), contO);
+            			this.scx[n56] += Math.abs(this.scx[n56] * n81);
             			this.skid = 2;
             			b2 = true;
             			wheelTracked[n56] = true;
-            			if (!trackers.notwall[n53]) {
-            				control.wall = n53;
+            			if (!trackers.notwall[trackerID]) {
+            				control.wall = trackerID;
             			}
             		}
-            		if (trackers.xy[n53] == 90 && array[n56] > trackers.x[n53] - trackers.radx[n53] && (this.scx[n56] > 0.0f || trackers.radx[n53] == 287)) {
+            		if (trackers.xy[trackerID] == 90 && wheelX[n56] > trackers.x[trackerID] - trackers.radx[trackerID] && (this.scx[n56] > 0.0f || trackers.radx[trackerID] == 287)) {
             			for (int n83 = 0; n83 < 4; ++n83) {
-            				if (n56 != n83 && array[n83] <= trackers.x[n53] - trackers.radx[n53]) {
-            					final float[] array20 = array;
-            					final int n84 = n83;
-            					array20[n84] -= array[n56] - (trackers.x[n53] - trackers.radx[n53]);
+            				if (n56 != n83 && wheelX[n83] <= trackers.x[trackerID] - trackers.radx[trackerID]) {
+            					wheelX[n83] -= wheelX[n56] - (trackers.x[trackerID] - trackers.radx[trackerID]);
             				}
             			}
-            			array[n56] = (float)(trackers.x[n53] - trackers.radx[n53]);
-            			if (trackers.skd[n53] != 2) {
-            				final int[] array21 = this.crank[3];
-            				final int n85 = n56;
-            				++array21[n85];
+            			wheelX[n56] = (float)(trackers.x[trackerID] - trackers.radx[trackerID]);
+            			if (trackers.skd[trackerID] != 2) {
+            				++this.crank[3][n56];
             			}
-            			if (trackers.skd[n53] == 5 && this.m.random() > this.m.random()) {
-            				final int[] array22 = this.crank[3];
-            				final int n86 = n56;
-            				++array22[n86];
+            			if (trackers.skd[trackerID] == 5 && this.m.random() > this.m.random()) {
+            				++this.crank[3][n56];
             			}
             			if (this.crank[3][n56] > 1) {
-            				contO.sprk(array[n56], array3[n56], array2[n56], this.scx[n56], this.scy[n56], this.scz[n56], 0);
+            				contO.sprk(wheelX[n56], wheelY[n56], wheelZ[n56], this.scx[n56], this.scy[n56], this.scz[n56], 0);
             				if (this.im == this.xt.im) {
             					this.xt.scrape(this.scx[n56], this.scy[n56], this.scz[n56]);
             				}
@@ -1143,33 +1112,29 @@ public class Mad
             			if (n88 < 1.1) {
             				n88 = 1.1f;
             			}
-            			this.regx(n56, -Math.abs(this.scx[n56] * n88 * trackers.dam[n53]), contO);
-            			final float[] scx4 = this.scx;
-            			final int n89 = n56;
-            			scx4[n89] -= Math.abs(this.scx[n56] * n88);
+            			this.regx(n56, -Math.abs(this.scx[n56] * n88 * trackers.dam[trackerID]), contO);
+            			this.scx[n56] -= Math.abs(this.scx[n56] * n88);
             			this.skid = 2;
             			b2 = true;
             			wheelTracked[n56] = true;
-            			if (!trackers.notwall[n53]) {
-            				control.wall = n53;
+            			if (!trackers.notwall[trackerID]) {
+            				control.wall = trackerID;
             			}
             		}
-            		if (trackers.zy[n53] != 0 && trackers.zy[n53] != 90 && trackers.zy[n53] != -90) {
-            			final float n90 = 90 + trackers.zy[n53];
-            			float n91 = 1.0f + (50 - Math.abs(trackers.zy[n53])) / 30.0f;
+            		if (trackers.zy[trackerID] != 0 && trackers.zy[trackerID] != 90 && trackers.zy[trackerID] != -90) {
+            			final float n90 = 90 + trackers.zy[trackerID];
+            			float n91 = 1.0f + (50 - Math.abs(trackers.zy[trackerID])) / 30.0f;
             			if (n91 < 1.0f) {
             				n91 = 1.0f;
             			}
-            			final float n92 = trackers.y[n53] + ((array3[n56] - trackers.y[n53]) * Utils.cos(n90) - (array2[n56] - trackers.z[n53]) * Utils.sin(n90));
-            			float n93 = trackers.z[n53] + ((array3[n56] - trackers.y[n53]) * Utils.sin(n90) + (array2[n56] - trackers.z[n53]) * Utils.cos(n90));
-            			if (n93 > trackers.z[n53] && n93 < trackers.z[n53] + 200) {
-            				final float[] scy6 = this.scy;
-            				final int n94 = n56;
-            				scy6[n94] -= (n93 - trackers.z[n53]) / n91;
-            				n93 = (float)trackers.z[n53];
+            			final float n92 = trackers.y[trackerID] + ((wheelY[n56] - trackers.y[trackerID]) * Utils.cos(n90) - (wheelZ[n56] - trackers.z[trackerID]) * Utils.sin(n90));
+            			float n93 = trackers.z[trackerID] + ((wheelY[n56] - trackers.y[trackerID]) * Utils.sin(n90) + (wheelZ[n56] - trackers.z[trackerID]) * Utils.cos(n90));
+            			if (n93 > trackers.z[trackerID] && n93 < trackers.z[trackerID] + 200) {
+            				this.scy[n56] -= (n93 - trackers.z[trackerID]) / n91;
+            				n93 = (float)trackers.z[trackerID];
             			}
-            			if (n93 > trackers.z[n53] - 30) {
-            				if (trackers.skd[n53] == 2) {
+            			if (n93 > trackers.z[trackerID] - 30) {
+            				if (trackers.skd[trackerID] == 2) {
             					++touchingRamp;
             				}
             				else {
@@ -1177,36 +1142,34 @@ public class Mad
             				}
             				this.wtouch = true;
             				this.gtouch = false;
-            				if (this.capsized && (trackers.skd[n53] == 0 || trackers.skd[n53] == 1)) {
-            					contO.sprk(array[n56], array3[n56], array2[n56], this.scx[n56], this.scy[n56], this.scz[n56], 1);
+            				if (this.capsized && (trackers.skd[trackerID] == 0 || trackers.skd[trackerID] == 1)) {
+            					contO.sprk(wheelX[n56], wheelY[n56], wheelZ[n56], this.scx[n56], this.scy[n56], this.scz[n56], 1);
             					if (this.im == this.xt.im) {
             						this.xt.gscrape(this.scx[n56], this.scy[n56], this.scz[n56]);
             					}
             				}
             				if (!b3 && surfaceType != 0) {
-            					contO.dust(n56, array[n56], array3[n56], array2[n56], this.scx[n56], this.scz[n56], 1.4f * this.cd.simag[this.cn], 0, this.capsized && this.mtouch);
+            					contO.dust(n56, wheelX[n56], wheelY[n56], wheelZ[n56], this.scx[n56], this.scz[n56], 1.4f * this.cd.simag[this.cn], 0, this.capsized && this.mtouch);
             				}
             			}
-            			array3[n56] = trackers.y[n53] + ((n92 - trackers.y[n53]) * Utils.cos(-n90) - (n93 - trackers.z[n53]) * Utils.sin(-n90));
-            			array2[n56] = trackers.z[n53] + ((n92 - trackers.y[n53]) * Utils.sin(-n90) + (n93 - trackers.z[n53]) * Utils.cos(-n90));
+            			wheelY[n56] = trackers.y[trackerID] + ((n92 - trackers.y[trackerID]) * Utils.cos(-n90) - (n93 - trackers.z[trackerID]) * Utils.sin(-n90));
+            			wheelZ[n56] = trackers.z[trackerID] + ((n92 - trackers.y[trackerID]) * Utils.sin(-n90) + (n93 - trackers.z[trackerID]) * Utils.cos(-n90));
             			wheelTracked[n56] = true;
             		}
-            		if (trackers.xy[n53] != 0 && trackers.xy[n53] != 90 && trackers.xy[n53] != -90) {
-            			final float n95 = 90 + trackers.xy[n53];
-            			float n96 = 1.0f + (50 - Math.abs(trackers.xy[n53])) / 30.0f;
+            		if (trackers.xy[trackerID] != 0 && trackers.xy[trackerID] != 90 && trackers.xy[trackerID] != -90) {
+            			final float n95 = 90 + trackers.xy[trackerID];
+            			float n96 = 1.0f + (50 - Math.abs(trackers.xy[trackerID])) / 30.0f;
             			if (n96 < 1.0f) {
             				n96 = 1.0f;
             			}
-            			final float n97 = trackers.y[n53] + ((array3[n56] - trackers.y[n53]) * Utils.cos(n95) - (array[n56] - trackers.x[n53]) * Utils.sin(n95));
-            			float n98 = trackers.x[n53] + ((array3[n56] - trackers.y[n53]) * Utils.sin(n95) + (array[n56] - trackers.x[n53]) * Utils.cos(n95));
-            			if (n98 > trackers.x[n53] && n98 < trackers.x[n53] + 200) {
-            				final float[] scy7 = this.scy;
-            				final int n99 = n56;
-            				scy7[n99] -= (n98 - trackers.x[n53]) / n96;
-            				n98 = (float)trackers.x[n53];
+            			final float n97 = trackers.y[trackerID] + ((wheelY[n56] - trackers.y[trackerID]) * Utils.cos(n95) - (wheelX[n56] - trackers.x[trackerID]) * Utils.sin(n95));
+            			float n98 = trackers.x[trackerID] + ((wheelY[n56] - trackers.y[trackerID]) * Utils.sin(n95) + (wheelX[n56] - trackers.x[trackerID]) * Utils.cos(n95));
+            			if (n98 > trackers.x[trackerID] && n98 < trackers.x[trackerID] + 200) {
+            				this.scy[n56] -= (n98 - trackers.x[trackerID]) / n96;
+            				n98 = (float)trackers.x[trackerID];
             			}
-            			if (n98 > trackers.x[n53] - 30) {
-            				if (trackers.skd[n53] == 2) {
+            			if (n98 > trackers.x[trackerID] - 30) {
+            				if (trackers.skd[trackerID] == 2) {
             					++touchingRamp;
             				}
             				else {
@@ -1214,26 +1177,26 @@ public class Mad
             				}
             				this.wtouch = true;
             				this.gtouch = false;
-            				if (this.capsized && (trackers.skd[n53] == 0 || trackers.skd[n53] == 1)) {
-            					contO.sprk(array[n56], array3[n56], array2[n56], this.scx[n56], this.scy[n56], this.scz[n56], 1);
+            				if (this.capsized && (trackers.skd[trackerID] == 0 || trackers.skd[trackerID] == 1)) {
+            					contO.sprk(wheelX[n56], wheelY[n56], wheelZ[n56], this.scx[n56], this.scy[n56], this.scz[n56], 1);
             					if (this.im == this.xt.im) {
             						this.xt.gscrape(this.scx[n56], this.scy[n56], this.scz[n56]);
             					}
             				}
             				if (!b3 && surfaceType != 0) {
-            					contO.dust(n56, array[n56], array3[n56], array2[n56], this.scx[n56], this.scz[n56], 1.4f * this.cd.simag[this.cn], 0, this.capsized && this.mtouch);
+            					contO.dust(n56, wheelX[n56], wheelY[n56], wheelZ[n56], this.scx[n56], this.scz[n56], 1.4f * this.cd.simag[this.cn], 0, this.capsized && this.mtouch);
             				}
             			}
-            			array3[n56] = trackers.y[n53] + ((n97 - trackers.y[n53]) * Utils.cos(-n95) - (n98 - trackers.x[n53]) * Utils.sin(-n95));
-            			array[n56] = trackers.x[n53] + ((n97 - trackers.y[n53]) * Utils.sin(-n95) + (n98 - trackers.x[n53]) * Utils.cos(-n95));
+            			wheelY[n56] = trackers.y[trackerID] + ((n97 - trackers.y[trackerID]) * Utils.cos(-n95) - (n98 - trackers.x[trackerID]) * Utils.sin(-n95));
+            			wheelX[n56] = trackers.x[trackerID] + ((n97 - trackers.y[trackerID]) * Utils.sin(-n95) + (n98 - trackers.x[trackerID]) * Utils.cos(-n95));
             			wheelTracked[n56] = true;
             		}
             	}
 
             }
 
-        	if (trackers.xz[n53] != 0F) {
-        		Utils.rot(array, array2, tcX, tcZ, tXZ, 4);
+        	if (trackers.xz[trackerID] != 0F) {
+        		Utils.rot(wheelX, wheelZ, tcX, tcZ, tXZ, 4);
         		Utils.rot(scx, scz, 0, 0, tXZ, 4);
         	}
 
@@ -1267,7 +1230,7 @@ public class Mad
             else {
                 n102 = 1;
             }
-            final float a5 = (float) (Math.sqrt((array2[0] - array2[2]) * (array2[0] - array2[2]) + (array3[0] - array3[2]) * (array3[0] - array3[2]) + (array[0] - array[2]) * (array[0] - array[2])) / (Math.abs(contO.keyz[0]) + Math.abs(contO.keyz[2])));
+            final float a5 = (float) (Math.sqrt((wheelZ[0] - wheelZ[2]) * (wheelZ[0] - wheelZ[2]) + (wheelY[0] - wheelY[2]) * (wheelY[0] - wheelY[2]) + (wheelX[0] - wheelX[2]) * (wheelX[0] - wheelX[2])) / (Math.abs(contO.keyz[0]) + Math.abs(contO.keyz[2])));
             if (a5 >= 0.9998) {
                 a = n102;
             }
@@ -1283,7 +1246,7 @@ public class Mad
             else {
                 n103 = 1;
             }
-            final float a6 = (float) (Math.sqrt((array2[1] - array2[3]) * (array2[1] - array2[3]) + (array3[1] - array3[3]) * (array3[1] - array3[3]) + (array[1] - array[3]) * (array[1] - array[3])) / (Math.abs(contO.keyz[1]) + Math.abs(contO.keyz[3])));
+            final float a6 = (float) (Math.sqrt((wheelZ[1] - wheelZ[3]) * (wheelZ[1] - wheelZ[3]) + (wheelY[1] - wheelY[3]) * (wheelY[1] - wheelY[3]) + (wheelX[1] - wheelX[3]) * (wheelX[1] - wheelX[3])) / (Math.abs(contO.keyz[1]) + Math.abs(contO.keyz[3])));
             if (a6 >= 0.9998) {
                 a2 = n103;
             }
@@ -1299,7 +1262,7 @@ public class Mad
             else {
                 n104 = 1;
             }
-            final float a7 = (float) (Math.sqrt((array2[0] - array2[1]) * (array2[0] - array2[1]) + (array3[0] - array3[1]) * (array3[0] - array3[1]) + (array[0] - array[1]) * (array[0] - array[1])) / (Math.abs(contO.keyx[0]) + Math.abs(contO.keyx[1])));
+            final float a7 = (float) (Math.sqrt((wheelZ[0] - wheelZ[1]) * (wheelZ[0] - wheelZ[1]) + (wheelY[0] - wheelY[1]) * (wheelY[0] - wheelY[1]) + (wheelX[0] - wheelX[1]) * (wheelX[0] - wheelX[1])) / (Math.abs(contO.keyx[0]) + Math.abs(contO.keyx[1])));
             if (a7 >= 0.9998) {
                 a3 = n104;
             }
@@ -1315,7 +1278,7 @@ public class Mad
             else {
                 n105 = 1;
             }
-            final float a8 = (float) (Math.sqrt((array2[2] - array2[3]) * (array2[2] - array2[3]) + (array3[2] - array3[3]) * (array3[2] - array3[3]) + (array[2] - array[3]) * (array[2] - array[3])) / (Math.abs(contO.keyx[2]) + Math.abs(contO.keyx[3])));
+            final float a8 = (float) (Math.sqrt((wheelZ[2] - wheelZ[3]) * (wheelZ[2] - wheelZ[3]) + (wheelY[2] - wheelY[3]) * (wheelY[2] - wheelY[3]) + (wheelX[2] - wheelX[3]) * (wheelX[2] - wheelX[3])) / (Math.abs(contO.keyx[2]) + Math.abs(contO.keyx[3])));
             if (a8 >= 0.9998) {
                 a4 = n105;
             }
@@ -1413,7 +1376,7 @@ public class Mad
         else {
             this.cntouch = 0;
         }
-        contO.y = ((array3[0] + array3[1] + array3[2] + array3[3]) / 4.0f - grat * Utils.cos(this.pzy) * Utils.cos(this.pxy) + n6);
+        contO.y = ((wheelY[0] + wheelY[1] + wheelY[2] + wheelY[3]) / 4.0f - grat * Utils.cos(this.pzy) * Utils.cos(this.pxy) + n6);
         int n107;
         if (zyinv) {
             n107 = -1;
@@ -1421,8 +1384,8 @@ public class Mad
         else {
             n107 = 1;
         }
-        contO.x = ((array[0] - contO.keyx[0] * Utils.cos(contO.xz) + n107 * contO.keyz[0] * Utils.sin(contO.xz) + array[1] - contO.keyx[1] * Utils.cos(contO.xz) + n107 * contO.keyz[1] * Utils.sin(contO.xz) + array[2] - contO.keyx[2] * Utils.cos(contO.xz) + n107 * contO.keyz[2] * Utils.sin(contO.xz) + array[3] - contO.keyx[3] * Utils.cos(contO.xz) + n107 * contO.keyz[3] * Utils.sin(contO.xz)) / 4.0f + grat * Utils.sin(this.pxy) * Utils.cos(contO.xz) - grat * Utils.sin(this.pzy) * Utils.sin(contO.xz) + n4);
-        contO.z = ((array2[0] - n107 * contO.keyz[0] * Utils.cos(contO.xz) - contO.keyx[0] * Utils.sin(contO.xz) + array2[1] - n107 * contO.keyz[1] * Utils.cos(contO.xz) - contO.keyx[1] * Utils.sin(contO.xz) + array2[2] - n107 * contO.keyz[2] * Utils.cos(contO.xz) - contO.keyx[2] * Utils.sin(contO.xz) + array2[3] - n107 * contO.keyz[3] * Utils.cos(contO.xz) - contO.keyx[3] * Utils.sin(contO.xz)) / 4.0f + grat * Utils.sin(this.pxy) * Utils.sin(contO.xz) - grat * Utils.sin(this.pzy) * Utils.cos(contO.xz) + n5);
+        contO.x = ((wheelX[0] - contO.keyx[0] * Utils.cos(contO.xz) + n107 * contO.keyz[0] * Utils.sin(contO.xz) + wheelX[1] - contO.keyx[1] * Utils.cos(contO.xz) + n107 * contO.keyz[1] * Utils.sin(contO.xz) + wheelX[2] - contO.keyx[2] * Utils.cos(contO.xz) + n107 * contO.keyz[2] * Utils.sin(contO.xz) + wheelX[3] - contO.keyx[3] * Utils.cos(contO.xz) + n107 * contO.keyz[3] * Utils.sin(contO.xz)) / 4.0f + grat * Utils.sin(this.pxy) * Utils.cos(contO.xz) - grat * Utils.sin(this.pzy) * Utils.sin(contO.xz) + n4);
+        contO.z = ((wheelZ[0] - n107 * contO.keyz[0] * Utils.cos(contO.xz) - contO.keyx[0] * Utils.sin(contO.xz) + wheelZ[1] - n107 * contO.keyz[1] * Utils.cos(contO.xz) - contO.keyx[1] * Utils.sin(contO.xz) + wheelZ[2] - n107 * contO.keyz[2] * Utils.cos(contO.xz) - contO.keyx[2] * Utils.sin(contO.xz) + wheelZ[3] - n107 * contO.keyz[3] * Utils.cos(contO.xz) - contO.keyx[3] * Utils.sin(contO.xz)) / 4.0f + grat * Utils.sin(this.pxy) * Utils.sin(contO.xz) - grat * Utils.sin(this.pzy) * Utils.cos(contO.xz) + n5);
         if (Math.abs(this.speed) > 10.0f || !this.mtouch) {
             if (Math.abs(this.pxy - contO.xy) >= 4) {
                 if (this.pxy > contO.xy) {

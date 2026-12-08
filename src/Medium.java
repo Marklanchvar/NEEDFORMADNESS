@@ -46,7 +46,7 @@ public class Medium
     int nsp;
     float[] spx;
     float[] spz;
-    int[] sprad;
+    float[] sprad;
     boolean td;
     int bcxz;
     boolean bt;
@@ -151,7 +151,7 @@ public class Medium
         this.nsp = 0;
         this.spx = new float[7];
         this.spz = new float[7];
-        this.sprad = new int[7];
+        this.sprad = new float[7];
         this.td = false;
         this.bcxz = 0;
         this.bt = false;
