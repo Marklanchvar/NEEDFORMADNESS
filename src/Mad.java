@@ -847,7 +847,7 @@ public class Mad
         else if (this.skid != 2) {
             this.skid = 2;
         }
-        int speedAccumulator = 0;
+        int what = 0;
         final boolean[] wheelTracked = new boolean[4];
         final boolean[] wheelCapsized = new boolean[4];
         final boolean[] wheelGrounded = new boolean[4];
@@ -855,7 +855,7 @@ public class Mad
         for (int n42 = 0; n42 < 4; ++n42) {
             wheelGrounded[n42] = (wheelCapsized[n42] = false);
             if (wheelY[n42] > 245F) {
-                ++speedAccumulator;
+                ++what;
                 this.wtouch = true;
                 this.gtouch = true;
                 if (!b3 && this.scy[n42] != 7F) {
@@ -893,8 +893,8 @@ public class Mad
             }
             wheelTracked[n42] = false;
         }
-        if (speedAccumulator != 0) {
-            final float n48 = heightAccumulator / speedAccumulator;
+        if (what != 0) {
+            final float n48 = heightAccumulator / what;
             for (int n49 = 0; n49 < 4; ++n49) {
                 if (!wheelGrounded[n49]) {
                     wheelY[n49] -= n48;
@@ -1204,7 +1204,7 @@ public class Mad
                 this.mtouch = true;
             }
             if (touchingFlat == 4) {
-                speedAccumulator = 4;
+                what = 4;
             }
         }
         if (touchingNormal == 4) {
@@ -1323,7 +1323,7 @@ public class Mad
         else {
             this.pxy -= a3;
         }
-        if (speedAccumulator == 4) {
+        if (what == 4) {
             int n106 = 0;
             while (this.pzy < 360) {
                 this.pzy += 360;
