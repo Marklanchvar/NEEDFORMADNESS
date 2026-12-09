@@ -36,7 +36,6 @@ public class CarDefine
     int[] cclass;
     String[] names;
     int[] enginsignature;
-    int nlcars;
     String[] createdby;
     int nl;
     int reco;
@@ -80,8 +79,8 @@ public class CarDefine
         this.cclass = new int[] { 0, 0, 0, 0, 0, 1, 2, 2, 2, 2, 3, 4, 4, 4, 4, 4};
         this.names = new String[] { "Tornado Shark", "Formula 7", "Wow Caninaro", "La Vita Crab", "Nimi", "MAX Revenge", "Lead Oxide", "Kool Kat", "Drifter X", "Sword of Justice", "High Rider", "EL KING", "Mighty Eight", "M A S H E E N", "Radical One", "DR Monstaa"};
         this.enginsignature = new int[] { 0, 1, 2, 1, 0, 3, 2, 2, 1, 0, 3, 4, 1, 4, 0, 3};
-        this.nlcars = 0;
-        this.createdby = new String[16];
+        this.createdby = new String[] { "Omar Waly", "Omar Waly", "Omar Waly", "Omar Waly", "Omar Waly", "Omar Waly", "Omar Waly", "Omar Waly",
+        		 "Omar Waly", "Omar Waly", "Omar Waly", "Omar Waly", "Omar Waly", "Omar Waly", "Omar Waly", "Omar Waly" };
         this.nl = 0;
         this.reco = -2;
         this.haltload = 0;
@@ -100,6 +99,23 @@ public class CarDefine
         this.m = m;
         this.t = t;
         this.gs = gs;
+
+        for (int i = 0; i < 16; ++i) {
+            final File file = new File("" + Madness.fpath + "cars/" + i + ".txt");
+            try {
+                final BufferedReader bufferedReader = new BufferedReader(new FileReader(file));
+                final StringBuilder stats = new StringBuilder();
+                String line;
+                while ((line = bufferedReader.readLine()) != null) {
+                    stats.append(line).append('\n');
+                }
+                bufferedReader.close();
+                this.loadstat(stats.toString().getBytes(), this.names[i], 0, this.flipy[i], 0, i);
+            }
+            catch (final Exception ex) {
+                System.out.println("Error Loading Car Stats: " + ex);
+            }
+        }
     }
     
     public void loadstat(final byte[] buf, final String s, final float maxR, final float roofat, final int n3, final int n4) {
@@ -112,12 +128,99 @@ public class CarDefine
         final int[] array3 = { 50, 50, 50 };
         this.enginsignature[n4] = 0;
         float n6 = 0.0f;
-        this.createdby[n4 - 16] = "Unkown User";
+        if (n4 >= 16 && n4 - 16 < this.createdby.length) {
+            this.createdby[n4 - 16] = "Unkown User";
+        }
         try {
             final DataInputStream dataInputStream = new DataInputStream(new ByteArrayInputStream(buf));
             String line;
             while ((line = dataInputStream.readLine()) != null) {
                 final String trim = line.trim();
+                if (trim.startsWith("name(")) {
+                    this.names[n4] = Utils.getstring("name", trim, 0);
+                }
+                if (trim.startsWith("swits(")) {
+                    for (int i = 0; i < 3; ++i) {
+                        this.swits[n4][i] = Utils.getint("swits", trim, i);
+                    }
+                }
+                if (trim.startsWith("acelf(")) {
+                    for (int i = 0; i < 3; ++i) {
+                        this.acelf[n4][i] = Utils.getfloat("acelf", trim, i);
+                    }
+                }
+                if (trim.startsWith("handb(")) {
+                    this.handb[n4] = Utils.getint("handb", trim, 0);
+                }
+                if (trim.startsWith("airs(")) {
+                    this.airs[n4] = Utils.getfloat("airs", trim, 0);
+                }
+                if (trim.startsWith("airc(")) {
+                    this.airc[n4] = Utils.getint("airc", trim, 0);
+                }
+                if (trim.startsWith("turn(")) {
+                    this.turn[n4] = Utils.getint("turn", trim, 0);
+                }
+                if (trim.startsWith("grip(")) {
+                    this.grip[n4] = Utils.getfloat("grip", trim, 0);
+                }
+                if (trim.startsWith("bounce(")) {
+                    this.bounce[n4] = Utils.getfloat("bounce", trim, 0);
+                }
+                if (trim.startsWith("simag(")) {
+                    this.simag[n4] = Utils.getfloat("simag", trim, 0);
+                }
+                if (trim.startsWith("moment(")) {
+                    this.moment[n4] = Utils.getfloat("moment", trim, 0);
+                }
+                if (trim.startsWith("comprad(")) {
+                    this.comprad[n4] = Utils.getfloat("comprad", trim, 0);
+                }
+                if (trim.startsWith("push(")) {
+                    this.push[n4] = Utils.getint("push", trim, 0);
+                }
+                if (trim.startsWith("revpush(")) {
+                    this.revpush[n4] = Utils.getint("revpush", trim, 0);
+                }
+                if (trim.startsWith("lift(")) {
+                    this.lift[n4] = Utils.getint("lift", trim, 0);
+                }
+                if (trim.startsWith("revlift(")) {
+                    this.revlift[n4] = Utils.getint("revlift", trim, 0);
+                }
+                if (trim.startsWith("powerloss(")) {
+                    this.powerloss[n4] = Utils.getint("powerloss", trim, 0);
+                }
+                if (trim.startsWith("flipy(")) {
+                    this.flipy[n4] = Utils.getfloat("flipy", trim, 0);
+                }
+                if (trim.startsWith("msquash(")) {
+                    this.msquash[n4] = Utils.getint("msquash", trim, 0);
+                }
+                if (trim.startsWith("clrad(")) {
+                    this.clrad[n4] = Utils.getint("clrad", trim, 0);
+                }
+                if (trim.startsWith("dammult(")) {
+                    this.dammult[n4] = Utils.getfloat("dammult", trim, 0);
+                }
+                if (trim.startsWith("maxmag(")) {
+                    this.maxmag[n4] = Utils.getint("maxmag", trim, 0);
+                }
+                if (trim.startsWith("dishandle(")) {
+                    this.dishandle[n4] = Utils.getfloat("dishandle", trim, 0);
+                }
+                if (trim.startsWith("outdam(")) {
+                    this.outdam[n4] = Utils.getfloat("outdam", trim, 0);
+                }
+                if (trim.startsWith("cclass(")) {
+                    this.cclass[n4] = Utils.getint("cclass", trim, 0);
+                }
+                if (trim.startsWith("enginsignature(")) {
+                    this.enginsignature[n4] = Utils.getint("enginsignature", trim, 0);
+                }
+                if (n4 >= 16 && n4 - 16 < this.createdby.length && trim.startsWith("carmaker(")) {
+                    this.createdby[n4 - 16] = Utils.getstring("carmaker", trim, 0);
+                }
                 if (trim.startsWith("stat(")) {
                     try {
                         n5 = 0;
@@ -500,7 +603,7 @@ public class CarDefine
             }
             this.simag[n4] = (n3 - 17) * 0.0167f + 0.85f;
         }
-        else {
+        else if (n4 >= 16) {
             this.names[n4] = "";
         }
     }
