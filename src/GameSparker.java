@@ -880,10 +880,10 @@ public class GameSparker extends Applet implements Runnable
             if (xtGraphics.fase == -4) {
                 if (n7 == 0) {
                     xtGraphics.sendwin(checkPoints);
-                    if (xtGraphics.winner && checkPoints.stage != 32 && checkPoints.stage == xtGraphics.unlocked) {
-                    	xtGraphics.unlocked++;
-                        this.savedata(xtGraphics.sc[0], carDefine.names[xtGraphics.sc[0]], xtGraphics.unlocked);
-                    	xtGraphics.unlocked--;
+                    if (xtGraphics.winner && checkPoints.stage != 32 && checkPoints.stage == xtGraphics.stagbeat) {
+                    	xtGraphics.stagbeat++;
+                        this.savedata(xtGraphics.sc[0], carDefine.names[xtGraphics.sc[0]], xtGraphics.stagbeat);
+                    	xtGraphics.stagbeat--;
                     }
                 }
                 if (n7 <= 0) {
@@ -1595,7 +1595,7 @@ public class GameSparker extends Applet implements Runnable
                 }
                 final int getint2 = Utils.getint("NFM", array2[1], 1);
                 if (getint2 >= 1 && getint2 <= 32) {
-                    xtGraphics.unlocked = getint2;
+                    xtGraphics.stagbeat = getint2;
                 }
             }
         }

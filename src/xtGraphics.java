@@ -36,7 +36,8 @@ public class xtGraphics extends Panel implements Runnable
     boolean shaded;
     int flipo;
     int nextc;
-    int unlocked;
+    int stagbeat;
+    int carstole;
     int looped;
     int warning;
     boolean onviewpro;
@@ -353,7 +354,7 @@ public class xtGraphics extends Panel implements Runnable
         this.shaded = false;
         this.flipo = 0;
         this.nextc = 0;
-        this.unlocked = 1;
+        this.stagbeat = 1;
         this.looped = 1;
         this.warning = 0;
         this.onviewpro = false;
@@ -1405,8 +1406,8 @@ public class xtGraphics extends Panel implements Runnable
     
     public void inishstageselect(final CheckPoints checkPoints) {
     	Medium.cy = 225;
-            if (this.unlocked != 32 || this.justwon) {
-                checkPoints.stage = this.unlocked;
+            if (this.stagbeat != 32 || this.justwon) {
+                checkPoints.stage = this.stagbeat;
             }
             else if (this.winner) {
                 checkPoints.stage = (int)(Math.random() * 31.0);
@@ -1436,18 +1437,18 @@ public class xtGraphics extends Panel implements Runnable
         this.rd.drawImage(this.select, 338, 35, null);
         this.rd.setFont(new Font("Arial", 1, 13));
         this.ftm = this.rd.getFontMetrics();
-        this.drawcs(130, "This stage will be unlocked when stage " + this.unlocked + " is complete!", 177, 177, 177, 3);
+        this.drawcs(130, "This stage will be unlocked when stage " + this.stagbeat + " is complete!", 177, 177, 177, 3);
         for (int i = 0; i < 9; ++i) {
             this.rd.drawImage(this.pgate, 277 + i * 30, 215, null);
         }
         this.rd.setFont(new Font("Arial", 1, 12));
         this.ftm = this.rd.getFontMetrics();
         if (this.aflk) {
-            this.drawcs(185, "[ Stage " + (this.unlocked + 1) + " Locked ]", 255, 128, 0, 3);
+            this.drawcs(185, "[ Stage " + (this.stagbeat + 1) + " Locked ]", 255, 128, 0, 3);
             this.aflk = false;
         }
         else {
-            this.drawcs(185, "[ Stage " + (this.unlocked + 1) + " Locked ]", 255, 0, 0, 3);
+            this.drawcs(185, "[ Stage " + (this.stagbeat + 1) + " Locked ]", 255, 0, 0, 3);
             this.aflk = true;
         }
         this.rd.drawImage(this.back[this.pback], 370, 345, null);
@@ -1497,7 +1498,7 @@ public class xtGraphics extends Panel implements Runnable
     			this.intertrack[1].unloadimod();
     		}
     		if (control.right && checkPoints.stage != 32) {
-    			if (checkPoints.stage != this.unlocked) {
+    			if (checkPoints.stage != this.stagbeat) {
     				++checkPoints.stage;
     				this.fase = 2;
     				control.right = false;
@@ -2622,7 +2623,7 @@ public class xtGraphics extends Panel implements Runnable
         	if (this.sc[0] != 15) {
         		this.rd.drawImage(this.next[this.pnext], 645, 275, null);
         	}
-        	if (this.unlocked <= (this.sc[0] - 7) * 2) {
+        	if (this.stagbeat <= (this.sc[0] - 7) * 2) {
         		if (this.gatey == 300) {
         			for (int n9 = 0; n9 < 9; ++n9) {
         				this.pgas[n9] = false;
@@ -2721,11 +2722,11 @@ public class xtGraphics extends Panel implements Runnable
                     this.flipo = 20;
                 }
             }
-            if ((this.sc[0] - 7) * 2 < this.unlocked && this.flipo < 10 && (control.handb || control.enter)) {
+            if ((this.sc[0] - 7) * 2 < this.stagbeat && this.flipo < 10 && (control.handb || control.enter)) {
                 this.m.crs = false;
                     this.fase = 3;
                 if (this.sc[0] < 16) {
-                    this.app.savedata(this.sc[0], this.cd.names[this.sc[0]], this.unlocked);
+                    this.app.savedata(this.sc[0], this.cd.names[this.sc[0]], this.stagbeat);
                 }
                     this.osc = this.sc[0];
                 this.flexpix = null;
@@ -2915,7 +2916,7 @@ public class xtGraphics extends Panel implements Runnable
                     this.drawcs(184, "" + checkPoints.name + "", 255, 115, 0, 3);
             }
         }
-        if (this.winner && checkPoints.stage == this.unlocked) {
+        if (this.winner && checkPoints.stage == this.stagbeat) {
             int n4 = 0;
             int y = 0;
             this.pin = 60;
@@ -3112,9 +3113,9 @@ public class xtGraphics extends Panel implements Runnable
         		this.strack.unload();
         	}
     		this.fase = 10;
-        	if (this.winner && checkPoints.stage == this.unlocked && checkPoints.stage != 32) {
+        	if (this.winner && checkPoints.stage == this.stagbeat && checkPoints.stage != 32) {
         		++checkPoints.stage;
-        		++this.unlocked;
+        		++this.stagbeat;
         		this.justwon = true;
         	}
     		this.flipo = 0;
@@ -3204,10 +3205,10 @@ public class xtGraphics extends Panel implements Runnable
                     array[j] = false;
                 }
 
-                if ((this.sc[j] - 7) * 2 > this.unlocked) {
+                if ((this.sc[j] - 7) * 2 > this.stagbeat) {
                     array[j] = false;
                 }
-                if (n == 16 && this.unlocked == 16 && this.sc[j] < 9) {
+                if (n == 16 && this.stagbeat == 16 && this.sc[j] < 9) {
                     array[j] = false;
                 }
             }
@@ -6106,7 +6107,7 @@ public class xtGraphics extends Panel implements Runnable
         	fase = oldfase;
         }
         if (this.drawcarb(true, null, "Unlock All", 400, 250, this.app.xm, this.app.ym, this.app.moused) || this.app.u[0].exit) {
-        	this.unlocked = 32;
+        	this.stagbeat = 32;
         }
 		
 	}

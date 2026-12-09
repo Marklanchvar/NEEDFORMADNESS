@@ -1060,12 +1060,12 @@ public class ContO
                     }
                     this.dsprk(graphics2D, true);
                 }
+                for (int n10 = 0; n10 < this.npl; ++n10) {
+                    this.p.get(n10).av();
+                }
                 Collections.sort(this.p, Collections.reverseOrder());
                 for (int n17 = 0; n17 < this.npl; ++n17) {
                 	this.p.get(n17).d(graphics2D, this, this.noline, apparentSize);
-                }
-                for (int n10 = 0; n10 < this.npl; ++n10) {
-                    this.p.get(n10).av();
                 }
                 if (this.shadow) {
                 	if (this.stg != null)
