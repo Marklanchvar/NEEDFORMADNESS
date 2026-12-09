@@ -1145,18 +1145,21 @@ public class Plane implements Comparable<Plane>
 	
 	}
 
-	public void s(final Graphics2D graphics2D, final float f, final float h, final float o, final float xz, final float xy, final float zy, final int n7) {
+	public void s(final Graphics2D graphics2D, final ContO object, final int n7) {
 		final float[] shadow3DX = new float[this.n];
 		final float[] shadow3DY = new float[this.n];
 		final float[] shadow3DZ = new float[this.n];
+		final float objectX = object.x - Medium.x;
+		final float objectY = object.y - Medium.y;
+		final float objectZ = object.z - Medium.z;
 		for (int i = 0; i < this.n; ++i) {
-			shadow3DX[i] = this.ox[i] + f;
-			shadow3DZ[i] = this.oy[i] + h;
-			shadow3DY[i] = this.oz[i] + o;
+			shadow3DX[i] = this.ox[i] + objectX;
+			shadow3DZ[i] = this.oy[i] + objectY;
+			shadow3DY[i] = this.oz[i] + objectZ;
 		}
-		Utils.rot(shadow3DX, shadow3DZ, f, h, xy, this.n);
-		Utils.rot(shadow3DZ, shadow3DY, h, o, zy, this.n);
-		Utils.rot(shadow3DX, shadow3DY, f, o, xz, this.n);
+		Utils.rot(shadow3DX, shadow3DZ, objectX, objectY, object.xy, this.n);
+		Utils.rot(shadow3DZ, shadow3DY, objectY, objectZ, object.zy, this.n);
+		Utils.rot(shadow3DX, shadow3DY, objectX, objectZ, object.xz, this.n);
 		for (int j = 0; j < this.n; ++j) {
 			shadow3DZ[j] = this.m.ground;
 		}
@@ -1276,14 +1279,8 @@ public class Plane implements Comparable<Plane>
 		return (n * n + n2 * n2);
 	}
 	
-	@Override
-    public int compareTo(final Plane o) {
-        if (av != o.av) {
-            if (av < o.av)
-                return 1;
-            else
-                return -1;
-        }
-        return 0;
-    }
+	 @Override
+	    public int compareTo(Plane other) {
+	        return Float.compare(this.av, other.av);
+	    }
 }

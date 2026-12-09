@@ -2815,31 +2815,31 @@ public class xtGraphics extends Panel implements Runnable
     public void colorCar(final ContO contO, final int n) {
         if (this.plnames[n].indexOf("MadBot") == -1) {
             for (int i = 0; i < contO.npl; ++i) {
-                if (contO.p[i].colnum == 1) {
+                if (contO.p.get(i).colnum == 1) {
                     final Color hsbColor = Color.getHSBColor(this.allrnp[n][0], this.allrnp[n][1], 1.0f - this.allrnp[n][2]);
-                    contO.p[i].oc[0] = hsbColor.getRed();
-                    contO.p[i].oc[1] = hsbColor.getGreen();
-                    contO.p[i].oc[2] = hsbColor.getBlue();
+                    contO.p.get(i).oc[0] = hsbColor.getRed();
+                    contO.p.get(i).oc[1] = hsbColor.getGreen();
+                    contO.p.get(i).oc[2] = hsbColor.getBlue();
                 }
-                if (contO.p[i].colnum == 2) {
+                if (contO.p.get(i).colnum == 2) {
                     final Color hsbColor2 = Color.getHSBColor(this.allrnp[n][3], this.allrnp[n][4], 1.0f - this.allrnp[n][5]);
-                    contO.p[i].oc[0] = hsbColor2.getRed();
-                    contO.p[i].oc[1] = hsbColor2.getGreen();
-                    contO.p[i].oc[2] = hsbColor2.getBlue();
+                    contO.p.get(i).oc[0] = hsbColor2.getRed();
+                    contO.p.get(i).oc[1] = hsbColor2.getGreen();
+                    contO.p.get(i).oc[2] = hsbColor2.getBlue();
                 }
             }
         }
         else {
             for (int j = 0; j < contO.npl; ++j) {
-                if (contO.p[j].colnum == 1) {
-                    contO.p[j].oc[0] = contO.fcol[0];
-                    contO.p[j].oc[1] = contO.fcol[1];
-                    contO.p[j].oc[2] = contO.fcol[2];
+                if (contO.p.get(j).colnum == 1) {
+                    contO.p.get(j).oc[0] = contO.fcol[0];
+                    contO.p.get(j).oc[1] = contO.fcol[1];
+                    contO.p.get(j).oc[2] = contO.fcol[2];
                 }
-                if (contO.p[j].colnum == 2) {
-                    contO.p[j].oc[0] = contO.scol[0];
-                    contO.p[j].oc[1] = contO.scol[1];
-                    contO.p[j].oc[2] = contO.scol[2];
+                if (contO.p.get(j).colnum == 2) {
+                    contO.p.get(j).oc[0] = contO.scol[0];
+                    contO.p.get(j).oc[1] = contO.scol[1];
+                    contO.p.get(j).oc[2] = contO.scol[2];
                 }
             }
         }

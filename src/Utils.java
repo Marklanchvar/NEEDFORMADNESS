@@ -78,5 +78,52 @@ public class Utils
 	    return value > 255 ? 255 : (value < 0 ? 0 : value);
 	}
 
-    
+    public static int getint(final String s, final String s2, final int n) {
+        int n2 = 0;
+        String string = "";
+        for (int i = s.length() + 1; i < s2.length(); ++i) {
+            final String string2 = "" + s2.charAt(i);
+            if (string2.equals(",") || string2.equals(")")) {
+                ++n2;
+                ++i;
+            }
+            if (n2 == n) {
+                string += s2.charAt(i);
+            }
+        }
+        return Integer.valueOf(string);
+    }
+
+    public static float getfloat(final String s, final String s2, final int n) {
+        int n2 = 0;
+        String string = "";
+        for (int i = s.length() + 1; i < s2.length(); ++i) {
+            final String string2 = "" + s2.charAt(i);
+            if (string2.equals(",") || string2.equals(")")) {
+                ++n2;
+                ++i;
+            }
+            if (n2 == n) {
+                string += s2.charAt(i);
+            }
+        }
+        return Float.valueOf(string);
+    }
+
+    public static String getstring(final String s, final String s2, final int n) {
+        int n2 = 0;
+        String string = "";
+        for (int i = s.length() + 1; i < s2.length(); ++i) {
+            final String string2 = "" + s2.charAt(i);
+            if (string2.equals(",") || string2.equals(")")) {
+                ++n2;
+                ++i;
+            }
+            if (n2 == n) {
+                string += s2.charAt(i);
+            }
+        }
+        return string;
+    }
+
 }

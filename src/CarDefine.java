@@ -122,7 +122,7 @@ public class CarDefine
                     try {
                         n5 = 0;
                         for (int i = 0; i < 5; ++i) {
-                            array[i] = this.getvalue("stat", trim, i);
+                            array[i] = Utils.getint("stat", trim, i);
                             if (array[i] > 200) {
                                 array[i] = 200;
                             }
@@ -140,7 +140,7 @@ public class CarDefine
                 if (trim.startsWith("physics(")) {
                     try {
                         for (int j = 0; j < 11; ++j) {
-                            array2[j] = this.getvalue("physics", trim, j);
+                            array2[j] = Utils.getint("physics", trim, j);
                             if (array2[j] > 100) {
                                 array2[j] = 100;
                             }
@@ -149,7 +149,7 @@ public class CarDefine
                             }
                         }
                         for (int k = 0; k < 3; ++k) {
-                            array3[k] = this.getvalue("physics", trim, k + 11);
+                            array3[k] = Utils.getint("physics", trim, k + 11);
                             if (k != 0 && array3[k] > 100) {
                                 array3[k] = 100;
                             }
@@ -157,14 +157,14 @@ public class CarDefine
                                 array3[k] = 0;
                             }
                         }
-                        this.enginsignature[n4] = this.getvalue("physics", trim, 14);
+                        this.enginsignature[n4] = Utils.getint("physics", trim, 14);
                         if (this.enginsignature[n4] > 4) {
                             this.enginsignature[n4] = 0;
                         }
                         if (this.enginsignature[n4] < 0) {
                             this.enginsignature[n4] = 0;
                         }
-                        n6 = (float)this.getvalue("physics", trim, 15);
+                        n6 = (float)Utils.getint("physics", trim, 15);
                         if (n6 > 0.0f) {
                             b2 = true;
                         }
@@ -175,7 +175,7 @@ public class CarDefine
                 }
                 if (trim.startsWith("handling(")) {
                     try {
-                        int getvalue = this.getvalue("handling", trim, 0);
+                        int getvalue = Utils.getint("handling", trim, 0);
                         if (getvalue > 200) {
                             getvalue = 200;
                         }
@@ -187,7 +187,7 @@ public class CarDefine
                     catch (final Exception ex3) {}
                 }
                 if (trim.startsWith("carmaker(")) {
-                    this.createdby[n4 - 16] = this.getSvalue("carmaker", trim, 0);
+                    this.createdby[n4 - 16] = Utils.getstring("carmaker", trim, 0);
                 }
             }
             dataInputStream.close();
@@ -503,93 +503,6 @@ public class CarDefine
         else {
             this.names[n4] = "";
         }
-    }
-    
-    public int getvalue(final String s, final String s2, final int n) {
-        int n2 = 0;
-        String string = "";
-        for (int i = s.length() + 1; i < s2.length(); ++i) {
-            final String string2 = "" + s2.charAt(i);
-            if (string2.equals(",") || string2.equals(")")) {
-                ++n2;
-                ++i;
-            }
-            if (n2 == n) {
-                string += s2.charAt(i);
-            }
-        }
-        return Float.valueOf(string).intValue();
-    }
-    
-    public String getSvalue(final String s, final String s2, final int n) {
-        String string = "";
-        for (int n2 = 0, index = s.length() + 1; index < s2.length() && n2 <= n; ++index) {
-            final String string2 = "" + s2.charAt(index);
-            if (string2.equals(",") || string2.equals(")")) {
-                ++n2;
-            }
-            else if (n2 == n) {
-                string += string2;
-            }
-        }
-        return string;
-    }
-    
-    public int servervalue(final String s, final int n) {
-        int intValue = -1;
-        try {
-            int index = 0;
-            int n2 = 0;
-            int n3 = 0;
-            String string = "";
-            while (index < s.length() && n3 != 2) {
-                final String string2 = "" + s.charAt(index);
-                if (string2.equals("|")) {
-                    ++n2;
-                    if (n3 == 1 || n2 > n) {
-                        n3 = 2;
-                    }
-                }
-                else if (n2 == n) {
-                    string += string2;
-                    n3 = 1;
-                }
-                ++index;
-            }
-            if (string.equals("")) {
-                string = "-1";
-            }
-            intValue = Integer.valueOf(string);
-        }
-        catch (final Exception ex) {}
-        return intValue;
-    }
-    
-    public String serverSvalue(final String s, final int n) {
-        String s2 = "";
-        try {
-            int index = 0;
-            int n2 = 0;
-            int n3 = 0;
-            String string = "";
-            while (index < s.length() && n3 != 2) {
-                final String string2 = "" + s.charAt(index);
-                if (string2.equals("|")) {
-                    ++n2;
-                    if (n3 == 1 || n2 > n) {
-                        n3 = 2;
-                    }
-                }
-                else if (n2 == n) {
-                    string += string2;
-                    n3 = 1;
-                }
-                ++index;
-            }
-            s2 = string;
-        }
-        catch (final Exception ex) {}
-        return s2;
     }
     
     public void loadready() {

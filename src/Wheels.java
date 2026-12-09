@@ -1,3 +1,5 @@
+import java.util.ArrayList;
+
 public class Wheels
 {
     float ground;
@@ -27,7 +29,7 @@ public class Wheels
         this.depth = n5 / 10.0f;
     }
     
-    public void make(final Medium medium, final Trackers trackers, final Plane[] array, int n, final int n2, final int n3, final int n4, final int n5, final int n6, final int n7, final int n8) {
+    public void make(final Medium medium, final Trackers trackers, final ArrayList<Plane> p, int n, final int n2, final int n3, final int n4, final int n5, final int n6, final int n7, final int n8) {
         final float[] array2 = new float[20];
         final float[] array3 = new float[20];
         final float[] array4 = new float[20];
@@ -49,7 +51,7 @@ public class Wheels
         	array3[i] = (float) (n3 + (Utils.sin(angle) * radi) * n11);
         	array4[i] = (float) (n4 + (Utils.cos(angle) * radi) * n11);
         }
-        array[n] = new Plane(medium, trackers, array2, array4, array3, 12, array5, 0, n8, 0, n9, n3, n4, 7, 0, false, 0, false);
+        p.add(new Plane(medium, trackers, array2, array4, array3, 12, array5, 0, n8, 0, n9, n3, n4, 7, 0, false, 0, false));
         ++n;
         
         for (int i = 0; i < 20; ++i) {
@@ -68,8 +70,8 @@ public class Wheels
         	array3[i] = (float) (n3 + (Utils.sin(angle) * radi) * this.size);
         	array4[i] = (float) (n4 + (Utils.cos(angle) * radi) * this.size);
         }
-        array[n] = new Plane(medium, trackers, array2, array4, array3, 20, array5, 0, n8, 0, n9, n3, n4, 7, 0, false, 0, false);
-        array[n].master = 1;
+        p.add(new Plane(medium, trackers, array2, array4, array3, 20, array5, 0, n8, 0, n9, n3, n4, 7, 0, false, 0, false));
+        p.get(n).master = 1;
         ++n;
         
         array2[2] = (n2 - this.depth * n10);
@@ -84,9 +86,9 @@ public class Wheels
 
         	array3[1] = (float) (n3 + (Utils.sin(angle2) * radi) * this.size);
         	array4[1] = (float) (n4 + (Utils.cos(angle2) * radi) * this.size);
-        	array[n] = new Plane(medium, trackers, array2, array4, array3, 3, this.rc, 0, n8, 0, n9, n3, n4, 7, 0, false, 0, false);
+        	p.add(new Plane(medium, trackers, array2, array4, array3, 3, this.rc, 0, n8, 0, n9, n3, n4, 7, 0, false, 0, false));
         	if (this.depth / this.size < 7.0f) {
-        		array[n].master = 2;
+        		p.get(n).master = 2;
         	}
         	++n;
         }
@@ -100,7 +102,7 @@ public class Wheels
         	array4[0] =	array4[3] = (float) (n4 + (Utils.cos(angle1) * radi) * n11);
         	array3[1] = array3[2] = (float) (n3 + (Utils.sin(angle2) * radi) * n11);
         	array4[1] =	array4[2] = (float) (n4 + (Utils.cos(angle2) * radi) * n11);
-        	array[n] = new Plane(medium, trackers, array2, array4, array3, 4, array5, 0, n8, 0, n9, n3, n4, 7, 0, false, 0, true);
+        	p.add(new Plane(medium, trackers, array2, array4, array3, 4, array5, 0, n8, 0, n9, n3, n4, 7, 0, false, 0, true));
         	++n;
         }
     }

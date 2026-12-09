@@ -1,7 +1,11 @@
 import java.awt.AlphaComposite;
 import java.awt.Color;
 import java.awt.Graphics2D;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.List;
 import java.util.Random;
 import java.io.DataInputStream;
 import java.io.ByteArrayInputStream;
@@ -10,7 +14,7 @@ public class ContO
 {
     Medium m;
     Trackers t;
-    Plane[] p;
+    ArrayList<Plane> p;
     int npl;
     float x;
     float y;
@@ -138,7 +142,7 @@ public class ContO
     	this.wh = 0;
     	this.m = m;
     	this.t = t;
-    	this.p = new Plane[290];
+    	this.p = new ArrayList<Plane>(290);
     	final int[] array = new int[290];
     	for (int i = 0; i < 290; ++i) {
     		array[i] = 0;
@@ -297,27 +301,27 @@ public class ContO
     					}
     				}
     				if (string.startsWith("</p>")) {
-    					this.p[this.npl] = new Plane(this.m, this.t, array3, array5, array4, n3, array6, n8, getvalue, getvalue2, 0, 0, 0, this.disline, 0, b, n7, b3);
-    					
-    					this.p[this.npl].isFlip11 = isFlip11 || getvalue == -11;
-    					this.p[this.npl].isFlip12 = isFlip12 || getvalue == -12;
-    					this.p[this.npl].isFlip13 = isFlip13 || getvalue == -13;
-    					this.p[this.npl].isDark14 = isDark14 || getvalue == -14;
-    					this.p[this.npl].isDark15 = isDark15 || getvalue == -15;
-    					this.p[this.npl].isOutline10 = isOutline10 || getvalue == -10;
-    					this.p[this.npl].isShade9 = isShade9 || getvalue == -9;
-    					this.p[this.npl].isShade8 = isShade8 || getvalue == -8;
-    					this.p[this.npl].isShade7 = isShade7 || getvalue == -7;
-    					this.p[this.npl].isShade6 = isShade6 || getvalue == -6;
-    					this.p[this.npl].isShade5 = isShade5 || getvalue == -5;
-    					this.p[this.npl].isShade4 = isShade4 || getvalue == -4;
-    					this.p[this.npl].isElectric = isElectric || getvalue == -18;
+    					//this.p[this.npl] = new Plane(this.m, this.t, array3, array5, array4, n3, array6, n8, getvalue, getvalue2, 0, 0, 0, this.disline, 0, b, n7, b3);
+    					this.p.add(new Plane(this.m, this.t, array3, array5, array4, n3, array6, n8, getvalue, getvalue2, 0, 0, 0, this.disline, 0, b, n7, b3));
+    					this.p.get(this.npl).isFlip11 = isFlip11 || getvalue == -11;
+    					this.p.get(this.npl).isFlip12 = isFlip12 || getvalue == -12;
+    					this.p.get(this.npl).isFlip13 = isFlip13 || getvalue == -13;
+    					this.p.get(this.npl).isDark14 = isDark14 || getvalue == -14;
+    					this.p.get(this.npl).isDark15 = isDark15 || getvalue == -15;
+    					this.p.get(this.npl).isOutline10 = isOutline10 || getvalue == -10;
+    					this.p.get(this.npl).isShade9 = isShade9 || getvalue == -9;
+    					this.p.get(this.npl).isShade8 = isShade8 || getvalue == -8;
+    					this.p.get(this.npl).isShade7 = isShade7 || getvalue == -7;
+    					this.p.get(this.npl).isShade6 = isShade6 || getvalue == -6;
+    					this.p.get(this.npl).isShade5 = isShade5 || getvalue == -5;
+    					this.p.get(this.npl).isShade4 = isShade4 || getvalue == -4;
+    					this.p.get(this.npl).isElectric = isElectric || getvalue == -18;
     					
     					if (array6[0] == this.fcol[0] && array6[1] == this.fcol[1] && array6[2] == this.fcol[2] && n8 == 0) {
-    						this.p[this.npl].colnum = 1;
+    						this.p.get(this.npl).colnum = 1;
     					}
     					if (array6[0] == this.scol[0] && array6[1] == this.scol[1] && array6[2] == this.scol[2] && n8 == 0) {
-    						this.p[this.npl].colnum = 2;
+    						this.p.get(this.npl).colnum = 2;
     					}
     					++this.npl;
     					n = 0;
@@ -560,27 +564,27 @@ public class ContO
         this.grat = contO.grat;
         this.wrad = contO.wrad;
         this.sprkat = contO.sprkat;
-        this.p = new Plane[contO.npl];
+        this.p = new ArrayList<Plane>(contO.npl);
         
         for (int i = 0; i < this.npl; ++i) {
-        	if (contO.p[i].master == 1) {
-        		contO.p[i].n = 20;
+        	if (contO.p.get(i).master == 1) {
+        		contO.p.get(i).n = 20;
         	}
-        	this.p[i] = new Plane(this.m, this.t, contO.p[i].ox, contO.p[i].oz, contO.p[i].oy, contO.p[i].n, contO.p[i].oc, contO.p[i].glass, contO.p[i].gr, contO.p[i].fs, contO.p[i].wx, contO.p[i].wy, contO.p[i].wz, contO.disline, contO.p[i].bfase, contO.p[i].road, contO.p[i].light, contO.p[i].solo);
+        	this.p.add(new Plane(this.m, this.t, contO.p.get(i).ox, contO.p.get(i).oz, contO.p.get(i).oy, contO.p.get(i).n, contO.p.get(i).oc, contO.p.get(i).glass, contO.p.get(i).gr, contO.p.get(i).fs, contO.p.get(i).wx, contO.p.get(i).wy, contO.p.get(i).wz, contO.disline, contO.p.get(i).bfase, contO.p.get(i).road, contO.p.get(i).light, contO.p.get(i).solo));
 
-        	this.p[i].isFlip11 = contO.p[i].isFlip11;
-        	this.p[i].isFlip12 = contO.p[i].isFlip12;
-        	this.p[i].isFlip13 = contO.p[i].isFlip13;
-        	this.p[i].isDark14 = contO.p[i].isDark14;
-        	this.p[i].isDark15 = contO.p[i].isDark15;
-        	this.p[i].isOutline10 = contO.p[i].isOutline10;
-        	this.p[i].isShade9 = contO.p[i].isShade9;
-        	this.p[i].isShade8 = contO.p[i].isShade8;
-        	this.p[i].isShade7 = contO.p[i].isShade7;
-        	this.p[i].isShade6 = contO.p[i].isShade6;
-        	this.p[i].isShade5 = contO.p[i].isShade5;
-        	this.p[i].isShade4 = contO.p[i].isShade4;
-        	this.p[i].isElectric = contO.p[i].isElectric;
+        	this.p.get(i).isFlip11 = contO.p.get(i).isFlip11;
+        	this.p.get(i).isFlip12 = contO.p.get(i).isFlip12;
+        	this.p.get(i).isFlip13 = contO.p.get(i).isFlip13;
+        	this.p.get(i).isDark14 = contO.p.get(i).isDark14;
+        	this.p.get(i).isDark15 = contO.p.get(i).isDark15;
+        	this.p.get(i).isOutline10 = contO.p.get(i).isOutline10;
+        	this.p.get(i).isShade9 = contO.p.get(i).isShade9;
+        	this.p.get(i).isShade8 = contO.p.get(i).isShade8;
+        	this.p.get(i).isShade7 = contO.p.get(i).isShade7;
+        	this.p.get(i).isShade6 = contO.p.get(i).isShade6;
+        	this.p.get(i).isShade5 = contO.p.get(i).isShade5;
+        	this.p.get(i).isShade4 = contO.p.get(i).isShade4;
+        	this.p.get(i).isElectric = contO.p.get(i).isElectric;
 
         }
         this.x = x2;
@@ -590,9 +594,9 @@ public class ContO
         this.xy = 0;
         this.zy = 0;
         for (int j = 0; j < this.npl; ++j) {
-            this.p[j].colnum = contO.p[j].colnum;
-            this.p[j].master = contO.p[j].master;
-            this.p[j].loadprojf();
+            this.p.get(j).colnum = contO.p.get(j).colnum;
+            this.p.get(j).master = contO.p.get(j).master;
+            this.p.get(j).loadprojf();
         }
         if (contO.tnt != 0) { //for every trackers
             for (int k = 0; k < contO.tnt; ++k) {
@@ -721,7 +725,7 @@ public class ContO
         this.grounded = 115.0f;
         this.decor = true;
         this.npl = 5;
-        this.p = new Plane[5];
+        this.p = new ArrayList<Plane>(5);
         final Random random = new Random((long)srz2);
         final float[] array = new float[8];
         final float[] array2 = new float[8];
@@ -842,7 +846,7 @@ public class ContO
                     array6[l] = (int)((this.m.cpol[l] + this.m.cgrnd[l]) / (2.2f + n20 - n17));
                 }
             }
-            this.p[k] = new Plane(this.m, this.t, array7, array9, array8, 6, array6, 3, -8, 0, 0, 0, 0, this.disline, 0, true, 0, false);
+            this.p.add(k, new Plane(this.m, this.t, array7, array9, array8, 6, array6, 3, -8, 0, 0, 0, 0, this.disline, 0, true, 0, false));
         }
         final float n21 = (float)(0.02 * random.nextDouble());
         for (int n22 = 0; n22 < 3; ++n22) {
@@ -853,7 +857,7 @@ public class ContO
                 array6[n22] = (int)((this.m.cpol[n22] + this.m.cgrnd[n22]) / (2.15f + n21));
             }
         }
-        this.p[4] = new Plane(this.m, this.t, array3, array4, array5, 8, array6, 3, -8, 0, 0, 0, 0, this.disline, 0, true, 0, false);
+        this.p.add(4, new Plane(this.m, this.t, array3, array4, array5, 8, array6, 3, -8, 0, 0, 0, 0, this.disline, 0, true, 0, false));
         final float[] array10 = new float[2];
         final float[] array11 = new float[2];
         for (int n23 = 0; n23 < 4; ++n23) {
@@ -922,7 +926,7 @@ public class ContO
             final int nt3 = this.t.nt;
             y2[nt3] += this.y;
             for (int n27 = 0; n27 < 3; ++n27) {
-                this.t.c[this.t.nt][n27] = this.p[n23].oc[n27];
+                this.t.c[this.t.nt][n27] = this.p.get(n23).oc[n27];
             }
             this.t.skd[this.t.nt] = 2;
             this.t.dam[this.t.nt] = 1;
@@ -952,7 +956,7 @@ public class ContO
         this.t.zy[this.t.nt] = 0;
         this.t.xy[this.t.nt] = 0;
         for (int n29 = 0; n29 < 3; ++n29) {
-            this.t.c[this.t.nt][n29] = this.p[4].oc[n29];
+            this.t.c[this.t.nt][n29] = this.p.get(4).oc[n29];
         }
         this.t.skd[this.t.nt] = 4;
         this.t.dam[this.t.nt] = 1;
@@ -1011,7 +1015,7 @@ public class ContO
                         }
                         if (b) {
                             for (int j = 0; j < this.npl; ++j) {
-                                this.p[j].s(graphics2D, this.x - Medium.x, this.y - Medium.y, this.z - Medium.z, this.xz, this.xy, this.zy, 0);
+                                this.p.get(j).s(graphics2D, this, 0);
                             }
                         }
                         else {
@@ -1019,7 +1023,7 @@ public class ContO
                             final float n7 = Medium.cz + (int)((this.m.ground - Medium.cy) * Utils.sin(Medium.zy) + (contY[0] - Medium.cz) * Utils.cos(Medium.zy));
                             if (Utils.ys(n6 + this.maxR, n7) > 0 && Utils.ys(n6 - this.maxR, n7) < Medium.h) {
                                 for (int k = 0; k < this.npl; ++k) {
-                                    this.p[k].s(graphics2D, this.x - Medium.x, this.y - Medium.y, this.z - Medium.z, this.xz, this.xy, this.zy, 1);
+                                    this.p.get(k).s(graphics2D, this, 1);
                                 }
                             }
                         }
@@ -1031,7 +1035,7 @@ public class ContO
                 }
                 else {
                     for (int l = 0; l < this.npl; ++l) {
-                        this.p[l].s(graphics2D, this.x - Medium.x, this.y - Medium.y, this.z - Medium.z, this.xz, this.xy, this.zy, 2);
+                        this.p.get(l).s(graphics2D, this, 2);
                     }
                 }
             }
@@ -1056,12 +1060,12 @@ public class ContO
                     }
                     this.dsprk(graphics2D, true);
                 }
-                Arrays.sort(p, 0, npl);
+                Collections.sort(this.p, Collections.reverseOrder());
                 for (int n17 = 0; n17 < this.npl; ++n17) {
-                	this.p[n17].d(graphics2D, this, this.noline, apparentSize);
+                	this.p.get(n17).d(graphics2D, this, this.noline, apparentSize);
                 }
                 for (int n10 = 0; n10 < this.npl; ++n10) {
-                    this.p[n10].av();
+                    this.p.get(n10).av();
                 }
                 if (this.shadow) {
                 	if (this.stg != null)
@@ -1190,10 +1194,10 @@ public class ContO
 	public void fixit(final Graphics2D graphics2D) {
         if (this.fcnt == 1) {
             for (int i = 0; i < this.npl; ++i) {
-                this.p[i].hsb[0] = 0.57f;
-                this.p[i].hsb[2] = 0.8f;
-                this.p[i].hsb[1] = 0.8f;
-                final Color hsbColor = Color.getHSBColor(this.p[i].hsb[0], this.p[i].hsb[1], this.p[i].hsb[2]);
+                this.p.get(i).hsb[0] = 0.57f;
+                this.p.get(i).hsb[2] = 0.8f;
+                this.p.get(i).hsb[1] = 0.8f;
+                final Color hsbColor = Color.getHSBColor(this.p.get(i).hsb[0], this.p.get(i).hsb[1], this.p.get(i).hsb[2]);
                 int r = (int)(hsbColor.getRed() + hsbColor.getRed() * (this.m.snap[0] / 100.0f));
                 if (r > 255) {
                     r = 255;
@@ -1215,18 +1219,18 @@ public class ContO
                 if (b < 0) {
                     b = 0;
                 }
-                Color.RGBtoHSB(r, g, b, this.p[i].hsb);
-                this.p[i].flx = 1;
+                Color.RGBtoHSB(r, g, b, this.p.get(i).hsb);
+                this.p.get(i).flx = 1;
             }
         }
         if (this.fcnt == 2) {
             for (int j = 0; j < this.npl; ++j) {
-                this.p[j].flx = 1;
+                this.p.get(j).flx = 1;
             }
         }
         if (this.fcnt == 4) {
             for (int k = 0; k < this.npl; ++k) {
-                this.p[k].flx = 3;
+                this.p.get(k).flx = 3;
             }
         }
         if ((this.fcnt == 1 || this.fcnt > 2) && this.fcnt != 9) {

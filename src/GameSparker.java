@@ -1182,29 +1182,29 @@ public class GameSparker extends Applet implements Runnable
             while ((line = dataInputStream.readLine()) != null) {
                 string = "" + line.trim();
                 if (string.startsWith("snap")) {
-                    medium.setsnap(this.getint("snap", string, 0), this.getint("snap", string, 1), this.getint("snap", string, 2));
+                    medium.setsnap(Utils.getint("snap", string, 0), Utils.getint("snap", string, 1), Utils.getint("snap", string, 2));
                 }
                 if (string.startsWith("sky")) {
-                    medium.setsky(this.getint("sky", string, 0), this.getint("sky", string, 1), this.getint("sky", string, 2));
+                    medium.setsky(Utils.getint("sky", string, 0), Utils.getint("sky", string, 1), Utils.getint("sky", string, 2));
                     xtGraphics.snap(checkPoints.stage);
                 }
                 if (string.startsWith("ground")) {
-                    medium.setgrnd(this.getint("ground", string, 0), this.getint("ground", string, 1), this.getint("ground", string, 2));
+                    medium.setgrnd(Utils.getint("ground", string, 0), Utils.getint("ground", string, 1), Utils.getint("ground", string, 2));
                 }
                 if (string.startsWith("polys")) {
-                    medium.setpolys(this.getint("polys", string, 0), this.getint("polys", string, 1), this.getint("polys", string, 2));
+                    medium.setpolys(Utils.getint("polys", string, 0), Utils.getint("polys", string, 1), Utils.getint("polys", string, 2));
                 }
                 if (string.startsWith("fog")) {
-                    medium.setfade(this.getint("fog", string, 0), this.getint("fog", string, 1), this.getint("fog", string, 2));
+                    medium.setfade(Utils.getint("fog", string, 0), Utils.getint("fog", string, 1), Utils.getint("fog", string, 2));
                 }
                 if (string.startsWith("texture")) {
-                    medium.setexture(this.getint("texture", string, 0), this.getint("texture", string, 1), this.getint("texture", string, 2), this.getint("texture", string, 3));
+                    medium.setexture(Utils.getint("texture", string, 0), Utils.getint("texture", string, 1), Utils.getint("texture", string, 2), Utils.getint("texture", string, 3));
                 }
                 if (string.startsWith("clouds")) {
-                    medium.setcloads(this.getint("clouds", string, 0), this.getint("clouds", string, 1), this.getint("clouds", string, 2), this.getint("clouds", string, 3), this.getint("clouds", string, 4));
+                    medium.setcloads(Utils.getint("clouds", string, 0), Utils.getint("clouds", string, 1), Utils.getint("clouds", string, 2), Utils.getint("clouds", string, 3), Utils.getint("clouds", string, 4));
                 }
                 if (string.startsWith("density")) {
-                    medium.fogd = (this.getint("density", string, 0) + 1) * 2 - 1;
+                    medium.fogd = (Utils.getint("density", string, 0) + 1) * 2 - 1;
                     if (medium.fogd < 1) {
                         medium.fogd = 1;
                     }
@@ -1213,27 +1213,27 @@ public class GameSparker extends Applet implements Runnable
                     }
                 }
                 if (string.startsWith("fadefrom")) {
-                    medium.fadfrom(this.getint("fadefrom", string, 0));
+                    medium.fadfrom(Utils.getint("fadefrom", string, 0));
                     medium.origfade = medium.fade[0];
                 }
                 if (string.startsWith("lightson")) {
                     medium.lightson = true;
                 }
                 if (string.startsWith("mountains")) {
-                    medium.mgen = this.getint("mountains", string, 0);
+                    medium.mgen = Utils.getint("mountains", string, 0);
                 }
                 if (string.startsWith("set")) {
-                    int contIDX5 = this.getint("set", string, 0);
+                    int contIDX5 = Utils.getint("set", string, 0);
                     boolean b = true;
                     if (contIDX5 >= carModels.length + 49 && contIDX5 <= carModels.length + 69 && checkPoints.notb) {
                         b = false;
                     }
                     if (b) {
                         contIDX5 += carModels.length - 10;
-                        array[this.nob] = new ContO(array2[contIDX5], this.getint("set", string, 1), medium.ground - array2[contIDX5].grat, this.getint("set", string, 2), this.getint("set", string, 3));
+                        array[this.nob] = new ContO(array2[contIDX5], Utils.getint("set", string, 1), medium.ground - array2[contIDX5].grat, Utils.getint("set", string, 2), Utils.getint("set", string, 3));
                         if (string.indexOf(")p") != -1) {
-                            checkPoints.x[checkPoints.n] = this.getint("set", string, 1);
-                            checkPoints.z[checkPoints.n] = this.getint("set", string, 2);
+                            checkPoints.x[checkPoints.n] = Utils.getint("set", string, 1);
+                            checkPoints.z[checkPoints.n] = Utils.getint("set", string, 2);
                             checkPoints.y[checkPoints.n] = 0;
                             checkPoints.typ[checkPoints.n] = 0;
                             if (string.indexOf(")pt") != -1) {
@@ -1258,18 +1258,18 @@ public class GameSparker extends Applet implements Runnable
                     }
                 }
                 if (string.startsWith("chk")) {
-                    int contIDX6 = this.getint("chk", string, 0);
+                    int contIDX6 = Utils.getint("chk", string, 0);
                     contIDX6 += carModels.length - 10;
                     float getint7 = medium.ground - array2[contIDX6].grat;
                     if (contIDX6 == carModels.length + 54) {
-                        getint7 = this.getint("chk", string, 4);
+                        getint7 = Utils.getint("chk", string, 4);
                     }
-                    array[this.nob] = new ContO(array2[contIDX6], this.getint("chk", string, 1), getint7, this.getint("chk", string, 2), this.getint("chk", string, 3));
-                    checkPoints.x[checkPoints.n] = this.getint("chk", string, 1);
-                    checkPoints.z[checkPoints.n] = this.getint("chk", string, 2);
+                    array[this.nob] = new ContO(array2[contIDX6], Utils.getint("chk", string, 1), getint7, Utils.getint("chk", string, 2), Utils.getint("chk", string, 3));
+                    checkPoints.x[checkPoints.n] = Utils.getint("chk", string, 1);
+                    checkPoints.z[checkPoints.n] = Utils.getint("chk", string, 2);
                     checkPoints.y[checkPoints.n] = getint7;
-                    //checkPoints.xz[checkPoints.n] = this.getint("chk", string, 3);
-                    if (this.getint("chk", string, 3) == 0) {
+                    //checkPoints.xz[checkPoints.n] = Utils.getint("chk", string, 3);
+                    if (Utils.getint("chk", string, 3) == 0) {
                         checkPoints.typ[checkPoints.n] = 1;
                     }
                     else {
@@ -1283,15 +1283,15 @@ public class GameSparker extends Applet implements Runnable
                     this.notb = this.nob;
                 }
                 if (string.startsWith("fix")) {
-                    int contIDX8 = this.getint("fix", string, 0);
+                    int contIDX8 = Utils.getint("fix", string, 0);
                     contIDX8 += carModels.length - 10;
-                    array[this.nob] = new ContO(array2[contIDX8], this.getint("fix", string, 1), this.getint("fix", string, 3), this.getint("fix", string, 2), this.getint("fix", string, 4));
-                    checkPoints.fx[checkPoints.fn] = this.getint("fix", string, 1);
-                    checkPoints.fz[checkPoints.fn] = this.getint("fix", string, 2);
-                    checkPoints.fy[checkPoints.fn] = this.getint("fix", string, 3);
-                    //checkPoints.fxz[checkPoints.fn] = this.getint("fix", string, 4);
+                    array[this.nob] = new ContO(array2[contIDX8], Utils.getint("fix", string, 1), Utils.getint("fix", string, 3), Utils.getint("fix", string, 2), Utils.getint("fix", string, 4));
+                    checkPoints.fx[checkPoints.fn] = Utils.getint("fix", string, 1);
+                    checkPoints.fz[checkPoints.fn] = Utils.getint("fix", string, 2);
+                    checkPoints.fy[checkPoints.fn] = Utils.getint("fix", string, 3);
+                    //checkPoints.fxz[checkPoints.fn] = Utils.getint("fix", string, 4);
                     array[this.nob].elec = true;
-                    if (this.getint("fix", string, 4) != 0) {
+                    if (Utils.getint("fix", string, 4) != 0) {
                         checkPoints.roted[checkPoints.fn] = true;
                         array[this.nob].roted = true;
                     }
@@ -1309,31 +1309,31 @@ public class GameSparker extends Applet implements Runnable
                     this.notb = this.nob;
                 }
                 if (!checkPoints.notb && string.startsWith("pile")) {
-                    array[this.nob] = new ContO(this.getint("pile", string, 0), this.getint("pile", string, 1), this.getint("pile", string, 2), medium, trackers, this.getint("pile", string, 3), this.getint("pile", string, 4), medium.ground);
+                    array[this.nob] = new ContO(Utils.getint("pile", string, 0), Utils.getint("pile", string, 1), Utils.getint("pile", string, 2), medium, trackers, Utils.getint("pile", string, 3), Utils.getint("pile", string, 4), medium.ground);
                     ++this.nob;
                 }
                 if (string.startsWith("nlaps")) {
-                    checkPoints.nlaps = this.getint("nlaps", string, 0);
+                    checkPoints.nlaps = Utils.getint("nlaps", string, 0);
                 }
                 if (checkPoints.stage > 0 && string.startsWith("name")) {
-                    checkPoints.name = this.getstring("name", string, 0).replace('|', ',');
+                    checkPoints.name = Utils.getstring("name", string, 0).replace('|', ',');
                 }
                 if (string.startsWith("stagemaker")) {
-                    checkPoints.maker = this.getstring("stagemaker", string, 0);
+                    checkPoints.maker = Utils.getstring("stagemaker", string, 0);
                 }
                 if (string.startsWith("publish")) {
-                    checkPoints.pubt = this.getint("publish", string, 0);
+                    checkPoints.pubt = Utils.getint("publish", string, 0);
                 }
                 if (string.startsWith("soundtrack")) {
-                    checkPoints.trackname = this.getstring("soundtrack", string, 0);
-                    checkPoints.trackvol = this.getint("soundtrack", string, 1);
+                    checkPoints.trackname = Utils.getstring("soundtrack", string, 0);
+                    checkPoints.trackvol = Utils.getint("soundtrack", string, 1);
                     checkPoints.trackvol = checkPoints.trackvol > 50 ? (checkPoints.trackvol < 300 ? checkPoints.trackvol : 300) : 50;
-                    xtGraphics.sndsize[32] = this.getint("soundtrack", string, 2);
+                    xtGraphics.sndsize[32] = Utils.getint("soundtrack", string, 2);
                 }
                 if (string.startsWith("maxr")) {
-                    final int getint9 = this.getint("maxr", string, 0);
-                    final int n2 = getint = this.getint("maxr", string, 1);
-                    final int getint10 = this.getint("maxr", string, 2);
+                    final int getint9 = Utils.getint("maxr", string, 0);
+                    final int n2 = getint = Utils.getint("maxr", string, 1);
+                    final int getint10 = Utils.getint("maxr", string, 2);
                     for (int k = 0; k < getint9; ++k) {
                         array[this.nob] = new ContO(array2[carModels.length + 29], n2, medium.ground - array2[45].grat, k * 4800 + getint10, 0);
                         ++this.nob;
@@ -1356,9 +1356,9 @@ public class GameSparker extends Applet implements Runnable
                     ++trackers.nt;
                 }
                 if (string.startsWith("maxl")) {
-                    final int getint11 = this.getint("maxl", string, 0);
-                    final int n3 = getint2 = this.getint("maxl", string, 1);
-                    final int getint12 = this.getint("maxl", string, 2);
+                    final int getint11 = Utils.getint("maxl", string, 0);
+                    final int n3 = getint2 = Utils.getint("maxl", string, 1);
+                    final int getint12 = Utils.getint("maxl", string, 2);
                     for (int l = 0; l < getint11; ++l) {
                         array[this.nob] = new ContO(array2[carModels.length + 29], n3, medium.ground - array2[45].grat, l * 4800 + getint12, 180);
                         ++this.nob;
@@ -1381,9 +1381,9 @@ public class GameSparker extends Applet implements Runnable
                     ++trackers.nt;
                 }
                 if (string.startsWith("maxt")) {
-                    final int getint13 = this.getint("maxt", string, 0);
-                    final int n4 = getint3 = this.getint("maxt", string, 1);
-                    final int getint14 = this.getint("maxt", string, 2);
+                    final int getint13 = Utils.getint("maxt", string, 0);
+                    final int n4 = getint3 = Utils.getint("maxt", string, 1);
+                    final int getint14 = Utils.getint("maxt", string, 2);
                     for (int n5 = 0; n5 < getint13; ++n5) {
                         array[this.nob] = new ContO(array2[carModels.length + 29], n5 * 4800 + getint14, medium.ground - array2[45].grat, n4, 90);
                         ++this.nob;
@@ -1406,9 +1406,9 @@ public class GameSparker extends Applet implements Runnable
                     ++trackers.nt;
                 }
                 if (string.startsWith("maxb")) {
-                    final int getint15 = this.getint("maxb", string, 0);
-                    final int n6 = getint4 = this.getint("maxb", string, 1);
-                    final int getint16 = this.getint("maxb", string, 2);
+                    final int getint15 = Utils.getint("maxb", string, 0);
+                    final int n6 = getint4 = Utils.getint("maxb", string, 1);
+                    final int getint16 = Utils.getint("maxb", string, 2);
                     for (int n7 = 0; n7 < getint15; ++n7) {
                         array[this.nob] = new ContO(array2[carModels.length + 29], n7 * 4800 + getint16, medium.ground - array2[45].grat, n6, -90);
                         ++this.nob;
@@ -1535,38 +1535,6 @@ public class GameSparker extends Applet implements Runnable
         System.gc();
     }
     
-    public int getint(final String s, final String s2, final int n) {
-        int n2 = 0;
-        String string = "";
-        for (int i = s.length() + 1; i < s2.length(); ++i) {
-            final String string2 = "" + s2.charAt(i);
-            if (string2.equals(",") || string2.equals(")")) {
-                ++n2;
-                ++i;
-            }
-            if (n2 == n) {
-                string += s2.charAt(i);
-            }
-        }
-        return Integer.valueOf(string);
-    }
-    
-    public String getstring(final String s, final String s2, final int n) {
-        int n2 = 0;
-        String string = "";
-        for (int i = s.length() + 1; i < s2.length(); ++i) {
-            final String string2 = "" + s2.charAt(i);
-            if (string2.equals(",") || string2.equals(")")) {
-                ++n2;
-                ++i;
-            }
-            if (n2 == n) {
-                string += s2.charAt(i);
-            }
-        }
-        return string;
-    }
-    
     @Override
     public void start() {
         if (this.gamer == null) {
@@ -1626,26 +1594,26 @@ public class GameSparker extends Applet implements Runnable
                 bufferedReader.close();
             }
             if (array2[0].startsWith("graphics")) {
-                final int getint5 = this.getint("graphics", array2[0], 0);
+                final int getint5 = Utils.getint("graphics", array2[0], 0);
                 if (getint5 >= 0 && getint5 <= 1) {
                     Madness.moto = getint5;
                 }
-                final int getint6 = this.getint("graphics", array2[0], 1);
+                final int getint6 = Utils.getint("graphics", array2[0], 1);
                 if (getint6 >= 0 && getint6 <= 1) {
                     Madness.anti = getint6;
                 }
-                final int getint7 = this.getint("graphics", array2[0], 2);
+                final int getint7 = Utils.getint("graphics", array2[0], 2);
                 if (getint7 >= 0 && getint7 <= 1) {
                     Madness.smooth = getint7;
                 }
             }
             if (array2[1].startsWith("NFM")) {
-                final int getint = this.getint("NFM", array2[1], 0);
+                final int getint = Utils.getint("NFM", array2[1], 0);
                 if (getint >= 0 && getint <= carModels.length) {
                     xtGraphics.sc[0] = getint;
                     xtGraphics.firstime = false;
                 }
-                final int getint2 = this.getint("NFM", array2[1], 1);
+                final int getint2 = Utils.getint("NFM", array2[1], 1);
                 if (getint2 >= 1 && getint2 <= 32) {
                     xtGraphics.unlocked = getint2;
                 }
