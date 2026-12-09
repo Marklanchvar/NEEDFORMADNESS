@@ -2511,7 +2511,7 @@ public class xtGraphics extends Panel implements Runnable
     public void inishcarselect(final ContO[] array) {
     	this.intertrack[1].loadimod(false);
     	this.intertrack[1].play();
-        this.nplayers = 1;
+        this.nplayers = 8;
         this.im = 0;
         this.xstart = new int[] { 0, -350, 350, -350, 350, -350, 350, 0 };
         this.zstart = new int[] { -380, -760, -760, 0, 0, 760, 760, 380 };
@@ -5501,15 +5501,18 @@ public class xtGraphics extends Panel implements Runnable
     }
     
     public void pauseimage(final Image img) {
-    	final int[] array = new int[800 * 450];
-    	final PixelGrabber pixelGrabber = new PixelGrabber(img, 0, 0, 800, 450, array, 0, 800);
+    	final int screenSize = Medium.w * Medium.h;
+    	final int[] array = new int[screenSize];
+    	final PixelGrabber pixelGrabber = new PixelGrabber(img, 0, 0, Medium.w, Medium.h, array, 0, Medium.w);
     	try {
     		pixelGrabber.grabPixels();
     	}
     	catch (final InterruptedException ex) {}
+    	int n = 0;
+    	int n2 = 0;
     	int n3 = 0;
     	int n4 = 0;
-    	for (int i = 0; i < 360000; ++i) {
+    	for (int i = 0; i < screenSize; ++i) {
     		final Color color = new Color(array[i]);
     		int n5;
     		if (n4 == 0) {
@@ -5518,47 +5521,25 @@ public class xtGraphics extends Panel implements Runnable
     		else {
     			n5 = (n3 = (color.getRed() + color.getGreen() + color.getBlue() + n3 * 30) / 33);
     		}
-    		if (++n4 == 800) {
+    		if (++n4 == Medium.w) {
     			n4 = 0;
     		}
-    		array[i] = new Color(n5, n5, n5).getRGB();
-    	}
-    	this.fleximg = this.createImage(new MemoryImageSource(800, 450, array, 0, 800));
-    	this.rd.drawImage(this.fleximg, 0, 0, null);
-    }
-    
-    public void jflexo() {
-            final int[] array = new int[360000];
-            final PixelGrabber pixelGrabber = new PixelGrabber(this.app.offImage, 0, 0, 800, 450, array, 0, 800);
-            try {
-                pixelGrabber.grabPixels();
-            }
-            catch (final InterruptedException ex) {}
-            int red = 0;
-            int blue = 0;
-            int green = 0;
-            int n = 0;
-            for (int i = 0; i < 360000; ++i) {
-                final Color color = new Color(array[i]);
-                int r;
-                int g;
-                int b;
-                if (n == 0) {
-                    r = (red = color.getRed());
-                    g = (green = color.getGreen());
-                    b = (blue = color.getBlue());
-                }
-                else {
-                    r = (red = (color.getRed() + red * 10) / 11);
-                    g = (green = (color.getGreen() + green * 10) / 11);
-                    b = (blue = (color.getBlue() + blue * 10) / 11);
-                }
-                if (++n == 800) {
+    		if (i > 800 * (8 + n2) + 281 && n2 < 188) {
+                final int r = (n5 + 60) / 3;
+                final int g = (n5 + 135) / 3;
+                final int b = (n5 + 220) / 3;
+                if (++n == 237) {
+                    ++n2;
                     n = 0;
                 }
                 array[i] = new Color(r, g, b).getRGB();
             }
-            this.rd.drawImage(this.createImage(new MemoryImageSource(800, 450, array, 0, 800)), 0, 0, null);
+            else {
+                array[i] = new Color(n5, n5, n5).getRGB();
+            }
+    	}
+    	this.fleximg = this.createImage(new MemoryImageSource(Medium.w, Medium.h, array, 0, Medium.w));
+    	this.rd.drawImage(this.fleximg, 0, 0, null);
     }
     
     public Image getImage(final String str) {

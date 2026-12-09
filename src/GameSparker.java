@@ -28,7 +28,7 @@ import java.applet.Applet;
 public class GameSparker extends Applet implements Runnable
 {
 	final String[] carModels = { "2000tornados", "formula7", "canyenaro", "lescrab", "nimi", "maxrevenge", "leadoxide", "koolkat", "drifter", "policecops", "mustang", "king", "audir8", "masheen", "radicalone", "drmonster" };
-    final String[] trackModels = { "road", "froad", "twister2", "twister1", "turn", "offroad", "bumproad", "offturn", "nroad", "nturn", "roblend", "noblend", "rnblend", "roadend", "offroadend", "hpground", "ramp30", "cramp35", "dramp15", "dhilo15", "slide10", "takeoff", "sramp22", "offbump", "offramp", "sofframp", "halfpipe", "spikes", "rail", "thewall", "checkpoint", "fixpoint", "offcheckpoint", "sideoff", "bsideoff", "uprise", "riseroad", "sroad", "soffroad", "tside", "launchpad", "thenet", "speedramp", "offhill", "slider", "uphill", "roll1", "roll2", "roll3", "roll4", "roll5", "roll6", "opile1", "opile2", "aircheckpoint", "tree1", "tree2", "tree3", "tree4", "tree5", "tree6", "tree7", "tree8", "cac1", "cac2", "cac3" };
+    final static String[] trackModels = { "road", "froad", "twister2", "twister1", "turn", "offroad", "bumproad", "offturn", "nroad", "nturn", "roblend", "noblend", "rnblend", "roadend", "offroadend", "hpground", "ramp30", "cramp35", "dramp15", "dhilo15", "slide10", "takeoff", "sramp22", "offbump", "offramp", "sofframp", "halfpipe", "spikes", "rail", "thewall", "checkpoint", "fixpoint", "offcheckpoint", "sideoff", "bsideoff", "uprise", "riseroad", "sroad", "soffroad", "tside", "launchpad", "thenet", "speedramp", "offhill", "slider", "uphill", "roll1", "roll2", "roll3", "roll4", "roll5", "roll6", "opile1", "opile2", "aircheckpoint", "tree1", "tree2", "tree3", "tree4", "tree5", "tree6", "tree7", "tree8", "cac1", "cac2", "cac3" };
     
     static final float nanoMilli = .0000001F;
 	Graphics2D rd;
@@ -42,8 +42,6 @@ public class GameSparker extends Applet implements Runnable
     int bufferH;
     float apmult;
     float reqmult;
-    Image sizebar;
-    Image blb;
     Image[] chkbx;
     Control[] u;
     int mouses;
@@ -103,13 +101,11 @@ public class GameSparker extends Applet implements Runnable
         final ContO[] array = new ContO[16 + 66]; // original cars + track pieces = 82
         final CarDefine carDefine = new CarDefine(array, medium, trackers, this);
         final xtGraphics xtGraphics = new xtGraphics(medium, carDefine, this.rd, this);
-        this.sizebar = xtGraphics.getImage("data/sizebar.gif");
-        this.blb = xtGraphics.getImage("data/b.gif");
         this.chkbx[0] = xtGraphics.getImage("data/checkbox1.gif");
         this.chkbx[1] = xtGraphics.getImage("data/checkbox2.gif");
         xtGraphics.loaddata();
         final Record record = new Record(medium);
-        this.loadbase(array, medium, trackers, xtGraphics, false);
+        this.loadbase(array, medium, trackers, xtGraphics);
         final ContO[] array2 = new ContO[8000];
         final Mad[] array3 = new Mad[8];
         for (int i = 0; i < 8; ++i) {
@@ -1173,9 +1169,6 @@ public class GameSparker extends Applet implements Runnable
             DataInputStream dataInputStream;
             {
                 String str = "stages/" + checkPoints.stage + "";
-                if (checkPoints.stage == -1) {
-                    str = "mystages/" + checkPoints.name + "";
-                }
                 dataInputStream = new DataInputStream(new FileInputStream(new File("" + Madness.fpath + "" + str + ".txt")));
             }
             String line;
@@ -1440,15 +1433,10 @@ public class GameSparker extends Applet implements Runnable
         }
         catch (final Exception obj) {
         	obj.printStackTrace();
-            checkPoints.stage = -3;
             System.out.println("Error in stage " + checkPoints.stage);
             System.out.println("" + obj);
             System.out.println("At line: " + string);
         }
-        if (checkPoints.nsp < 2) {
-            checkPoints.stage = -3;
-        }
-        if (checkPoints.stage != -3) {
             if (checkPoints.stage == 26) {
                 medium.lightn = 0;
             }
@@ -1485,24 +1473,17 @@ public class GameSparker extends Applet implements Runnable
             }
                 xtGraphics.asay = "Stage " + checkPoints.stage + ":  " + checkPoints.name + " ";
             record.reset(array);
-        }
-        else if (xtGraphics.fase == 2) {
+        if (xtGraphics.fase == 2) {
             xtGraphics.fase = 1;
         }
         System.gc();
     }
     
-    public void loadbase(final ContO[] array, final Medium medium, final Trackers trackers, final xtGraphics xtGraphics, final boolean b) {
-        int n = 0;
+    public void loadbase(final ContO[] array, final Medium medium, final Trackers trackers, final xtGraphics xtGraphics) {
         xtGraphics.dnload += 6;
         try {
-            ZipInputStream zipInputStream;
-            if (!b) {
-                zipInputStream = new ZipInputStream(new FileInputStream(new File("" + Madness.fpath + "data/models.zip")));
-            }
-            else {
-                zipInputStream = new ZipInputStream(new URL("http://multiplayer.needformadness.com/data/models.zip").openStream());
-            }
+            ZipInputStream zipInputStream = new ZipInputStream(new FileInputStream(new File("" + Madness.fpath + "data/models.zip")));
+            
             for (ZipEntry zipEntry = zipInputStream.getNextEntry(); zipEntry != null; zipEntry = zipInputStream.getNextEntry()) {
                 int n2 = 0;
                 for (int i = 0; i < carModels.length; ++i) {
@@ -1516,7 +1497,6 @@ public class GameSparker extends Applet implements Runnable
                     }
                 }
                 int k = (int)zipEntry.getSize();
-                n += k;
                 final byte[] b2 = new byte[k];
                 int off = 0;
                 while (k > 0) {
