@@ -969,7 +969,6 @@ public class GameSparker extends Applet implements Runnable
             		++nfr;
             	}
             if (this.exwist) {
-                this.rd.dispose();
                 System.gc();
                 if (Madness.endadv == 2) {
                     Madness.advopen();
@@ -978,6 +977,7 @@ public class GameSparker extends Applet implements Runnable
                     this.gamer.interrupt();
                     this.gamer = null;
                 }
+                this.rd.dispose();
             }
             long millis = (long) (actat * .1F) - (endTime - startTime);
             if (millis < 5) {

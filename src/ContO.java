@@ -142,9 +142,9 @@ public class ContO
     	this.wh = 0;
     	this.m = m;
     	this.t = t;
-    	this.p = new ArrayList<Plane>(290);
-    	final int[] array = new int[290];
-    	for (int i = 0; i < 290; ++i) {
+    	this.p = new ArrayList<Plane>(210 + 160);
+    	final int[] array = new int[210 + 160];
+    	for (int i = 0; i < 210 + 160; ++i) {
     		array[i] = 0;
     	}
     	String string = "";
@@ -330,9 +330,11 @@ public class ContO
     			if (string.startsWith("rims(")) {
     				wheels.setrims(this.getvalue("rims", string, 0), this.getvalue("rims", string, 1), this.getvalue("rims", string, 2), this.getvalue("rims", string, 3), this.getvalue("rims", string, 4));
     			}
-    			if (string.startsWith("w(") && n6 < 4) {
-    				this.keyx[n6] = (int)(this.getvalue("w", string, 0) * n4 * array2[0]);
-    				this.keyz[n6] = (int)(this.getvalue("w", string, 2) * n4 * array2[2]);
+    			if (string.startsWith("w(")) {
+    				if (n6 < 4) {
+        				this.keyx[n6] = (int)(this.getvalue("w", string, 0) * n4 * array2[0]);
+        				this.keyz[n6] = (int)(this.getvalue("w", string, 2) * n4 * array2[2]);
+    				}
     				wheels.make(this.m, this.t, this.p, this.npl, (int)(this.getvalue("w", string, 0) * n4 * n5 * array2[0]), (int)(this.getvalue("w", string, 1) * n4 * array2[1]), (int)(this.getvalue("w", string, 2) * n4 * array2[2]), this.getvalue("w", string, 3), (int)(this.getvalue("w", string, 4) * n4 * n5), (int)(this.getvalue("w", string, 5) * n4), getvalue3);
     				this.npl += 20;
     				++n6;
