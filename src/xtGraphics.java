@@ -2494,19 +2494,19 @@ public class xtGraphics extends Panel implements Runnable
     }
     
     public void nofocus() {
-        this.rd.setColor(Color.WHITE);
-        this.rd.fillRect(0, 0, 1280, 20);
-        this.rd.fillRect(0, 0, 20, 720);
-        this.rd.fillRect(0, 700, 1280, 20);
-        this.rd.fillRect(1260, 0, 20, 720);
-        this.rd.setColor(new Color(192, 192, 192));
-        this.rd.drawRect(20, 20, 1240, 680);
-        this.rd.setColor(Color.BLACK);
-        this.rd.drawRect(22, 22, 1236, 676);
-        this.rd.setFont(new Font("Arial", 1, 11));
-        this.ftm = this.rd.getFontMetrics();
-        this.drawcs(14, "Game lost its focus.   Click screen with mouse to continue.", 100, 100, 100, 3);
-        this.drawcs(715, "Game lost its focus.   Click screen with mouse to continue.", 100, 100, 100, 3);
+            this.rd.setColor(new Color(255, 255, 255));
+            this.rd.fillRect(0, 0, 800, 20);
+            this.rd.fillRect(0, 0, 20, 450);
+            this.rd.fillRect(0, 430, 800, 20);
+            this.rd.fillRect(780, 0, 20, 450);
+            this.rd.setColor(new Color(192, 192, 192));
+            this.rd.drawRect(20, 20, 760, 410);
+            this.rd.setColor(new Color(0, 0, 0));
+            this.rd.drawRect(22, 22, 756, 406);
+            this.rd.setFont(new Font("Arial", 1, 11));
+            this.ftm = this.rd.getFontMetrics();
+            this.drawcs(14, "Game lost its focus.   Click screen with mouse to continue.", 100, 100, 100, 3);
+            this.drawcs(445, "Game lost its focus.   Click screen with mouse to continue.", 100, 100, 100, 3);
     }
     
     public void inishcarselect(final ContO[] array) {

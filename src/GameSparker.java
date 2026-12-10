@@ -47,7 +47,6 @@ public class GameSparker extends Applet implements Runnable
     int mouses;
     int xm;
     int ym;
-    int mousew;
     boolean lostfcs;
     boolean moused;
     int fcscnt;
@@ -73,7 +72,6 @@ public class GameSparker extends Applet implements Runnable
         this.mouses = 0;
         this.xm = 0;
         this.ym = 0;
-        this.mousew = 0;
         this.lostfcs = false;
         this.moused = false;
         this.fcscnt = 0;
@@ -925,13 +923,15 @@ public class GameSparker extends Applet implements Runnable
                     this.u[0].handb = false;
                 }
             }
-            if (this.lostfcs && xtGraphics.fase == 7001) {
-                if (this.fcscnt == 0) {
-                        this.requestFocus();
-                    this.fcscnt = 10;
+            if (this.lostfcs) {
+            	if (xtGraphics.fase == 0) {
+                    this.u[0].enter = true;
                 }
                 else {
-                    --this.fcscnt;
+                    xtGraphics.nofocus();
+                }
+                if (this.mouses == 1 || this.mouses == 2) {
+                    this.lostfcs = false;
                 }
             }
             rd.setColor(medium.lightson ? Color.WHITE : Color.BLACK);
