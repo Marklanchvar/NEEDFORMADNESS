@@ -53,20 +53,11 @@ public class Plane implements Comparable<Plane>
 	int pa;
 	int pb;
 	int flx;
-	int colnum;
 	
 	boolean isFlip11;
 	boolean isFlip12;
 	boolean isFlip13;
-	boolean isDark14;
-	boolean isDark15;
 	boolean isOutline10;
-	boolean isShade9;
-	boolean isShade8;
-	boolean isShade7;
-	boolean isShade6;
-	boolean isShade5;
-	boolean isShade4;
 	boolean isElectric;
 
 	private int cachedRgb = -1;
@@ -85,15 +76,7 @@ public class Plane implements Comparable<Plane>
 		this.isFlip11 = false;
 		this.isFlip12 = false;
 		this.isFlip13 = false;
-		this.isDark14 = false;
-		this.isDark15 = false;
 		this.isOutline10 = false;
-		this.isShade9 = false;
-		this.isShade8 = false;
-		this.isShade7 = false;
-		this.isShade6 = false;
-		this.isShade5 = false;
-		this.isShade4 = false;
 		this.isElectric = false;
 		this.c = new int[3];
 		this.oc = new int[3];
@@ -133,7 +116,6 @@ public class Plane implements Comparable<Plane>
 		this.pa = 0;
 		this.pb = 0;
 		this.flx = 0;
-		this.colnum = 0;
 		this.m = m;
 		this.t = t;
 		this.n = n;
@@ -659,7 +641,7 @@ public class Plane implements Comparable<Plane>
 			this.projf /= 3.0f;
 		}
 		Utils.rot(this.x, this.y, Medium.cx, Medium.cz, Medium.xz, this.n);
-		boolean b4 = false;
+		boolean backfacing = false;
 		final int[] array24 = new int[this.n];
 		final int[] array25 = new int[this.n];
 		int n36 = 500;
@@ -684,18 +666,18 @@ public class Plane implements Comparable<Plane>
 			n39 = n42;
 		}
 		if (this.spy(this.x[n38], this.y[n38]) > this.spy(this.x[n39], this.y[n39])) {
-			b4 = true;
+			backfacing = true;
 			int n43 = 0;
 			for (int n44 = 0; n44 < this.n; ++n44) {
 				if (this.y[n44] < 50 && this.z[n44] > Medium.cy) {
-					b4 = false;
+					backfacing = false;
 				}
 				else if (this.z[n44] == this.z[0]) {
 					++n43;
 				}
 			}
 			if (n43 == this.n && this.z[0] > Medium.cy) {
-				b4 = false;
+				backfacing = false;
 			}
 		}
 		Utils.rot(this.z, this.y, Medium.cy, Medium.cz, Medium.zy, this.n);
@@ -703,31 +685,34 @@ public class Plane implements Comparable<Plane>
 		int fillVisible = 1;
 		final int[] polygon2DX = new int[this.n];
 		final int[] polygon2DY = new int[this.n];
-		int pointsOut = 0;
+		int left = 0;
+		int right = 0;
+		int up = 0;
+		int down = 0;
 		int pointsBehind = 0;
 		for (int n51 = 0; n51 < this.n; ++n51) {
 			polygon2DX[n51] = Utils.xs(this.x[n51], this.y[n51]);
 			polygon2DY[n51] = Utils.ys(this.z[n51], this.y[n51]);
 			if (polygon2DY[n51] < Medium.ih || this.y[n51] < Medium.cz) {
-				++pointsOut;
+				++up;
 			}
 			if (polygon2DY[n51] > Medium.h || this.y[n51] < Medium.cz) {
-				++pointsOut;
+				++down;
 			}
 			if (polygon2DX[n51] < Medium.iw || this.y[n51] < Medium.cz) {
-				++pointsOut;
+				++left;
 			}
 			if (polygon2DX[n51] > Medium.w || this.y[n51] < Medium.cz) {
-				++pointsOut;
+				++right;
 			}
 			if (this.y[n51] < 0) {
 				++pointsBehind;
 			}
 		}
-		if (pointsOut == this.n && pointsBehind == this.n) {
+		if (left == this.n || right == this.n || up == this.n || down == this.n) {
 			fillVisible = 0;
 		}
-		if (pointsBehind != 0) {
+		if (pointsBehind == this.n) {
 			outlineInvisible = true;
 		}
 		if (fillVisible != 0 && apparentSize != -1) {
@@ -755,18 +740,6 @@ public class Plane implements Comparable<Plane>
 		if (fillVisible != 0) {
 			int lastmaf = 1;
 			int gr = this.gr;
-			if (gr < 0 && gr >= -15) {
-				gr = 0;
-			}
-			if (this.gr == -11) {
-				gr = -90;
-			}
-			if (this.gr == -12) {
-				gr = -75;
-			}
-			if (this.gr == -14 || this.gr == -15) {
-				gr = -50;
-			}
 			if (this.glass == 2) {
 				gr = 200;
 			}
@@ -799,6 +772,14 @@ public class Plane implements Comparable<Plane>
 			if (this.m.lightson && this.light == 2) {
 				gr -= 40;
 			}
+
+			av = 0;
+			for (int n62 = 0; n62 < this.n; ++n62) {
+				av += this.y[n62];
+			}
+			av /= this.n;
+			av += gr;
+
 			if (!this.m.trk && (this.av > this.m.fade[this.disline] || this.av == 0)) {
 				fillVisible = 0;
 			}
@@ -820,7 +801,7 @@ public class Plane implements Comparable<Plane>
 			if (this.master == 2 && this.av > 3000 && !this.m.crs) {
 				fillVisible = 0;
 			}
-			if ((this.isDark14 || this.isDark15 || this.isFlip12) && (this.av > 11000 || b4 || lastmaf == -111) && !this.m.trk) {
+			if (this.isFlip12 && (this.av > 11000 || backfacing || lastmaf == -111) && !this.m.trk) {
 				fillVisible = 0;
 			}
 			if (this.isFlip11 && this.av > 11000 && !this.m.trk) {
@@ -834,75 +815,50 @@ public class Plane implements Comparable<Plane>
 			}
 		}
 		if (fillVisible != 0) {
-			float n66 = (float)(this.projf / this.deltaf + 0.3);
+			float brightness = (this.projf / this.deltaf + 0.3F);
 			if (outlineInvisible && !this.solo) {
-				boolean b5 = false;
-				if (n66 > 1.0f) {
-					if (n66 >= 1.27) {
-						b5 = true;
-					}
-					n66 = 1.0f;
+				if (brightness > 1.0f) {
+					brightness = 1.0f;
 				}
-				if (b5) {
-					n66 *= 0.89F;
+				if (brightness < 0.37F) {
+					brightness = 0.37F;
 				}
-				else {
-					n66 *= 0.86F;
-				}
-				if (n66 < 0.37F) {
-					n66 = 0.37F;
-				}
-				if (this.isShade9) {
-					n66 = 0.7f;
-				}
-				if (this.isShade4) {
-					n66 = 0.74f;
-				}
-				if (!this.isShade7 && !this.m.trk && b4) {
-					n66 = 0.32f;
-				}
-				if (this.isShade8 || this.isDark14 || this.isDark15) {
-					n66 = 1.0f;
+				if (!this.m.trk && backfacing) {
+					brightness = 0.32f;
 				}
 				if (this.isFlip11 || this.isFlip12) {
-					n66 = 0.6f;
+					brightness = 0.6f;
 					if (apparentSize == -1) {
 						if (this.m.cpflik || (this.m.nochekflk && !this.m.lastcheck)) {
-							n66 = 1.0f;
+							brightness = 1.0f;
 						}
 						else {
-							n66 = 0.76f;
+							brightness = 0.76f;
 						}
 					}
 				}
 				if (this.isFlip13 && apparentSize == -1) {
 					if (this.m.cpflik) {
-						n66 = 0.0f;
+						brightness = 0.0f;
 					}
 					else {
-						n66 = 0.76f;
+						brightness = 0.76f;
 					}
-				}
-				if (this.isShade6) {
-					n66 = 0.62f;
-				}
-				if (this.isShade5) {
-					n66 = 0.55f;
 				}
 			}
 			else {
-				if (n66 > 1.0f) {
-					n66 = 1.0f;
+				if (brightness > 1.0f) {
+					brightness = 1.0f;
 				}
-				if (n66 < 0.6 || b4) {
-					n66 = 0.6f;
+				if (brightness < 0.6 || backfacing) {
+					brightness = 0.6f;
 				}
 			}
-			Color color = Color.getHSBColor(this.hsb[0], this.hsb[1], this.hsb[2] * n66);
+			Color color = Color.getHSBColor(this.hsb[0], this.hsb[1], this.hsb[2] * brightness);
 			if (this.m.trk) {
 				final float[] hsbvals = new float[3];
 				Color.RGBtoHSB(oc[0], oc[1], oc[2], hsbvals);
-				color = Color.getHSBColor(hsbvals[0], hsbvals[1], hsbvals[2] * n66);
+				color = Color.getHSBColor(hsbvals[0], hsbvals[1], hsbvals[2] * brightness);
 			}
 			int red = color.getRed();
 			int green = color.getGreen();
@@ -1260,17 +1216,6 @@ public class Plane implements Comparable<Plane>
 		}
 	}
 	
-	public void av() {
-
-		av = 0;
-		for (int n62 = 0; n62 < this.n; ++n62) {
-			av += this.y[n62];
-		}
-		av /= this.n;
-		av += gr;
-
-	}
-	
 	public float spy(final float array, final float array2) {
 		return (float)Math.sqrt((array - Medium.cx) * (array - Medium.cx) + array2 * array2);
 	}
@@ -1283,4 +1228,11 @@ public class Plane implements Comparable<Plane>
 	    public int compareTo(Plane other) {
 	        return Float.compare(this.av, other.av);
 	    }
+}
+	
+class Vertex {
+	float[] vertX;
+	float[] vertY;
+	float[] vertZ;
+	int vertCnt;
 }

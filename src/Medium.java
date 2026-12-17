@@ -607,6 +607,7 @@ public class Medium
     }
     
     public void follow(final ContO contO, float n, final int n2, int view) {
+        float[] dist = {500, 250, 1000};
         Medium.zy = 10;
         int n3 = 2 + Math.abs(this.bcxz) / 4;
         if (n3 > 20) {
@@ -643,7 +644,6 @@ public class Medium
         }
         n += this.bcxz;
         Medium.xz = -n;
-        float[] dist = {500, 250, 1000};
         Medium.x = contO.x - Medium.cx + (contO.maxR + dist[view % 3]) * Utils.sin(n);
         Medium.z = contO.z - Medium.cz - (contO.maxR + dist[view % 3]) * Utils.cos(n);
         Medium.y = contO.y - Medium.cy - (contO.maxR + dist[view % 3]) * Utils.sin(20);
@@ -1542,7 +1542,7 @@ public class Medium
         this.nst = 0;
         if (this.lightson) {
             final Random random = new Random(this.mgen);
-            this.nst = 40;
+            this.nst = 4000;
             this.stx = new float[this.nst];
             this.sty = new float[this.nst];
             this.stz = new float[this.nst];
@@ -1881,7 +1881,7 @@ public class Medium
             this.elecr = this.random() * 15.0f - 6.0f;
         }
     }
-    public void addsp(final float f, final float g, final int n3) {
+    public void addsp(final float f, final float g, final float n3) {
         if (this.nsp != 7) {
             this.spx[this.nsp] = f;
             this.spz[this.nsp] = g;

@@ -57,7 +57,7 @@ public class GameSparker extends Applet implements Runnable
     float lmxz;
     float shaka;
     boolean applejava;
-	static int actat;
+	static int actat = 350;
     
     public GameSparker() {
         this.exwist = false;
@@ -116,7 +116,6 @@ public class GameSparker extends Applet implements Runnable
         System.gc();
         boolean startFrame = false;
         long lastTime = 0;
-        actat = 350;
         int nfr = 0;
         int n7 = 0;
         int n8 = 0;
@@ -311,7 +310,7 @@ public class GameSparker extends Applet implements Runnable
             }
             if (xtGraphics.fase == 2) {
                 this.mvect = 100;
-                xtGraphics.loadingstage(checkPoints.stage, true);
+                xtGraphics.loadingstage(checkPoints.stage);
                 checkPoints.nfix = 0;
                 checkPoints.notb = false;
                 this.loadstage(array2, array, medium, trackers, checkPoints, xtGraphics, array3, record);
@@ -946,13 +945,13 @@ public class GameSparker extends Applet implements Runnable
             boolean isGaming = (xtGraphics.fase == 0 || xtGraphics.fase == -1 || xtGraphics.fase == -3);
             if (isGaming && !startFrame) {
             	startFrame = !startFrame;
-            	actat = 350;
+            	actat = 470;
             } else if (!isGaming && startFrame) {
             	startFrame = !startFrame;
             	actat = 350;
             }
             	if (nfr == 10) {
-            		if (endTime - lastTime < (isGaming ? 400 : 400)) {
+            		if (endTime - lastTime < (isGaming ? 540 : 400)) {
             			actat++;
             		}
             		else {
@@ -961,7 +960,7 @@ public class GameSparker extends Applet implements Runnable
             				actat = 5;
             			}
             		}
-            		if (xtGraphics.starcnt == 0 && isGaming) medium.adjstfade(actat * .1F);
+            		if (xtGraphics.starcnt == 0 && isGaming) medium.adjstfade(actat);
             		lastTime = startTime;
             		nfr = 0;
             	}
@@ -1049,6 +1048,7 @@ public class GameSparker extends Applet implements Runnable
         if (this.offImage != null) {
             this.rd = (Graphics2D)this.offImage.getGraphics();
         }
+        this.rd.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
     }
     
     public void movefield(final Component component, int x, int y, final int width, final int height) {

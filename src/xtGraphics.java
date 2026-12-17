@@ -54,8 +54,6 @@ public class xtGraphics extends Panel implements Runnable
     int[] sc;
     int[] xstart;
     int[] zstart;
-    float[][] allrnp;
-    boolean[] isbot;
     float lcarx;
     float lcary;
     float lcarz;
@@ -371,8 +369,6 @@ public class xtGraphics extends Panel implements Runnable
         this.sc = new int[] { 0, 0, 0, 0, 0, 0, 0, 0 };
         this.xstart = new int[] { 0, -350, 350, -350, 350, -350, 350, 0 };
         this.zstart = new int[] { -380, -760, -760, 0, 0, 760, 760, 380 };
-        this.allrnp = new float[8][6];
-        this.isbot = new boolean[8];
         this.lcarx = 0;
         this.lcary = 0;
         this.lcarz = 0;
@@ -1229,7 +1225,6 @@ public class xtGraphics extends Panel implements Runnable
         this.wasted = 0;
         for (int i = 0; i < 8; ++i) {
             this.dested[i] = 0;
-            this.isbot[i] = false;
             this.dcrashes[i] = 0;
         }
         this.runtyp = 0;
@@ -1239,15 +1234,6 @@ public class xtGraphics extends Panel implements Runnable
         this.fastestlap = 0;
         if (this.fase == 2) {
             this.sortcars(n);
-        }
-    }
-    
-    public void setbots(final boolean[] array, final int[][] array2) {
-        for (int i = 0; i < this.nplayers; ++i) {
-            if (this.plnames[i].indexOf("MadBot") != -1) {
-                array[i] = true;
-                this.isbot[i] = true;
-            }
         }
     }
     
@@ -1415,7 +1401,7 @@ public class xtGraphics extends Panel implements Runnable
         this.fase = 2;
     }
     
-    public void loadingstage(final int n, final boolean b) {
+    public void loadingstage(final int n) {
         this.app.u[0].handb = false;
         this.app.u[0].enter = false;
         this.rd.setColor(new Color(212, 214, 138));
@@ -1424,10 +1410,7 @@ public class xtGraphics extends Panel implements Runnable
         this.rd.drawRoundRect(265, 201, 270, 26, 20, 40);
         this.rd.setFont(new Font("Arial", 1, 12));
         this.ftm = this.rd.getFontMetrics();
-        this.drawcs(219, "Loading, please wait...", 58, 61, 17, 3);
-        if (b) {
-            this.rd.drawImage(this.select, 338, 35, null);
-        }
+        this.drawcs(219, "Loading Stage " + n + ", please wait...", 58, 61, 17, 3);
         this.app.repaint();
     }
     
@@ -2234,6 +2217,7 @@ public class xtGraphics extends Panel implements Runnable
         this.rd.setColor(Color.BLACK);
         this.rd.fillRect(0, 0, 800, 90);
         this.logo(0, 0);
+        
         aflk = !aflk;
         --this.playhi;
         if (this.playhi < -5) {
@@ -2263,29 +2247,33 @@ public class xtGraphics extends Panel implements Runnable
         		else {
         			this.fase = -9;
         		}
+            	this.flipo = 0;
         	}
         	if (this.drawb(smalopbtn, 472, 274, 2, aflk, false, 1, control)) {
                 this.intertrack[0].stop();
         		this.oldfase = 10;
         		this.fase = 11;
         		this.firstime = false;
+            	this.flipo = 0;
         	}
         	if (this.drawb(smalopbtn, 472, 322, 2, aflk, false, 2, control)) {
                 this.intertrack[0].stop();
         		this.oldfase = 10;
         		this.fase = 9999;
+            	this.flipo = 0;
         	}
         	if (this.drawb(smalopbtn, 472, 370, 2, aflk, false, 3, control)) {
                 this.intertrack[0].stop();
         		this.fase = 8;
+            	this.flipo = 0;
         	}
-        	this.flipo = 0;
         	control.enter = false;
         	control.handb = false;
 
         this.rd.drawImage(this.opti, 508, 205, null);
         this.rd.drawImage(this.byrd, 72, 410, null);
         this.rd.drawImage(this.nfmcoms, 567, 410, null);
+    	
         if (control.enter || control.handb) {
             this.app.repaint();
             try {
@@ -2812,39 +2800,6 @@ public class xtGraphics extends Panel implements Runnable
 		this.rd.drawImage(this.statbo, 536, 352, null);
 		this.rd.drawImage(this.statbo, 536, 367, null);
 	}
-    
-    public void colorCar(final ContO contO, final int n) {
-        if (this.plnames[n].indexOf("MadBot") == -1) {
-            for (int i = 0; i < contO.npl; ++i) {
-                if (contO.p.get(i).colnum == 1) {
-                    final Color hsbColor = Color.getHSBColor(this.allrnp[n][0], this.allrnp[n][1], 1.0f - this.allrnp[n][2]);
-                    contO.p.get(i).oc[0] = hsbColor.getRed();
-                    contO.p.get(i).oc[1] = hsbColor.getGreen();
-                    contO.p.get(i).oc[2] = hsbColor.getBlue();
-                }
-                if (contO.p.get(i).colnum == 2) {
-                    final Color hsbColor2 = Color.getHSBColor(this.allrnp[n][3], this.allrnp[n][4], 1.0f - this.allrnp[n][5]);
-                    contO.p.get(i).oc[0] = hsbColor2.getRed();
-                    contO.p.get(i).oc[1] = hsbColor2.getGreen();
-                    contO.p.get(i).oc[2] = hsbColor2.getBlue();
-                }
-            }
-        }
-        else {
-            for (int j = 0; j < contO.npl; ++j) {
-                if (contO.p.get(j).colnum == 1) {
-                    contO.p.get(j).oc[0] = contO.fcol[0];
-                    contO.p.get(j).oc[1] = contO.fcol[1];
-                    contO.p.get(j).oc[2] = contO.fcol[2];
-                }
-                if (contO.p.get(j).colnum == 2) {
-                    contO.p.get(j).oc[0] = contO.scol[0];
-                    contO.p.get(j).oc[1] = contO.scol[1];
-                    contO.p.get(j).oc[2] = contO.scol[2];
-                }
-            }
-        }
-    }
     
     public boolean clink(final String str, final int n, final int n2, final boolean b) {
         boolean b2 = false;

@@ -15,6 +15,7 @@ public class ContO
     Medium m;
     Trackers t;
     ArrayList<Plane> p;
+    ArrayList<Vertex> v;
     int npl;
     float x;
     float y;
@@ -84,9 +85,6 @@ public class ContO
     boolean fix;
     int fcnt;
     int checkpoint;
-    int[] fcol;
-    int[] scol;
-    int colok;
     boolean errd;
     String err;
     float roofat;
@@ -129,13 +127,10 @@ public class ContO
     	this.roted = false;
     	this.edl = new int[4];
     	this.edr = new int[4];
-    	this.elc = new int[] { 0, 0, 0, 0 };
+    	this.elc = new int[4];
     	this.fix = false;
     	this.fcnt = 0;
     	this.checkpoint = 0;
-    	this.fcol = new int[] { 0, 0, 0 };
-    	this.scol = new int[] { 0, 0, 0 };
-    	this.colok = 0;
     	this.errd = false;
     	this.err = "";
     	this.roofat = 0;
@@ -173,15 +168,7 @@ public class ContO
     	boolean isFlip11 = false;
     	boolean isFlip12 = false;
     	boolean isFlip13 = false;
-    	boolean isDark14 = false;
-    	boolean isDark15 = false;
     	boolean isOutline10 = false;
-    	boolean isShade9 = false;
-    	boolean isShade8 = false;
-    	boolean isShade7 = false;
-    	boolean isShade6 = false;
-    	boolean isShade5 = false;
-    	boolean isShade4 = false;
     	boolean isElectric = false;
     	
     	try {
@@ -204,15 +191,7 @@ public class ContO
     					isFlip11 = false;
     					isFlip12 = false;
     					isFlip13 = false;
-    					isDark14 = false;
-    					isDark15 = false;
     					isOutline10 = false;
-    					isShade9 = false;
-    					isShade8 = false;
-    					isShade7 = false;
-    					isShade6 = false;
-    					isShade5 = false;
-    					isShade4 = false;
     					isElectric = false;
     					
     				}
@@ -258,32 +237,8 @@ public class ContO
     					if (string.startsWith("flip13")) {
     						isFlip13 = true;
     					}
-    					if (string.startsWith("dark14")) {
-    						isDark14 = true;
-    					}
-    					if (string.startsWith("dark15")) {
-    						isDark15 = true;
-    					}
     					if (string.startsWith("outline10")) {
     						isOutline10 = true;
-    					}
-    					if (string.startsWith("shade9")) {
-    						isShade9 = true;
-    					}
-    					if (string.startsWith("shade8")) {
-    						isShade8 = true;
-    					}
-    					if (string.startsWith("shade7")) {
-    						isShade7 = true;
-    					}
-    					if (string.startsWith("shade6")) {
-    						isShade6 = true;
-    					}
-    					if (string.startsWith("shade5")) {
-    						isShade5 = true;
-    					}
-    					if (string.startsWith("shade4")) {
-    						isShade4 = true;
     					}
     					if (string.startsWith("electric")) {
     						isElectric = true;
@@ -306,23 +261,9 @@ public class ContO
     					this.p.get(this.npl).isFlip11 = isFlip11 || getvalue == -11;
     					this.p.get(this.npl).isFlip12 = isFlip12 || getvalue == -12;
     					this.p.get(this.npl).isFlip13 = isFlip13 || getvalue == -13;
-    					this.p.get(this.npl).isDark14 = isDark14 || getvalue == -14;
-    					this.p.get(this.npl).isDark15 = isDark15 || getvalue == -15;
     					this.p.get(this.npl).isOutline10 = isOutline10 || getvalue == -10;
-    					this.p.get(this.npl).isShade9 = isShade9 || getvalue == -9;
-    					this.p.get(this.npl).isShade8 = isShade8 || getvalue == -8;
-    					this.p.get(this.npl).isShade7 = isShade7 || getvalue == -7;
-    					this.p.get(this.npl).isShade6 = isShade6 || getvalue == -6;
-    					this.p.get(this.npl).isShade5 = isShade5 || getvalue == -5;
-    					this.p.get(this.npl).isShade4 = isShade4 || getvalue == -4;
     					this.p.get(this.npl).isElectric = isElectric || getvalue == -18;
     					
-    					if (array6[0] == this.fcol[0] && array6[1] == this.fcol[1] && array6[2] == this.fcol[2] && n8 == 0) {
-    						this.p.get(this.npl).colnum = 1;
-    					}
-    					if (array6[0] == this.scol[0] && array6[1] == this.scol[1] && array6[2] == this.scol[2] && n8 == 0) {
-    						this.p.get(this.npl).colnum = 2;
-    					}
     					++this.npl;
     					n = 0;
     				}
@@ -470,18 +411,6 @@ public class ContO
     						getvalue3 = -16;
     					}
     			}
-    			if (string.startsWith("1stColor(")) {
-    				this.fcol[0] = this.getvalue("1stColor", string, 0);
-    				this.fcol[1] = this.getvalue("1stColor", string, 1);
-    				this.fcol[2] = this.getvalue("1stColor", string, 2);
-    				++this.colok;
-    			}
-    			if (string.startsWith("2ndColor(")) {
-    				this.scol[0] = this.getvalue("2ndColor", string, 0);
-    				this.scol[1] = this.getvalue("2ndColor", string, 1);
-    				this.scol[2] = this.getvalue("2ndColor", string, 2);
-    				++this.colok;
-    			}
     		}
     		dataInputStream.close();
     	}
@@ -546,9 +475,6 @@ public class ContO
         this.fix = false;
         this.fcnt = 0;
         this.checkpoint = 0;
-        this.fcol = new int[] { 0, 0, 0 };
-        this.scol = new int[] { 0, 0, 0 };
-        this.colok = 0;
         this.errd = false;
         this.err = "";
         this.roofat = 0;
@@ -577,15 +503,7 @@ public class ContO
         	this.p.get(i).isFlip11 = contO.p.get(i).isFlip11;
         	this.p.get(i).isFlip12 = contO.p.get(i).isFlip12;
         	this.p.get(i).isFlip13 = contO.p.get(i).isFlip13;
-        	this.p.get(i).isDark14 = contO.p.get(i).isDark14;
-        	this.p.get(i).isDark15 = contO.p.get(i).isDark15;
         	this.p.get(i).isOutline10 = contO.p.get(i).isOutline10;
-        	this.p.get(i).isShade9 = contO.p.get(i).isShade9;
-        	this.p.get(i).isShade8 = contO.p.get(i).isShade8;
-        	this.p.get(i).isShade7 = contO.p.get(i).isShade7;
-        	this.p.get(i).isShade6 = contO.p.get(i).isShade6;
-        	this.p.get(i).isShade5 = contO.p.get(i).isShade5;
-        	this.p.get(i).isShade4 = contO.p.get(i).isShade4;
         	this.p.get(i).isElectric = contO.p.get(i).isElectric;
 
         }
@@ -596,7 +514,6 @@ public class ContO
         this.xy = 0;
         this.zy = 0;
         for (int j = 0; j < this.npl; ++j) {
-            this.p.get(j).colnum = contO.p.get(j).colnum;
             this.p.get(j).master = contO.p.get(j).master;
             this.p.get(j).loadprojf();
         }
@@ -704,9 +621,6 @@ public class ContO
         this.fix = false;
         this.fcnt = 0;
         this.checkpoint = 0;
-        this.fcol = new int[] { 0, 0, 0 };
-        this.scol = new int[] { 0, 0, 0 };
-        this.colok = 0;
         this.errd = false;
         this.err = "";
         this.roofat = 0;
@@ -750,32 +664,32 @@ public class ContO
         }
         final float n6 = n4 / 1.5f;
         final float n7 = n5 / 1.5f * (1.0f + (n6 - 2.0f) * 0.1786f);
-        final float n8 = (float)(50.0 + 100.0 * random.nextDouble());
+        final float n8 = (float)(50.0 + 100.0 * random.nextFloat());
         array[0] = -(int)(n8 * n6 * 0.7071f);
         array2[0] = (int)(n8 * n6 * 0.7071f);
-        final float n9 = (float)(50.0 + 100.0 * random.nextDouble());
+        final float n9 = (float)(50.0 + 100.0 * random.nextFloat());
         array[1] = 0;
         array2[1] = (int)(n9 * n6);
-        final float n10 = (float)(50.0 + 100.0 * random.nextDouble());
+        final float n10 = (float)(50.0 + 100.0 * random.nextFloat());
         array[2] = (int)(n10 * n6 * 0.7071);
         array2[2] = (int)(n10 * n6 * 0.7071);
-        array[3] = (int)((float)(50.0 + 100.0 * random.nextDouble()) * n6);
+        array[3] = (int)((float)(50.0 + 100.0 * random.nextFloat()) * n6);
         array2[3] = 0;
-        final float n11 = (float)(50.0 + 100.0 * random.nextDouble());
+        final float n11 = (float)(50.0 + 100.0 * random.nextFloat());
         array[4] = (int)(n11 * n6 * 0.7071);
         array2[4] = -(int)(n11 * n6 * 0.7071);
-        final float n12 = (float)(50.0 + 100.0 * random.nextDouble());
+        final float n12 = (float)(50.0 + 100.0 * random.nextFloat());
         array[5] = 0;
         array2[5] = -(int)(n12 * n6);
-        final float n13 = (float)(50.0 + 100.0 * random.nextDouble());
+        final float n13 = (float)(50.0 + 100.0 * random.nextFloat());
         array[6] = -(int)(n13 * n6 * 0.7071);
         array2[6] = -(int)(n13 * n6 * 0.7071);
-        array[7] = -(int)((float)(50.0 + 100.0 * random.nextDouble()) * n6);
+        array[7] = -(int)((float)(50.0 + 100.0 * random.nextFloat()) * n6);
         array2[7] = 0;
         for (int i = 0; i < 8; ++i) {
-            array3[i] = (int)(array[i] * (0.2 + 0.4 * random.nextDouble()));
-            array4[i] = (int)(array2[i] * (0.2 + 0.4 * random.nextDouble()));
-            array5[i] = -(int)((10.0 + 15.0 * random.nextDouble()) * n7);
+            array3[i] = (int)(array[i] * (0.2 + 0.4 * random.nextFloat()));
+            array4[i] = (int)(array2[i] * (0.2 + 0.4 * random.nextFloat()));
+            array5[i] = -(int)((10.0 + 15.0 * random.nextFloat()) * n7);
         }
         this.maxR = 0;
         for (int j = 0; j < 8; ++j) {
@@ -838,7 +752,7 @@ public class ContO
             array8[4] = array5[n18 + 1];
             array8[3] = array5[n19];
             float n20;
-            for (n20 = (float)((0.17 - n17) * random.nextDouble()); Math.abs(n16 - n20) < 0.03 - n17 * 0.176f; n20 = (float)((0.17 - n17) * random.nextDouble())) {}
+            for (n20 = (float)((0.17 - n17) * random.nextFloat()); Math.abs(n16 - n20) < 0.03 - n17 * 0.176f; n20 = (float)((0.17 - n17) * random.nextFloat())) {}
             n16 = n20;
             for (int l = 0; l < 3; ++l) {
                 if (this.m.trk) {
@@ -850,7 +764,7 @@ public class ContO
             }
             this.p.add(k, new Plane(this.m, this.t, array7, array9, array8, 6, array6, 3, -8, 0, 0, 0, 0, this.disline, 0, true, 0, false));
         }
-        final float n21 = (float)(0.02 * random.nextDouble());
+        final float n21 = (float)(0.02 * random.nextFloat());
         for (int n22 = 0; n22 < 3; ++n22) {
             if (this.m.trk) {
                 array6[n22] = (int)(390.0f / (2.15f + n21));
@@ -1029,7 +943,7 @@ public class ContO
                                 }
                             }
                         }
-                        this.m.addsp(this.x - Medium.x, this.z - Medium.z, (int)(this.maxR * 0.8));
+                        this.m.addsp(this.x - Medium.x, this.z - Medium.z, (this.maxR * 0.8F));
                     }
                     else {
                         this.lowshadow(graphics2D, contZ[0]);
@@ -1065,9 +979,6 @@ public class ContO
                 
                 for (int n17 = 0; n17 < this.npl; ++n17) {
                 	this.p.get(n17).d(graphics2D, this, this.noline, apparentSize);
-                }
-                for (int n10 = 0; n10 < this.npl; ++n10) {
-                    this.p.get(n10).av();
                 }
                 Collections.sort(this.p, Collections.reverseOrder());
                 
@@ -1392,57 +1303,57 @@ public class ContO
             final int n2 = (int)(this.edr[i] + (190.0f - this.m.random() * 380.0f));
             final int n3 = (int)(this.m.random() * 126.0f);
             final int n4 = (int)(this.m.random() * 126.0f);
-            final float[] array = new float[8];
-            final float[] array2 = new float[8];
-            final float[] array3 = new float[8];
+            final float[] electroX = new float[8];
+            final float[] electroY = new float[8];
+            final float[] electroZ = new float[8];
             for (int j = 0; j < 8; ++j) {
-                array3[j] = (int) (this.z - Medium.z);
+                electroZ[j] = this.z - Medium.z;
             }
-            array[0] = this.x - Medium.x - 504;
-            array2[0] = this.y - Medium.y - this.edl[i] - 5 - (int)(this.m.random() * 5.0f);
-            array[1] = this.x - Medium.x - 252 + n4;
-            array2[1] = this.y - Medium.y - n - 5 - (int)(this.m.random() * 5.0f);
-            array[2] = this.x - Medium.x + 252 - n3;
-            array2[2] = this.y - Medium.y - n2 - 5 - (int)(this.m.random() * 5.0f);
-            array[3] = this.x - Medium.x + 504;
-            array2[3] = this.y - Medium.y - this.edr[i] - 5 - (int)(this.m.random() * 5.0f);
-            array[4] = this.x - Medium.x + 504;
-            array2[4] = this.y - Medium.y - this.edr[i] + 5 + (int)(this.m.random() * 5.0f);
-            array[5] = this.x - Medium.x + 252 - n3;
-            array2[5] = this.y - Medium.y - n2 + 5 + (int)(this.m.random() * 5.0f);
-            array[6] = this.x - Medium.x - 252 + n4;
-            array2[6] = this.y - Medium.y - n + 5 + (int)(this.m.random() * 5.0f);
-            array[7] = this.x - Medium.x - 504;
-            array2[7] = this.y - Medium.y - this.edl[i] + 5 + (int)(this.m.random() * 5.0f);
+            electroX[0] = this.x - Medium.x - 504;
+            electroY[0] = this.y - Medium.y - this.edl[i] - 5 - (int)(this.m.random() * 5.0f);
+            electroX[1] = this.x - Medium.x - 252 + n4;
+            electroY[1] = this.y - Medium.y - n - 5 - (int)(this.m.random() * 5.0f);
+            electroX[2] = this.x - Medium.x + 252 - n3;
+            electroY[2] = this.y - Medium.y - n2 - 5 - (int)(this.m.random() * 5.0f);
+            electroX[3] = this.x - Medium.x + 504;
+            electroY[3] = this.y - Medium.y - this.edr[i] - 5 - (int)(this.m.random() * 5.0f);
+            electroX[4] = this.x - Medium.x + 504;
+            electroY[4] = this.y - Medium.y - this.edr[i] + 5 + (int)(this.m.random() * 5.0f);
+            electroX[5] = this.x - Medium.x + 252 - n3;
+            electroY[5] = this.y - Medium.y - n2 + 5 + (int)(this.m.random() * 5.0f);
+            electroX[6] = this.x - Medium.x - 252 + n4;
+            electroY[6] = this.y - Medium.y - n + 5 + (int)(this.m.random() * 5.0f);
+            electroX[7] = this.x - Medium.x - 504;
+            electroY[7] = this.y - Medium.y - this.edl[i] + 5 + (int)(this.m.random() * 5.0f);
             if (this.roted) {
-                Utils.rot(array, array3, this.x - Medium.x, this.z - Medium.z, this.xz, 8);
+                Utils.rot(electroX, electroZ, this.x - Medium.x, this.z - Medium.z, this.xz, 8);
             }
-            Utils.rot(array, array3, Medium.cx, Medium.cz, Medium.xz, 8);
-            Utils.rot(array2, array3, Medium.cy, Medium.cz, Medium.zy, 8);
+            Utils.rot(electroX, electroZ, Medium.cx, Medium.cz, Medium.xz, 8);
+            Utils.rot(electroY, electroZ, Medium.cy, Medium.cz, Medium.zy, 8);
             boolean b = true;
-            int n5 = 0;
-            int n6 = 0;
-            int n7 = 0;
-            int n8 = 0;
+            int left = 0;
+            int right = 0;
+            int down = 0;
+            int up = 0;
             final int[] array4 = new int[8];
             final int[] array5 = new int[8];
             for (int k = 0; k < 8; ++k) {
-                array4[k] = Utils.xs(array[k], array3[k]);
-                array5[k] = Utils.ys(array2[k], array3[k]);
-                if (array5[k] < Medium.ih || array3[k] < Medium.cz) {
-                    ++n5;
+                array4[k] = Utils.xs(electroX[k], electroZ[k]);
+                array5[k] = Utils.ys(electroY[k], electroZ[k]);
+                if (array5[k] < Medium.ih || electroZ[k] < Medium.cz) {
+                    ++left;
                 }
-                if (array5[k] > Medium.h || array3[k] < Medium.cz) {
-                    ++n6;
+                if (array5[k] > Medium.h || electroZ[k] < Medium.cz) {
+                    ++right;
                 }
-                if (array4[k] < Medium.iw || array3[k] < Medium.cz) {
-                    ++n7;
+                if (array4[k] < Medium.iw || electroZ[k] < Medium.cz) {
+                    ++down;
                 }
-                if (array4[k] > Medium.w || array3[k] < Medium.cz) {
-                    ++n8;
+                if (array4[k] > Medium.w || electroZ[k] < Medium.cz) {
+                    ++up;
                 }
             }
-            if (n7 == 8 || n5 == 8 || n6 == 8 || n8 == 8) {
+            if (down == 8 || left == 8 || right == 8 || up == 8) {
                 b = false;
             }
             if (b) {
@@ -1476,7 +1387,7 @@ public class ContO
                 }
                 graphics2D.setColor(new Color(r, g, b2));
                 graphics2D.fillPolygon(array4, array5, 8);
-                if (array3[0] < 4000) {
+                if (electroZ[0] < 4000) {
                     int r2 = (int)(150.0f + 150.0f * (this.m.snap[0] / 500.0f));
                     if (r2 > 255) {
                         r2 = 255;
@@ -1506,9 +1417,7 @@ public class ContO
                 this.elc[i] = 0;
             }
             else {
-                final int[] elc = this.elc;
-                final int n11 = i;
-                ++elc[n11];
+                ++this.elc[i];
             }
         }
             this.xy += 11;
