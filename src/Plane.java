@@ -92,13 +92,13 @@ public class Plane implements Comparable<Plane>
 		this.wx = 0;
 		this.wz = 0;
 		this.wy = 0;
-		this.deltaf = 1.0f;
-		this.projf = 1.0f;
+		this.deltaf = 1F;
+		this.projf = 1F;
 		this.av = 0;
 		this.bfase = 0;
 		this.nocol = false;
 		this.chip = 0;
-		this.ctmag = 0.0f;
+		this.ctmag = 0F;
 		this.cxz = 0;
 		this.cxy = 0;
 		this.czy = 0;
@@ -166,11 +166,11 @@ public class Plane implements Comparable<Plane>
 		}
 		if (glass == 0) {
 			for (int n10 = 0; n10 < 3; ++n10) {
-				this.c[n10] = (int)(color[n10] + color[n10] * (this.m.snap[n10] / 100.0f));
+				this.c[n10] = (int)(color[n10] + color[n10] * (this.m.snap[n10] / 100F));
 				if (this.c[n10] > 255) {
 					this.c[n10] = 255;
 				}
-				if (this.c[n10] < 0) {
+				if (this.c[n10] < Medium.nearZ) {
 					this.c[n10] = 0;
 				}
 			}
@@ -196,8 +196,8 @@ public class Plane implements Comparable<Plane>
 		Color.RGBtoHSB(this.c[0], this.c[1], this.c[2], this.hsb);
 		if (glass == 3 && !this.m.trk) {
 			this.hsb[1] += 0.05f;
-			if (this.hsb[1] > 1.0f) {
-				this.hsb[1] = 1.0f;
+			if (this.hsb[1] > 1F) {
+				this.hsb[1] = 1F;
 			}
 		}
 		if (!this.nocol && this.glass != 1) {
@@ -247,7 +247,7 @@ public class Plane implements Comparable<Plane>
 		if (abs3 <= abs && abs3 <= abs2) {
 			this.typ = 3;
 		}
-		this.deltaf = 1.0f;
+		this.deltaf = 1F;
 		for (int i = 0; i < 3; ++i) {
 			for (int j = 0; j < 3; ++j) {
 				if (j != i) {
@@ -255,11 +255,11 @@ public class Plane implements Comparable<Plane>
 				}
 			}
 		}
-		this.deltaf /= 3.0f;
+		this.deltaf /= 3F;
 	}
 
 	public void loadprojf() {
-		this.projf = 1.0f;
+		this.projf = 1F;
 		for (int i = 0; i < 3; ++i) {
 			for (int j = 0; j < 3; ++j) {
 				if (j != i) {
@@ -267,7 +267,7 @@ public class Plane implements Comparable<Plane>
 				}
 			}
 		}
-		this.projf /= 3.0f;
+		this.projf /= 3F;
 	}
 
 	public void d(final Graphics2D graphics2D, final ContO object, boolean outlineInvisible, final float apparentSize) {
@@ -297,17 +297,17 @@ public class Plane implements Comparable<Plane>
 			}
 		}
 		else {
-			if (this.embos <= 11 && this.m.random() > 0.5 && this.glass != 1) {
+			if (this.embos <= 11 && this.m.random() > .5F && this.glass != 1) {
 				for (int k = 0; k < this.n; ++k) {
-					this.x[k] = (int)(this.ox[k] + objectX + (15.0f - this.m.random() * 30.0f));
-					this.z[k] = (int)(this.oy[k] + objectY + (15.0f - this.m.random() * 30.0f));
-					this.y[k] = (int)(this.oz[k] + objectZ + (15.0f - this.m.random() * 30.0f));
+					this.x[k] = (int)(this.ox[k] + objectX + (15F - this.m.random() * 30F));
+					this.z[k] = (int)(this.oy[k] + objectY + (15F - this.m.random() * 30F));
+					this.y[k] = (int)(this.oz[k] + objectZ + (15F - this.m.random() * 30F));
 				}
 				Utils.rot(this.x, this.z, objectX, objectY, object.xy, this.n);
 				Utils.rot(this.z, this.y, objectY, objectZ, object.zy, this.n);
 				Utils.rot(this.x, this.y, objectX, objectZ, object.xz, this.n);
-				Utils.rot(this.x, this.y, Medium.cx, Medium.cz, Medium.xz, this.n);
-				Utils.rot(this.z, this.y, Medium.cy, Medium.cz, Medium.zy, this.n);
+				Utils.rot(this.x, this.y, Medium.scrnX, 0, Medium.xz, this.n);
+				Utils.rot(this.z, this.y, Medium.scrnY, 0, Medium.zy, this.n);
 				final int[] spazX = new int[this.n];
 				final int[] spazY = new int[this.n];
 				for (int l = 0; l < this.n; ++l) {
@@ -317,34 +317,34 @@ public class Plane implements Comparable<Plane>
 				graphics2D.setColor(COLOR_SPAZ);
 				graphics2D.fillPolygon(spazX, spazY, this.n);
 			}
-			float n9 = 1.0f;
+			float n9 = 1F;
 			if (this.embos <= 4) {
-				n9 = 1.0f + this.m.random() / 5.0f;
+				n9 = 1F + this.m.random() / 5F;
 			}
 			if (this.embos > 4 && this.embos <= 7) {
-				n9 = 1.0f + this.m.random() / 4.0f;
+				n9 = 1F + this.m.random() / 4F;
 			}
 			if (this.embos > 7 && this.embos <= 9) {
-				n9 = 1.0f + this.m.random() / 3.0f;
+				n9 = 1F + this.m.random() / 3F;
 				if (this.hsb[2] > 0.7) {
 					this.hsb[2] = 0.7f;
 				}
 			}
 			if (this.embos > 9 && this.embos <= 10) {
-				n9 = 1.0f + this.m.random() / 2.0f;
+				n9 = 1F + this.m.random() / 2F;
 				if (this.hsb[2] > 0.6) {
 					this.hsb[2] = 0.6f;
 				}
 			}
 			if (this.embos > 10 && this.embos <= 12) {
-				n9 = 1.0f + this.m.random() / 1.0f;
+				n9 = 1F + this.m.random() / 1F;
 				if (this.hsb[2] > 0.5) {
 					this.hsb[2] = 0.5f;
 				}
 			}
 			if (this.embos == 12) {
 				this.chip = 1;
-				this.ctmag = 2.0f;
+				this.ctmag = 2F;
 				this.bfase = -7;
 			}
 			if (this.embos == 13) {
@@ -399,32 +399,32 @@ public class Plane implements Comparable<Plane>
 				final int n17 = (int)(Math.abs(this.y[0] - this.y[1]) / 3 * (0.5 - this.m.random()));
 				this.x[2] = (this.x[0] + this.x[1]) / 2 + n16;
 				this.y[2] = (this.y[0] + this.y[1]) / 2 + n17;
-				final int n18 = (int)((Math.abs(this.x[0] - this.x[1]) + Math.abs(this.y[0] - this.y[1])) / 1.5 * (this.m.random() / 2.0f + 0.5));
+				final int n18 = (int)((Math.abs(this.x[0] - this.x[1]) + Math.abs(this.y[0] - this.y[1])) / 1.5 * (this.m.random() / 2F + 0.5));
 				this.z[2] = (this.z[0] + this.z[1]) / 2 - n10 * n11 * n18;
 				Utils.rot(this.x, this.z, objectX, objectY, object.xy, 3);
 				Utils.rot(this.z, this.y, objectY, objectZ, object.zy, 3);
 				Utils.rot(this.x, this.y, objectX, objectZ, object.xz, 3);
-				Utils.rot(this.x, this.y, Medium.cx, Medium.cz, Medium.xz, 3);
-				Utils.rot(this.z, this.y, Medium.cy, Medium.cz, Medium.zy, 3);
+				Utils.rot(this.x, this.y, Medium.scrnX, 0, Medium.xz, 3);
+				Utils.rot(this.z, this.y, Medium.scrnY, 0, Medium.zy, 3);
 				for (int n19 = 0; n19 < 3; ++n19) {
 					array6[n19] = Utils.xs(this.x[n19], this.y[n19]);
 					array7[n19] = Utils.ys(this.z[n19], this.y[n19]);
 				}
-				int r = (int)(255.0f + 255.0f * (this.m.snap[0] / 400.0f));
+				int r = (int)(255F + 255F * (this.m.snap[0] / 400F));
 				if (r > 255) {
 					r = 255;
 				}
 				if (r < 0) {
 					r = 0;
 				}
-				int g = (int)(169.0f + 169.0f * (this.m.snap[1] / 300.0f));
+				int g = (int)(169F + 169F * (this.m.snap[1] / 300F));
 				if (g > 255) {
 					g = 255;
 				}
 				if (g < 0) {
 					g = 0;
 				}
-				int b2 = (int)(89.0f + 89.0f * (this.m.snap[2] / 200.0f));
+				int b2 = (int)(89F + 89F * (this.m.snap[2] / 200F));
 				if (b2 > 255) {
 					b2 = 255;
 				}
@@ -469,27 +469,27 @@ public class Plane implements Comparable<Plane>
 				Utils.rot(this.x, this.z, objectX, objectY, object.xy, 3);
 				Utils.rot(this.z, this.y, objectY, objectZ, object.zy, 3);
 				Utils.rot(this.x, this.y, objectX, objectZ, object.xz, 3);
-				Utils.rot(this.x, this.y, Medium.cx, Medium.cz, Medium.xz, 3);
-				Utils.rot(this.z, this.y, Medium.cy, Medium.cz, Medium.zy, 3);
+				Utils.rot(this.x, this.y, Medium.scrnX, 0, Medium.xz, 3);
+				Utils.rot(this.z, this.y, Medium.scrnY, 0, Medium.zy, 3);
 				for (int n24 = 0; n24 < 3; ++n24) {
 					array6[n24] = Utils.xs(this.x[n24], this.y[n24]);
 					array7[n24] = Utils.ys(this.z[n24], this.y[n24]);
 				}
-				int r2 = (int)(255.0f + 255.0f * (this.m.snap[0] / 400.0f));
+				int r2 = (int)(255F + 255F * (this.m.snap[0] / 400F));
 				if (r2 > 255) {
 					r2 = 255;
 				}
 				if (r2 < 0) {
 					r2 = 0;
 				}
-				int g2 = (int)(207.0f + 207.0f * (this.m.snap[1] / 300.0f));
+				int g2 = (int)(207F + 207F * (this.m.snap[1] / 300F));
 				if (g2 > 255) {
 					g2 = 255;
 				}
 				if (g2 < 0) {
 					g2 = 0;
 				}
-				int b3 = (int)(136.0f + 136.0f * (this.m.snap[2] / 200.0f));
+				int b3 = (int)(136F + 136F * (this.m.snap[2] / 200F));
 				if (b3 > 255) {
 					b3 = 255;
 				}
@@ -532,7 +532,7 @@ public class Plane implements Comparable<Plane>
 		if (this.wx != 0) {
 			Utils.rot(this.x, this.y, this.wx + objectX, this.wz + objectZ, object.wxz, this.n);
 		}
-		if (this.chip == 1 && (this.m.random() > 0.6 || this.bfase == 0)) {
+		if (this.chip == 1 && (this.m.random() > .6F || this.bfase == 0)) {
 			this.chip = 0;
 			if (this.bfase == 0 && this.nocol) {
 				this.bfase = 1;
@@ -547,30 +547,30 @@ public class Plane implements Comparable<Plane>
 				this.cox[0] = this.ox[n26];
 				this.coz[0] = this.oz[n26];
 				this.coy[0] = this.oy[n26];
-				if (this.ctmag > 3.0f) {
-					this.ctmag = 3.0f;
+				if (this.ctmag > 3F) {
+					this.ctmag = 3F;
 				}
-				if (this.ctmag < -3.0f) {
-					this.ctmag = -3.0f;
+				if (this.ctmag < -3F) {
+					this.ctmag = -3F;
 				}
-				this.cox[1] = (this.cox[0] + this.ctmag * (10.0f - this.m.random() * 20.0f));
-				this.cox[2] = (this.cox[0] + this.ctmag * (10.0f - this.m.random() * 20.0f));
-				this.coy[1] = (this.coy[0] + this.ctmag * (10.0f - this.m.random() * 20.0f));
-				this.coy[2] = (this.coy[0] + this.ctmag * (10.0f - this.m.random() * 20.0f));
-				this.coz[1] = (this.coz[0] + this.ctmag * (10.0f - this.m.random() * 20.0f));
-				this.coz[2] = (this.coz[0] + this.ctmag * (10.0f - this.m.random() * 20.0f));
+				this.cox[1] = (this.cox[0] + this.ctmag * (10F - this.m.random() * 20F));
+				this.cox[2] = (this.cox[0] + this.ctmag * (10F - this.m.random() * 20F));
+				this.coy[1] = (this.coy[0] + this.ctmag * (10F - this.m.random() * 20F));
+				this.coy[2] = (this.coy[0] + this.ctmag * (10F - this.m.random() * 20F));
+				this.coz[1] = (this.coz[0] + this.ctmag * (10F - this.m.random() * 20F));
+				this.coz[2] = (this.coz[0] + this.ctmag * (10F - this.m.random() * 20F));
 				this.dx = 0;
 				this.dy = 0;
 				this.dz = 0;
 				if (this.bfase != -7) {
-					this.vx = (this.ctmag * (30.0f - this.m.random() * 60.0f));
-					this.vz = (this.ctmag * (30.0f - this.m.random() * 60.0f));
-					this.vy = (this.ctmag * (30.0f - this.m.random() * 60.0f));
+					this.vx = (this.ctmag * (30F - this.m.random() * 60F));
+					this.vz = (this.ctmag * (30F - this.m.random() * 60F));
+					this.vy = (this.ctmag * (30F - this.m.random() * 60F));
 				}
 				else {
-					this.vx = (this.ctmag * (10.0f - this.m.random() * 20.0f));
-					this.vz = (this.ctmag * (10.0f - this.m.random() * 20.0f));
-					this.vy = (this.ctmag * (10.0f - this.m.random() * 20.0f));
+					this.vx = (this.ctmag * (10F - this.m.random() * 20F));
+					this.vz = (this.ctmag * (10F - this.m.random() * 20F));
+					this.vy = (this.ctmag * (10F - this.m.random() * 20F));
 				}
 				this.chip = 2;
 			}
@@ -597,15 +597,15 @@ public class Plane implements Comparable<Plane>
 			if (chipZ[0] > this.m.ground) {
 				this.chip = 19;
 			}
-			Utils.rot(chipX, chipY, Medium.cx, Medium.cz, Medium.xz, 3);
-			Utils.rot(chipZ, chipY, Medium.cy, Medium.cz, Medium.zy, 3);
+			Utils.rot(chipX, chipY, Medium.scrnX, 0, Medium.xz, 3);
+			Utils.rot(chipZ, chipY, Medium.scrnY, 0, Medium.zy, 3);
 			final int[] chipScrnX = new int[3];
 			final int[] chipScrnY = new int[3];
 			for (int n32 = 0; n32 < 3; ++n32) {
 				chipScrnX[n32] = Utils.xs(chipX[n32], chipY[n32]);
 				chipScrnY[n32] = Utils.ys(chipZ[n32], chipY[n32]);
 			}
-			final int n33 = (int)(this.m.random() * 3.0f);
+			final int n33 = (int)(this.m.random() * 3F);
 			if (this.bfase != -7) {
 				if (n33 == 0) {
 					graphics2D.setColor(cachedColor(this.c[0], this.c[1], this.c[2]).darker());
@@ -630,7 +630,7 @@ public class Plane implements Comparable<Plane>
 		Utils.rot(this.z, this.y, objectY, objectZ, object.zy, this.n);
 		Utils.rot(this.x, this.y, objectX, objectZ, object.xz, this.n);
 		if (!this.m.trk) {
-			this.projf = 1.0f;
+			this.projf = 1F;
 			for (int n34 = 0; n34 < 3; ++n34) {
 				for (int n35 = 0; n35 < 3; ++n35) {
 					if (n35 != n34) {
@@ -638,9 +638,9 @@ public class Plane implements Comparable<Plane>
 					}
 				}
 			}
-			this.projf /= 3.0f;
+			this.projf /= 3F;
 		}
-		Utils.rot(this.x, this.y, Medium.cx, Medium.cz, Medium.xz, this.n);
+		Utils.rot(this.x, this.y, Medium.scrnX, 0, Medium.xz, this.n);
 		boolean backfacing = false;
 		final int[] array24 = new int[this.n];
 		final int[] array25 = new int[this.n];
@@ -669,18 +669,18 @@ public class Plane implements Comparable<Plane>
 			backfacing = true;
 			int n43 = 0;
 			for (int n44 = 0; n44 < this.n; ++n44) {
-				if (this.y[n44] < 50 && this.z[n44] > Medium.cy) {
+				if (this.y[n44] < 50 && this.z[n44] > Medium.scrnY) {
 					backfacing = false;
 				}
 				else if (this.z[n44] == this.z[0]) {
 					++n43;
 				}
 			}
-			if (n43 == this.n && this.z[0] > Medium.cy) {
+			if (n43 == this.n && this.z[0] > Medium.scrnY) {
 				backfacing = false;
 			}
 		}
-		Utils.rot(this.z, this.y, Medium.cy, Medium.cz, Medium.zy, this.n);
+		Utils.rot(this.z, this.y, Medium.scrnY, 0, Medium.zy, this.n);
 
 		int fillVisible = 1;
 		final int[] polygon2DX = new int[this.n];
@@ -693,19 +693,19 @@ public class Plane implements Comparable<Plane>
 		for (int n51 = 0; n51 < this.n; ++n51) {
 			polygon2DX[n51] = Utils.xs(this.x[n51], this.y[n51]);
 			polygon2DY[n51] = Utils.ys(this.z[n51], this.y[n51]);
-			if (polygon2DY[n51] < Medium.ih || this.y[n51] < Medium.cz) {
+			if (polygon2DY[n51] < Medium.ih || this.y[n51] < Medium.nearZ) {
 				++up;
 			}
-			if (polygon2DY[n51] > Medium.h || this.y[n51] < Medium.cz) {
+			if (polygon2DY[n51] > Medium.h || this.y[n51] < Medium.nearZ) {
 				++down;
 			}
-			if (polygon2DX[n51] < Medium.iw || this.y[n51] < Medium.cz) {
+			if (polygon2DX[n51] < Medium.iw || this.y[n51] < Medium.nearZ) {
 				++left;
 			}
-			if (polygon2DX[n51] > Medium.w || this.y[n51] < Medium.cz) {
+			if (polygon2DX[n51] > Medium.w || this.y[n51] < Medium.nearZ) {
 				++right;
 			}
-			if (this.y[n51] < 0) {
+			if (this.y[n51] < Medium.nearZ) {
 				++pointsBehind;
 			}
 		}
@@ -817,38 +817,31 @@ public class Plane implements Comparable<Plane>
 		if (fillVisible != 0) {
 			float brightness = (this.projf / this.deltaf + 0.3F);
 			if (outlineInvisible && !this.solo) {
-				if (brightness > 1.0f) {
-					brightness = 1.0f;
+				if (brightness > 1F) {
+					brightness = 1F;
 				}
 				if (brightness < 0.37F) {
 					brightness = 0.37F;
 				}
 				if (!this.m.trk && backfacing) {
-					brightness = 0.32f;
+					brightness = 0.37F;
 				}
 				if (this.isFlip11 || this.isFlip12) {
-					brightness = 0.6f;
 					if (apparentSize == -1) {
 						if (this.m.cpflik || (this.m.nochekflk && !this.m.lastcheck)) {
-							brightness = 1.0f;
-						}
-						else {
-							brightness = 0.76f;
+							brightness = 1F;
 						}
 					}
 				}
 				if (this.isFlip13 && apparentSize == -1) {
 					if (this.m.cpflik) {
-						brightness = 0.0f;
-					}
-					else {
-						brightness = 0.76f;
+						brightness = 1F;
 					}
 				}
 			}
 			else {
-				if (brightness > 1.0f) {
-					brightness = 1.0f;
+				if (brightness > 1F) {
+					brightness = 1F;
 				}
 				if (brightness < 0.6 || backfacing) {
 					brightness = 0.6f;
@@ -865,33 +858,15 @@ public class Plane implements Comparable<Plane>
 			int blue = color.getBlue();
 			if (this.m.lightson && (this.light != 0 || ((this.isFlip11 || this.isFlip12) && apparentSize == -1))) {
 				red = this.oc[0];
-				if (red > 255) {
-					red = 255;
-				}
-				if (red < 0) {
-					red = 0;
-				}
 				green = this.oc[1];
-				if (green > 255) {
-					green = 255;
-				}
-				if (green < 0) {
-					green = 0;
-				}
 				blue = this.oc[2];
-				if (blue > 255) {
-					blue = 255;
-				}
-				if (blue < 0) {
-					blue = 0;
-				}
 			}
 			if (!this.m.trk) {
-				for (int n67 = 0; n67 < 16; ++n67) {
+				for (int n67 = 0; n67 < this.m.fade.length; ++n67) {
 					if (this.av > this.m.fade[n67]) {
-						red = (red * this.m.fogd + this.m.cfade[0]) / (this.m.fogd + 1);
-						green = (green * this.m.fogd + this.m.cfade[1]) / (this.m.fogd + 1);
-						blue = (blue * this.m.fogd + this.m.cfade[2]) / (this.m.fogd + 1);
+						red = Utils.lerp255(red, this.m.cfade[0], 1F / (this.m.fogd + 1F));
+						green = Utils.lerp255(green, this.m.cfade[1], 1F / (this.m.fogd + 1F));
+						blue = Utils.lerp255(blue, this.m.cfade[2], 1F / (this.m.fogd + 1F));
 					}
 				}
 			}
@@ -912,98 +887,49 @@ public class Plane implements Comparable<Plane>
 						strokeG = 0;
 						strokeB = 0;
 						if (this.m.lightson && this.light != 0) {
-							strokeR = this.oc[0] / 2;
-							if (strokeR > 255) {
-								strokeR = 255;
-							}
-							if (strokeR < 0) {
-								strokeR = 0;
-							}
-							strokeG = this.oc[1] / 2;
-							if (strokeG > 255) {
-								strokeG = 255;
-							}
-							if (strokeG < 0) {
-								strokeG = 0;
-							}
-							strokeB = this.oc[2] / 2;
-							if (strokeB > 255) {
-								strokeB = 255;
-							}
-							if (strokeB < 0) {
-								strokeB = 0;
-							}
+							strokeR = (int) (this.oc[0] * .5F);
+							strokeG = (int) (this.oc[1] * .5F);
+							strokeB = (int) (this.oc[2] * .5F);
 						}
 						doStroke = true;
 					}
 				}
 				else {
-					if (this.flx == 2) {
+					switch(this.flx) {
+					case 2:
 						strokeR = 0;
 						strokeG = 0;
 						strokeB = 0;
 						doStroke = true;
-					}
-					if (this.flx == 1) {
+						break;
+					case 1:
 						strokeR = 0;
-						strokeG = (int)(223.0f + 223.0f * (this.m.snap[1] / 100.0f));
-						if (strokeG > 255) {
-							strokeG = 255;
-						}
-						if (strokeG < 0) {
-							strokeG = 0;
-						}
-						strokeB = (int)(255.0f + 255.0f * (this.m.snap[2] / 100.0f));
-						if (strokeB > 255) {
-							strokeB = 255;
-						}
-						if (strokeB < 0) {
-							strokeB = 0;
-						}
+						strokeG = Utils.clamp255((int)(223F + 223F * (this.m.snap[1] / 100F)));
+						strokeB = Utils.clamp255((int)(255F + 255F * (this.m.snap[2] / 100F)));
 						doStroke = true;
 						this.flx = 2;
-					}
-					if (this.flx == 3) {
+						break;
+					case 3:
 						strokeR = 0;
-						strokeG = (int)(255.0f + 255.0f * (this.m.snap[1] / 100.0f));
-						if (strokeG > 255) {
-							strokeG = 255;
-						}
-						if (strokeG < 0) {
-							strokeG = 0;
-						}
-						strokeB = (int)(223.0f + 223.0f * (this.m.snap[2] / 100.0f));
-						if (strokeB > 255) {
-							strokeB = 255;
-						}
-						if (strokeB < 0) {
-							strokeB = 0;
-						}
+						strokeG = Utils.clamp255((int)(255F + 255F * (this.m.snap[1] / 100F)));
+						strokeB = Utils.clamp255((int)(223F + 223F * (this.m.snap[2] / 100F)));
 						doStroke = true;
 						this.flx = 2;
-					}
-					if (this.flx == 77) {
+						break;
+					case 77:
 						strokeR = 16;
 						strokeG = 198;
 						strokeB = 255;
 						doStroke = true;
 						this.flx = 0;
+						break;
 					}
 				}
 			}
 			else if (this.road && this.av <= 3000 && !this.m.trk && this.m.fade[0] > 4000) {
-				strokeR = red - 10;
-				if (strokeR < 0) {
-					strokeR = 0;
-				}
-				strokeG = green - 10;
-				if (strokeG < 0) {
-					strokeG = 0;
-				}
-				strokeB = blue - 10;
-				if (strokeB < 0) {
-					strokeB = 0;
-				}
+				strokeR = Utils.clamp255(red - 10);
+				strokeG = Utils.clamp255(green - 10);
+				strokeB = Utils.clamp255(blue - 10);
 				doStroke = true;
 			}
 
@@ -1013,51 +939,24 @@ public class Plane implements Comparable<Plane>
 					strokeG = this.c[1];
 					strokeB = this.c[2];
 					if (apparentSize == -1 && this.m.cpflik) {
-						strokeR *= (int)1.6;
-						if (strokeR > 255) {
-							strokeR = 255;
-						}
-						strokeG *= (int)1.6;
-						if (strokeG > 255) {
-							strokeG = 255;
-						}
-						strokeB *= (int)1.6;
-						if (strokeB > 255) {
-							strokeB = 255;
-						}
+						strokeR = Utils.clamp255((int)(strokeR * 1.6F));
+						strokeG = Utils.clamp255((int)(strokeG * 1.6F));
+						strokeB = Utils.clamp255((int)(strokeB * 1.6F));
 					}
-					for (int n68 = 0; n68 < 16; ++n68) {
+					for (int n68 = 0; n68 < this.m.fade.length; ++n68) {
 						if (this.av > this.m.fade[n68]) {
-							strokeR = (strokeR * this.m.fogd + this.m.cfade[0]) / (this.m.fogd + 1);
-							strokeG = (strokeG * this.m.fogd + this.m.cfade[1]) / (this.m.fogd + 1);
-							strokeB = (strokeB * this.m.fogd + this.m.cfade[2]) / (this.m.fogd + 1);
+							strokeR = Utils.lerp255(strokeR, this.m.cfade[0], 1F / (this.m.fogd + 1F));
+							strokeG = Utils.lerp255(strokeG, this.m.cfade[1], 1F / (this.m.fogd + 1F));
+							strokeB = Utils.lerp255(strokeB, this.m.cfade[2], 1F / (this.m.fogd + 1F));
 						}
 					}
 					doStroke = true;
 				}
 				else if (this.m.cpflik && this.m.hit == 5000) {
-					int g7 = (int)(Math.random() * 115.0);
-					strokeR = g7 * 2 - 54;
-					if (strokeR < 0) {
-						strokeR = 0;
-					}
-					if (strokeR > 255) {
-						strokeR = 255;
-					}
-					strokeB = 202 + g7 * 2;
-					if (strokeB < 0) {
-						strokeB = 0;
-					}
-					if (strokeB > 255) {
-						strokeB = 255;
-					}
-					strokeG = g7 + 101;
-					if (strokeG < 0) {
-						strokeG = 0;
-					}
-					if (strokeG > 255) {
-						strokeG = 255;
-					}
+					int g7 = (int)(Math.random() * 115F);
+					strokeR = Utils.clamp255(g7 * 2 - 54);
+					strokeB = Utils.clamp255(202 + g7 * 2);
+					strokeG = Utils.clamp255(g7 + 101);
 					doStroke = true;
 				}
 			}
@@ -1066,22 +965,16 @@ public class Plane implements Comparable<Plane>
 				strokeR = this.c[0];
 				strokeG = this.c[1];
 				strokeB = this.c[2];
-				if (this.m.cpflik && this.m.elecr >= 0.0f) {
-					strokeR = (int)(25.5f * this.m.elecr);
-					if (strokeR > 255) {
-						strokeR = 255;
-					}
-					strokeG = (int)(128.0f + 12.8f * this.m.elecr);
-					if (strokeG > 255) {
-						strokeG = 255;
-					}
+				if (this.m.cpflik && this.m.elecr >= 0F) {
+					strokeR = Utils.clamp255((int)(25.5F * this.m.elecr));
+					strokeG = Utils.clamp255((int)(128F + 12.8F * this.m.elecr));
 					strokeB = 255;
 				}
-				for (int n69 = 0; n69 < 16; ++n69) {
+				for (int n69 = 0; n69 < this.m.fade.length; ++n69) {
 					if (this.av > this.m.fade[n69]) {
-						strokeR = (strokeR * this.m.fogd + this.m.cfade[0]) / (this.m.fogd + 1);
-						strokeG = (strokeG * this.m.fogd + this.m.cfade[1]) / (this.m.fogd + 1);
-						strokeB = (strokeB * this.m.fogd + this.m.cfade[2]) / (this.m.fogd + 1);
+						strokeR = Utils.lerp255(strokeR, this.m.cfade[0], 1F / (this.m.fogd + 1F));
+						strokeG = Utils.lerp255(strokeG, this.m.cfade[1], 1F / (this.m.fogd + 1F));
+						strokeB = Utils.lerp255(strokeB, this.m.cfade[2], 1F / (this.m.fogd + 1F));
 					}
 				}
 				doStroke = true;
@@ -1185,22 +1078,22 @@ public class Plane implements Comparable<Plane>
 			}
 		}
 		if (n24 != 0) {
-			Utils.rot(shadow3DX, shadow3DY, Medium.cx, Medium.cz, Medium.xz, this.n);
-			Utils.rot(shadow3DZ, shadow3DY, Medium.cy, Medium.cz, Medium.zy, this.n);
+			Utils.rot(shadow3DX, shadow3DY, Medium.scrnX, 0, Medium.xz, this.n);
+			Utils.rot(shadow3DZ, shadow3DY, Medium.scrnY, 0, Medium.zy, this.n);
 			int outOfBounds = 0;
 			for (int n31 = 0; n31 < this.n; ++n31) {
 				shadow2DX[n31] = Utils.xs(shadow3DX[n31], shadow3DY[n31]);
 				shadow2DY[n31] = Utils.ys(shadow3DZ[n31], shadow3DY[n31]);
-				if (shadow2DY[n31] < Medium.ih || shadow3DY[n31] < Medium.cz) {
+				if (shadow2DY[n31] < Medium.ih || shadow3DY[n31] < Medium.nearZ) {
 					++outOfBounds;
 				}
-				if (shadow2DY[n31] > Medium.h || shadow3DY[n31] < Medium.cz) {
+				if (shadow2DY[n31] > Medium.h || shadow3DY[n31] < Medium.nearZ) {
 					++outOfBounds;
 				}
-				if (shadow2DX[n31] < Medium.iw || shadow3DY[n31] < Medium.cz) {
+				if (shadow2DX[n31] < Medium.iw || shadow3DY[n31] < Medium.nearZ) {
 					++outOfBounds;
 				}
-				if (shadow2DX[n31] > Medium.w || shadow3DY[n31] < Medium.cz) {
+				if (shadow2DX[n31] > Medium.w || shadow3DY[n31] < Medium.nearZ) {
 					++outOfBounds;
 				}
 			}
@@ -1217,7 +1110,7 @@ public class Plane implements Comparable<Plane>
 	}
 	
 	public float spy(final float array, final float array2) {
-		return (float)Math.sqrt((array - Medium.cx) * (array - Medium.cx) + array2 * array2);
+		return (float)Math.sqrt((array - Medium.scrnX) * (array - Medium.scrnX) + array2 * array2);
 	}
 
 	public float py(final float n, final float n2) {

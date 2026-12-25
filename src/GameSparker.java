@@ -165,6 +165,8 @@ public class GameSparker extends Applet implements Runnable
                 else {
                     n8 = 0;
                     xtGraphics.fase = 10;
+                    checkPoints.stage = -1;
+                    this.loadstage(array2, array, medium, trackers, checkPoints, xtGraphics, array3, record);
                     this.mouses = 0;
                     this.u[0].falseo(0);
                 }
@@ -211,7 +213,8 @@ public class GameSparker extends Applet implements Runnable
                 }
             }
             if (xtGraphics.fase == 10) { //main menu
-                this.mvect = 100;
+                this.mvect = 80;
+                medium.around(array2[0], false);
                 xtGraphics.maini(this.u[0], array);
                 xtGraphics.ctachm(this.xm, this.ym, this.mouses, this.u[0]);
                 if (this.mouses == 2) {
@@ -242,10 +245,6 @@ public class GameSparker extends Applet implements Runnable
                 if (this.mouses == 1) {
                     this.mouses = 2;
                 }
-            }
-            if (xtGraphics.fase == -22) {
-                checkPoints.stage = -1;
-                this.loadstage(array2, array, medium, trackers, checkPoints, xtGraphics, array3, record);
             }
             if (xtGraphics.fase == 11) {
                 xtGraphics.inst(this.u[0]);
@@ -896,15 +895,23 @@ public class GameSparker extends Applet implements Runnable
             }
             if (xtGraphics.fase == -6) {
                 this.repaint();
-                xtGraphics.pauseimage(this.offImage);
+                //xtGraphics.pauseimage(this.offImage);
+                n7 = 0;
                 xtGraphics.fase = -7;
                 this.mouses = 0;
             }
             if (xtGraphics.fase == -7) {
+                
+                if (n7 < 8) {
+                    xtGraphics.fleximage(this.offImage, n7, 32);
+                	n7++;
+                };
                 xtGraphics.pausedgame(checkPoints.stage, this.u[0], record);
+                /*
                 if (n7 != 0) {
                     n7 = 0;
                 }
+                */
                 xtGraphics.ctachm(this.xm, this.ym, this.mouses, this.u[0]);
                 if (this.mouses == 2) {
                     this.mouses = 0;
@@ -933,11 +940,13 @@ public class GameSparker extends Applet implements Runnable
                     this.lostfcs = false;
                 }
             }
-            rd.setColor(medium.lightson ? Color.WHITE : Color.BLACK);
-        	rd.drawString("Fase " + xtGraphics.fase, 200, 225);
-        	rd.drawString("FlipO " + xtGraphics.flipo, 200, 240);
-        	rd.drawString("Old Fase " + xtGraphics.oldfase, 200, 270);
-        	rd.drawString("Frame Time " + actat, 200, 300);
+            try {
+                rd.setColor(medium.lightson ? Color.WHITE : Color.BLACK);
+            	rd.drawString("Fase " + xtGraphics.fase, 200, 225);
+            	rd.drawString("FlipO " + xtGraphics.flipo, 200, 240);
+            	rd.drawString("Old Fase " + xtGraphics.oldfase, 200, 270);
+            	rd.drawString("Frame Time " + actat, 200, 300);
+            } catch (Exception e) {}
             
             this.repaint();
                 xtGraphics.playsounds(array3[xtGraphics.im], this.u[0], checkPoints.stage);
@@ -945,13 +954,13 @@ public class GameSparker extends Applet implements Runnable
             boolean isGaming = (xtGraphics.fase == 0 || xtGraphics.fase == -1 || xtGraphics.fase == -3);
             if (isGaming && !startFrame) {
             	startFrame = !startFrame;
-            	actat = 470;
+            	actat = 460;
             } else if (!isGaming && startFrame) {
             	startFrame = !startFrame;
             	actat = 350;
             }
             	if (nfr == 10) {
-            		if (endTime - lastTime < (isGaming ? 540 : 400)) {
+            		if (endTime - lastTime < (isGaming ? 530 : 400)) {
             			actat++;
             		}
             		else {
@@ -1168,7 +1177,7 @@ public class GameSparker extends Applet implements Runnable
         try {
             DataInputStream dataInputStream;
             {
-                String str = "stages/" + checkPoints.stage + "";
+                String str = ("stages/" + (checkPoints.stage != -1 ? checkPoints.stage : "menu") + "");
                 dataInputStream = new DataInputStream(new FileInputStream(new File("" + Madness.fpath + "" + str + ".txt")));
             }
             String line;
@@ -1455,7 +1464,7 @@ public class GameSparker extends Applet implements Runnable
                 	array3[n9].reseto(xtGraphics.sc[n9], array[n9], checkPoints);
                 }
             }
-            if (xtGraphics.fase == 2 || xtGraphics.fase == -22) {
+            if (xtGraphics.fase == 2) {
                 medium.trx = (getint2 + getint) / 2;
                 medium.trz = (getint3 + getint4) / 2;
                 medium.ptr = 0;
@@ -1478,7 +1487,7 @@ public class GameSparker extends Applet implements Runnable
         }
         System.gc();
     }
-    
+
     public void loadbase(final ContO[] array, final Medium medium, final Trackers trackers, final xtGraphics xtGraphics) {
         xtGraphics.dnload += 6;
         try {

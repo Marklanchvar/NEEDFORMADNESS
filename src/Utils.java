@@ -1,3 +1,5 @@
+import java.awt.Color;
+
 public class Utils
 {
 	private static final int SINETABLE_RESOLUTION = 4096;
@@ -35,17 +37,17 @@ public class Utils
 	Medium m;
 	
     public static int xs(final float f, float n5) {
-        if (n5 < Medium.cz) {
-            n5 = Medium.cz;
+        if (n5 < Medium.nearZ) {
+            n5 = Medium.nearZ;
         }
-        return (int) ((n5 - Medium.focus_point) * (Medium.cx - f) / n5 + f);
+        return (int) ((n5 - Medium.focus_point) * (Medium.scrnX - f) / n5 + f);
     }
     
     public static int ys(final float n, float n2) {
-        if (n2 < Medium.cz) {
-            n2 = Medium.cz;
+        if (n2 < Medium.nearZ) {
+            n2 = Medium.nearZ;
         }
-        return (int) ((n2 - Medium.focus_point) * (Medium.cy - n) / n2 + n);
+        return (int) ((n2 - Medium.focus_point) * (Medium.scrnY - n) / n2 + n);
     }
     
     public static void rot(final float[] pointX, final float[] pointY, final float originX, final float originY, final float angle, final int count) {
@@ -76,6 +78,10 @@ public class Utils
     
 	public static int clamp255(int value) {
 	    return value > 255 ? 255 : (value < 0 ? 0 : value);
+	}
+	
+	public static int lerp255(int value, int value2, float factor) {
+			return clamp255((int) (value + factor * (value2 - value)));
 	}
 
     public static int getint(final String s, final String s2, final int n) {

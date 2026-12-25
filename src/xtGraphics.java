@@ -452,7 +452,7 @@ public class xtGraphics extends Panel implements Runnable
         this.sndsize = new int[] { 39, 128, 23, 58, 106, 140, 81, 135, 38, 141, 106, 76, 56, 116, 92, 208, 70, 80, 152, 102, 27, 65, 52, 30, 151, 129, 80, 44, 57, 123, 202, 210, 111 };
         this.kbload = 0;
         this.dnload = 0;
-        this.shload = 0.0f;
+        this.shload = 0F;
         this.radpx = 212;
         this.pin = 60;
         this.trkx = new int[] { 0, 800 };
@@ -460,7 +460,7 @@ public class xtGraphics extends Panel implements Runnable
         this.trklim = (int)(Math.random() * 40.0);
         this.lmode = 0;
         this.bgmy = new int[] { 0, -450 };
-        this.bgf = 0.0f;
+        this.bgf = 0F;
         this.bgup = false;
         this.ovx = new int[] { 0, 0, 0, 0 };
         this.ovy = new int[] { 0, 0, 0, 0 };
@@ -529,7 +529,7 @@ public class xtGraphics extends Panel implements Runnable
     	this.grabable = true;
     	this.carrot = 0;
     	this.intertrack = new RadicalMod[3];
-    	this.proba = new float[] { 0.6f, 0.7f, 0.4f, 0.3f, 0.8f, 0.0f, 0.3f, 0.3f, 0.3f, 0.1f, 0.1f, 0.5f, 0.0f, 0.0f, 0.0f, 0.0f };
+    	this.proba = new float[] { 0.6f, 0.7f, 0.4f, 0.3f, 0.8f, 0F, 0.3f, 0.3f, 0.3f, 0.1f, 0.1f, 0.5f, 0F, 0F, 0F, 0F };
     	this.opbtn = new Image[2];
     	this.smalopbtn = new Image[2];
     	this.radarSpeed = 0;
@@ -1121,16 +1121,16 @@ public class xtGraphics extends Panel implements Runnable
         this.drawcs(358, "Loading game, please wait.", 0, 0, 0, 3);
         this.rd.setColor(Color.WHITE);
         this.rd.fillRect(295, 398, 210, 17);
-        this.shload += (this.dnload + 10.0f - this.shload) * .01F;
+        this.shload += (this.dnload + 10F - this.shload) * .01F;
         if (this.shload > this.kbload) {
             this.shload = (float)this.kbload;
         }
         if (this.dnload == this.kbload) {
             this.shload = (float)this.kbload;
         }
-        this.drawcs(410, "" + (int)((26.0f + this.shload / this.kbload * 200.0f) / 226.0f * 100.0f) + " % loaded    |    " + (this.kbload - (int)this.shload) + " KB remaining", 32, 64, 128, 3);
+        this.drawcs(410, "" + (int)((26F + this.shload / this.kbload * 200F) / 226F * 100F) + " % loaded    |    " + (this.kbload - (int)this.shload) + " KB remaining", 32, 64, 128, 3);
         this.rd.setColor(new Color(32, 64, 128));
-        this.rd.fillRect(287, 371, 26 + (int)(this.shload / this.kbload * 200.0f), 10);
+        this.rd.fillRect(287, 371, 26 + (int)(this.shload / this.kbload * 200F), 10);
     }
     
     public void stoploading() {
@@ -1268,7 +1268,7 @@ public class xtGraphics extends Panel implements Runnable
         if (this.radpx == 212) {
             this.rd.setFont(new Font("Arial", 1, 11));
             this.ftm = this.rd.getFontMetrics();
-            this.drawcs(185 + (int)(5.0f * this.m.random()), "Radicalplay.com", 112, 120, 143, 3);
+            this.drawcs(185 + (int)(5F * this.m.random()), "Radicalplay.com", 112, 120, 143, 3);
         }
         this.rd.setFont(new Font("Arial", 1, 11));
         this.ftm = this.rd.getFontMetrics();
@@ -1391,12 +1391,12 @@ public class xtGraphics extends Panel implements Runnable
     }
     
     public void inishstageselect(final CheckPoints checkPoints) {
-    	Medium.cy = 225;
+    	Medium.scrnY = 225;
             if (this.stagbeat != 32 || this.justwon) {
                 checkPoints.stage = this.stagbeat;
             }
-            else if (this.winner) {
-                checkPoints.stage = (int)(Math.random() * 31.0);
+            else if (this.winner || checkPoints.stage < 1 || checkPoints.stage > 32) {
+                checkPoints.stage = 1 + (int)(Math.random() * 31F);
             }
         this.fase = 2;
     }
@@ -1516,21 +1516,21 @@ public class xtGraphics extends Panel implements Runnable
                 }
             }
         }
-        int r = (int)(230.0f - 230.0f * (array[0] * .01F));
+        int r = (int)(230F - 230F * (array[0] * .01F));
         if (r > 255) {
             r = 255;
         }
         if (r < 0) {
             r = 0;
         }
-        int g = (int)(230.0f - 230.0f * (array[1] * .01F));
+        int g = (int)(230F - 230F * (array[1] * .01F));
         if (g > 255) {
             g = 255;
         }
         if (g < 0) {
             g = 0;
         }
-        int b2 = (int)(230.0f - 230.0f * (array[2] * .01F));
+        int b2 = (int)(230F - 230F * (array[2] * .01F));
         if (b2 > 255) {
             b2 = 255;
         }
@@ -1574,22 +1574,22 @@ public class xtGraphics extends Panel implements Runnable
             this.rd.drawImage(this.dude[this.duds], 95, 35, null);
             this.rd.setComposite(AlphaComposite.getInstance(3, 0.7f));
             this.rd.drawImage(this.tips, 192, 67, null);
-            this.rd.setComposite(AlphaComposite.getInstance(3, 1.0f));
-            int r2 = (int)(80.0f - 80.0f * (array[0] * .01F));
+            this.rd.setComposite(AlphaComposite.getInstance(3, 1F));
+            int r2 = (int)(80F - 80F * (array[0] * .01F));
             if (r2 > 255) {
                 r2 = 255;
             }
             if (r2 < 0) {
                 r2 = 0;
             }
-            int g2 = (int)(80.0f - 80.0f * (array[1] * .01F));
+            int g2 = (int)(80F - 80F * (array[1] * .01F));
             if (g2 > 255) {
                 g2 = 255;
             }
             if (g2 < 0) {
                 g2 = 0;
             }
-            int b3 = (int)(80.0f - 80.0f * (array[2] * .01F));
+            int b3 = (int)(80F - 80F * (array[2] * .01F));
             if (b3 > 255) {
                 b3 = 255;
             }
@@ -1683,7 +1683,7 @@ public class xtGraphics extends Panel implements Runnable
         }
         this.rd.setComposite(AlphaComposite.getInstance(3, 0.8f));
         this.rd.drawImage(this.loadingmusic, 289, 205 + n3, null);
-        this.rd.setComposite(AlphaComposite.getInstance(3, 1.0f));
+        this.rd.setComposite(AlphaComposite.getInstance(3, 1F));
         this.rd.setFont(new Font("Arial", 1, 11));
         this.ftm = this.rd.getFontMetrics();
         int n4 = n - 1;
@@ -1698,7 +1698,7 @@ public class xtGraphics extends Panel implements Runnable
             this.drawcs(365 + n3, "Loading complete!  Press Start to begin...", 0, 0, 0, 3);
             this.rd.setComposite(AlphaComposite.getInstance(3, 0.5f));
             this.rd.drawImage(this.star[this.pressStart], 359, 385 + n3, null);
-            this.rd.setComposite(AlphaComposite.getInstance(3, 1.0f));
+            this.rd.setComposite(AlphaComposite.getInstance(3, 1F));
             if (this.pressStart != 2) {
                 if (this.pressStart == 0) {
                     this.pressStart = 1;
@@ -1879,9 +1879,8 @@ public class xtGraphics extends Panel implements Runnable
             Medium.h = 450;
             Medium.w = 800;
             Medium.focus_point = 400;
-            Medium.cx = 400;
-            Medium.cy = 225;
-            Medium.cz = 50;
+            Medium.scrnX = 400;
+            Medium.scrnY = 225;
             this.fase = 0;
             if (Math.random() > Math.random()) {
                 this.dudo = 250;
@@ -2193,7 +2192,7 @@ public class xtGraphics extends Panel implements Runnable
         array[menuCar].z = 0;
         array[menuCar].y = 250 - array[menuCar].grat;
         array[menuCar].x = 0;
-        array[menuCar].xz = 135F + (changeCar / 100F) * 360F;
+        array[menuCar].xz = 0;
         array[menuCar].xy = 0;
         array[menuCar].zy = 0;
         array[menuCar].wzy = 0;
@@ -2201,15 +2200,10 @@ public class xtGraphics extends Panel implements Runnable
         
         this.m.trk = false;
         this.m.crs = false;
-        Medium.focus_point = 400;
-        Medium.cx = 200;
-        Medium.cy = 300;
-        Medium.cz = 50;
-        Medium.xz = 0;
-        Medium.zy = 10;
-        Medium.x = array[menuCar].x - Medium.cx;
-        Medium.y = array[menuCar].y - Medium.cy - Utils.sin(Medium.zy) * (array[menuCar].maxR + 400) + array[menuCar].grat;
-        Medium.z = array[menuCar].z - Medium.cz - Utils.cos(Medium.zy) * (array[menuCar].maxR + 400);
+        Medium.focus_point = 200;
+        Medium.scrnX = 200;
+        Medium.scrnY = 300;
+
         this.m.ground = 0;
         this.m.d(this.rd);
         array[menuCar].d(this.rd);
@@ -2315,7 +2309,7 @@ public class xtGraphics extends Panel implements Runnable
 	            this.ydu += (this.gydu - this.ydu) / 15;
 	            if (this.movly != 1) {
 	            	dudeAlert = 0;
-	                if (this.pys(this.xdu, this.gxdu, this.ydu, this.gydu) < 20.0f) {
+	                if (this.pys(this.xdu, this.gxdu, this.ydu, this.gydu) < 20F) {
 	                    --this.movly;
 	                }
 	            }
@@ -2333,7 +2327,7 @@ public class xtGraphics extends Panel implements Runnable
 	                else {
 	                    ++this.ydu;
 	                }
-	                if (this.pys(this.xdu, this.gxdu, this.ydu, this.gydu) < 2.0f) {
+	                if (this.pys(this.xdu, this.gxdu, this.ydu, this.gydu) < 2F) {
 	                    --this.movly;
 	                }
 	            }
@@ -2517,9 +2511,8 @@ public class xtGraphics extends Panel implements Runnable
         Medium.h = 450;
         Medium.w = 800;
         Medium.focus_point = 400;
-        Medium.cx = 400;
-        Medium.cy = 225;
-        Medium.cz = 50;
+        Medium.scrnX = 400;
+        Medium.scrnY = 225;
         Medium.x = 0;
         Medium.y = 0;
         Medium.z = 0;
@@ -2536,12 +2529,12 @@ public class xtGraphics extends Panel implements Runnable
         
         this.m.trk = false;
         this.m.crs = true;
-        Medium.cx = 400;
-        Medium.cy = 250;
+        Medium.scrnX = 400;
+        Medium.scrnY = 250;
         Medium.zy = 20;
-        Medium.x = -Medium.cx;
-        Medium.y = -Medium.cy - Utils.sin(Medium.zy) * (array[this.sc[0]].maxR + 500);
-        Medium.z = -Medium.cz - Utils.cos(Medium.zy) * (array[this.sc[0]].maxR + 500);
+        Medium.x = -Medium.scrnX;
+        Medium.y = -Medium.scrnY - Utils.sin(Medium.zy) * (array[this.sc[0]].maxR + 500);
+        Medium.z = -Utils.cos(Medium.zy) * (array[this.sc[0]].maxR + 500);
         this.m.ground = -Medium.y;
 
 		array[this.sc[0]].x = 0;
@@ -2763,35 +2756,35 @@ public class xtGraphics extends Panel implements Runnable
 		this.rd.drawImage(this.statb, 536, 367, null);
 		this.rd.setColor(Color.BLACK);
 		
-		float n19 = (this.cd.swits[this.sc[0]][2] - 220) / 90.0f;
+		float n19 = (this.cd.swits[this.sc[0]][2] - 220) / 90F;
 		if (n19 < 0.2) {
 		    n19 = 0.2f;
 		}
-		this.rd.fillRect((int)(162.0f + 156.0f * n19), 337, (int)(156.0f * (1.0f - n19) + 1.0f), 7);
+		this.rd.fillRect((int)(162F + 156F * n19), 337, (int)(156F * (1F - n19) + 1F), 7);
 		
-		float n20 = this.cd.acelf[this.sc[0]][1] * this.cd.acelf[this.sc[0]][0] * this.cd.acelf[this.sc[0]][2] * this.cd.grip[this.sc[0]] / 7700.0f;
-		if (n20 > 1.0f) {
-		    n20 = 1.0f;
+		float n20 = this.cd.acelf[this.sc[0]][1] * this.cd.acelf[this.sc[0]][0] * this.cd.acelf[this.sc[0]][2] * this.cd.grip[this.sc[0]] / 7700F;
+		if (n20 > 1F) {
+		    n20 = 1F;
 		}
-		this.rd.fillRect((int)(162.0f + 156.0f * n20), 352, (int)(156.0f * (1.0f - n20) + 1.0f), 7);
+		this.rd.fillRect((int)(162F + 156F * n20), 352, (int)(156F * (1F - n20) + 1F), 7);
 		
 		final float n21 = this.cd.dishandle[this.sc[0]];
-		this.rd.fillRect((int)(162.0f + 156.0f * n21), 367, (int)(156.0f * (1.0f - n21) + 1.0f), 7);
+		this.rd.fillRect((int)(162F + 156F * n21), 367, (int)(156F * (1F - n21) + 1F), 7);
 		
-		float n22 = (this.cd.airc[this.sc[0]] * this.cd.airs[this.sc[0]] * this.cd.bounce[this.sc[0]] + 28.0f) / 139.0f;
-		if (n22 > 1.0f) {
-		    n22 = 1.0f;
+		float n22 = (this.cd.airc[this.sc[0]] * this.cd.airs[this.sc[0]] * this.cd.bounce[this.sc[0]] + 28F) / 139F;
+		if (n22 > 1F) {
+		    n22 = 1F;
 		}
-		this.rd.fillRect((int)(536.0f + 156.0f * n22), 337, (int)(156.0f * (1.0f - n22) + 1.0f), 7);
+		this.rd.fillRect((int)(536F + 156F * n22), 337, (int)(156F * (1F - n22) + 1F), 7);
 		
 		float n23 = (this.cd.moment[this.sc[0]] + 0.5f) / 2.6f;
-		if (n23 > 1.0f) {
-		    n23 = 1.0f;
+		if (n23 > 1F) {
+		    n23 = 1F;
 		}
-		this.rd.fillRect((int)(536.0f + 156.0f * n23), 352, (int)(156.0f * (1.0f - n23) + 1.0f), 7);
+		this.rd.fillRect((int)(536F + 156F * n23), 352, (int)(156F * (1F - n23) + 1F), 7);
 		
 		final float n24 = this.cd.outdam[this.sc[0]];
-		this.rd.fillRect((int)(536.0f + 156.0f * n24), 367, (int)(156.0f * (1.0f - n24) + 1.0f), 7);
+		this.rd.fillRect((int)(536F + 156F * n24), 367, (int)(156F * (1F - n24) + 1F), 7);
 		
 		this.rd.drawImage(this.statbo, 162, 337, null);
 		this.rd.drawImage(this.statbo, 162, 352, null);
@@ -2829,7 +2822,7 @@ public class xtGraphics extends Panel implements Runnable
         this.rd.fillRoundRect(205, n, 390, n2, 30, 30);
         this.rd.setColor(Color.BLACK);
         this.rd.drawRoundRect(205, n, 390, n2, 30, 30);
-        this.rd.setComposite(AlphaComposite.getInstance(3, 1.0f));
+        this.rd.setComposite(AlphaComposite.getInstance(3, 1F));
     }
     
     public void drawdprom(final int n, final int n2) {
@@ -2838,7 +2831,7 @@ public class xtGraphics extends Panel implements Runnable
         this.rd.fillRoundRect(205, n, 390, n2, 30, 30);
         this.rd.setColor(Color.BLACK);
         this.rd.drawRoundRect(205, n, 390, n2, 30, 30);
-        this.rd.setComposite(AlphaComposite.getInstance(3, 1.0f));
+        this.rd.setComposite(AlphaComposite.getInstance(3, 1F));
     }
     
     public void drawlprom(final int n, final int n2) {
@@ -2847,7 +2840,7 @@ public class xtGraphics extends Panel implements Runnable
         this.rd.fillRoundRect(277, n, 390, n2, 30, 30);
         this.rd.setColor(Color.BLACK);
         this.rd.drawRoundRect(277, n, 390, n2, 30, 30);
-        this.rd.setComposite(AlphaComposite.getInstance(3, 1.0f));
+        this.rd.setComposite(AlphaComposite.getInstance(3, 1F));
     }
     
     public void finish(final CheckPoints checkPoints, final ContO[] array, final Control control, final int n, final int n2, final boolean b) {
@@ -2945,7 +2938,7 @@ public class xtGraphics extends Panel implements Runnable
                     if (Math.random() > 0.5) {
                         this.rd.setComposite(AlphaComposite.getInstance(3, 0.5f));
                         this.rd.fillRect(226, 211, 344, 125);
-                        this.rd.setComposite(AlphaComposite.getInstance(3, 1.0f));
+                        this.rd.setComposite(AlphaComposite.getInstance(3, 1F));
                     }
                     this.rd.setColor(Color.BLACK);
                     this.rd.fillRect(226, 211, 348, 4);
@@ -2976,7 +2969,7 @@ public class xtGraphics extends Panel implements Runnable
                         for (int i = 0; i < 30; ++i) {
                             this.rd.drawLine(230, 215 + 4 * i, 569, 215 + 4 * i);
                         }
-                        this.rd.setComposite(AlphaComposite.getInstance(3, 1.0f));
+                        this.rd.setComposite(AlphaComposite.getInstance(3, 1F));
                     }
                     String s = "";
                     if (n4 == 13) {
@@ -3131,13 +3124,13 @@ public class xtGraphics extends Panel implements Runnable
         for (int j = 1; j < n2; ++j) {
             array[j] = false;
             while (!array[j]) {
-                float n7 = 10.0f;
+                float n7 = 10F;
                 if (b) {
-                    n7 = 17.0f;
+                    n7 = 17F;
                 }
 
                 // Only original 16 cars remain (custom slots removed)
-                this.sc[j] = (int)(Math.random() * 16.0f);
+                this.sc[j] = (int)(Math.random() * 16F);
 
                 array[j] = true;
                 for (int k = 0; k < 8; ++k) {
@@ -3147,9 +3140,9 @@ public class xtGraphics extends Panel implements Runnable
                 }
 
                 if (b) {
-                    n7 = 16.0f;
+                    n7 = 16F;
                 }
-                float n9 = (15 - this.sc[j]) / 15.0f * (n / n7);
+                float n9 = (15 - this.sc[j]) / 15F * (n / n7);
                 if (n9 > 0.8) {
                     n9 = 0.8f;
                 }
@@ -3601,7 +3594,7 @@ public class xtGraphics extends Panel implements Runnable
                     		int n31 = 0;
                     		for (int n32 = 0; n32 < this.nplayers; ++n32) {
                     			if (checkPoints.pos[n32] == n30 && checkPoints.dested[n32] == 0 && n31 == 0) {
-                    				int b5 = (int)(100.0f + 100.0f * (this.m.snap[2] * .01F));
+                    				int b5 = (int)(100F + 100F * (this.m.snap[2] * .01F));
                     				if (b5 > 255) {
                     					b5 = 255;
                     				}
@@ -3624,8 +3617,8 @@ public class xtGraphics extends Panel implements Runnable
                     				this.rd.setColor(Color.BLACK);
                     				this.rd.drawString(this.cd.names[this.sc[n32]], 730 - this.ftm.stringWidth(this.cd.names[this.sc[n32]]) / 2, 70 + 30 * n30);
                     				{
-                    					final int damDisp = (int)(60.0f * checkPoints.magdam[n32]);
-                    					final int powDisp = (int)(60.0f * checkPoints.magpow[n32]);
+                    					final int damDisp = (int)(60F * checkPoints.magdam[n32]);
+                    					final int powDisp = (int)(60F * checkPoints.magpow[n32]);
 
                     					// Decide which bar to show
                     					// true  = show power  (when racing / arrow pointing at track)
@@ -3640,7 +3633,7 @@ public class xtGraphics extends Panel implements Runnable
                     						int powRed = 128;
                     						int powGreen = (int)(190 + checkPoints.magpow[n32] * 37);
                     						int powBlue = 244;
-                    						if (checkPoints.magpow[n32] == 1.0f) {
+                    						if (checkPoints.magpow[n32] == 1F) {
                     							powRed = 45;
                     							powGreen = 150;
                     							powBlue = 255;
@@ -3664,7 +3657,7 @@ public class xtGraphics extends Panel implements Runnable
                     						int damGreen = 244;
                     						final int damBlue = 11;
                     						if (barWidth > 20) {   // ≈ 33/98 * 60
-                    							damGreen = (int)(244.0f - 233.0f * ((barWidth - 20) / 40.0f));
+                    							damGreen = (int)(244F - 233F * ((barWidth - 20) / 40F));
                     						}
 
                     						r = (int)(damRed + damRed * (this.m.snap[0] * 0.01f));
@@ -3704,21 +3697,21 @@ public class xtGraphics extends Panel implements Runnable
                     					}
                     				}
                     				if (this.alocked == n32) {
-                    					int r3 = (int)(159.0f + 159.0f * (this.m.snap[0] * .01F));
+                    					int r3 = (int)(159F + 159F * (this.m.snap[0] * .01F));
                     					if (r3 > 255) {
                     						r3 = 255;
                     					}
                     					if (r3 < 0) {
                     						r3 = 0;
                     					}
-                    					int g3 = (int)(207.0f + 207.0f * (this.m.snap[1] * .01F));
+                    					int g3 = (int)(207F + 207F * (this.m.snap[1] * .01F));
                     					if (g3 > 255) {
                     						g3 = 255;
                     					}
                     					if (g3 < 0) {
                     						g3 = 0;
                     					}
-                    					int b9 = (int)(255.0f + 255.0f * (this.m.snap[2] * .01F));
+                    					int b9 = (int)(255F + 255F * (this.m.snap[2] * .01F));
                     					if (b9 > 255) {
                     						b9 = 255;
                     					}
@@ -3734,21 +3727,21 @@ public class xtGraphics extends Panel implements Runnable
                     					int g4;
                     					int b10;
                     					if (this.alocked == n32) {
-                    						r4 = (int)(120.0f + 120.0f * (this.m.snap[0] * .01F));
+                    						r4 = (int)(120F + 120F * (this.m.snap[0] * .01F));
                     						if (r4 > 255) {
                     							r4 = 255;
                     						}
                     						if (r4 < 0) {
                     							r4 = 0;
                     						}
-                    						g4 = (int)(114.0f + 114.0f * (this.m.snap[1] * .01F));
+                    						g4 = (int)(114F + 114F * (this.m.snap[1] * .01F));
                     						if (g4 > 255) {
                     							g4 = 255;
                     						}
                     						if (g4 < 0) {
                     							g4 = 0;
                     						}
-                    						b10 = (int)(255.0f + 255.0f * (this.m.snap[2] * .01F));
+                    						b10 = (int)(255F + 255F * (this.m.snap[2] * .01F));
                     						if (b10 > 255) {
                     							b10 = 255;
                     						}
@@ -3757,21 +3750,21 @@ public class xtGraphics extends Panel implements Runnable
                     						}
                     					}
                     					else {
-                    						r4 = (int)(140.0f + 140.0f * (this.m.snap[0] * .01F));
+                    						r4 = (int)(140F + 140F * (this.m.snap[0] * .01F));
                     						if (r4 > 255) {
                     							r4 = 255;
                     						}
                     						if (r4 < 0) {
                     							r4 = 0;
                     						}
-                    						g4 = (int)(160.0f + 160.0f * (this.m.snap[1] * .01F));
+                    						g4 = (int)(160F + 160F * (this.m.snap[1] * .01F));
                     						if (g4 > 255) {
                     							g4 = 255;
                     						}
                     						if (g4 < 0) {
                     							g4 = 0;
                     						}
-                    						b10 = (int)(255.0f + 255.0f * (this.m.snap[2] * .01F));
+                    						b10 = (int)(255F + 255F * (this.m.snap[2] * .01F));
                     						if (b10 > 255) {
                     							b10 = 255;
                     						}
@@ -3849,7 +3842,13 @@ public class xtGraphics extends Panel implements Runnable
                 this.rd.drawImage(this.dmg, 600, 7, null);
                 this.rd.drawImage(this.pwr, 600, 27, null);
                 this.rd.drawImage(this.lap, 19, 7, null);
-                this.rd.drawString("" + (mad.nlaps + 1) + " / " + checkPoints.nlaps + "", 51, 18);
+                String laps;
+                if (mad.nlaps < checkPoints.nlaps) {
+                	laps = ("" + (mad.nlaps + 1) + " / " + checkPoints.nlaps + "");
+                } else {
+                	laps = "FINISHED";
+                }
+                this.rd.drawString(laps, 51, 18);
                 this.rd.drawImage(this.was, 92, 7, null);
                 this.rd.drawString("" + checkPoints.wasted + " / " + (this.nplayers - 1) + "", 150, 18);
                 this.rd.drawImage(this.pos, 42, 27, null);
@@ -3908,7 +3907,7 @@ public class xtGraphics extends Panel implements Runnable
                 if (this.looped != 0 && mad.loop == 2) {
                     this.looped = 0;
                 }
-                if (mad.power < 45.0f) {
+                if (mad.power < 45F) {
                     if (this.tcnt == 30 && this.auscnt == 45 && mad.mtouch && mad.capcnt == 0 && this.exitm == 0) {
                         if (this.looped != 2) {
                             if (this.pwcnt < 70 || (this.pwcnt < 100 && this.looped != 0)) {
@@ -4137,23 +4136,23 @@ public class xtGraphics extends Panel implements Runnable
                             this.auscnt = -20;
                         }
                         int n8 = 0;
-                        if (mad.powerup > 20.0f) {
+                        if (mad.powerup > 20F) {
                             n8 = 1;
                         }
-                        if (mad.powerup > 40.0f) {
+                        if (mad.powerup > 40F) {
                             n8 = 2;
                         }
-                        if (mad.powerup > 150.0f) {
+                        if (mad.powerup > 150F) {
                             n8 = 3;
                         }
                         if (mad.surfer) {
-                            this.asay = " " + this.adj[4][(int)(this.m.random() * 3.0f)] + this.asay;
+                            this.asay = " " + this.adj[4][(int)(this.m.random() * 3F)] + this.asay;
                         }
                         if (n8 != 3) {
-                            this.asay = this.adj[n8][(int)(this.m.random() * 3.0f)] + this.asay + this.exlm[n8];
+                            this.asay = this.adj[n8][(int)(this.m.random() * 3F)] + this.asay + this.exlm[n8];
                         }
                         else {
-                            this.asay = this.adj[n8][(int)(this.m.random() * 3.0f)];
+                            this.asay = this.adj[n8][(int)(this.m.random() * 3F)];
                         }
                         if (!this.wasay) {
                             this.tcnt = this.auscnt;
@@ -4461,7 +4460,7 @@ public class xtGraphics extends Panel implements Runnable
             if (checkPoints.x[n] - checkPoints.opx[this.im] >= 0) {
                 n6 = 180;
             }
-            n7 = (int)(90 + n6 + Math.atan((checkPoints.z[n] - checkPoints.opz[this.im]) / (double)(checkPoints.x[n] - checkPoints.opx[this.im])) / 0.017453292519943295);
+            n7 = (int)(90 + n6 + Math.toDegrees(Math.atan((checkPoints.z[n] - checkPoints.opz[this.im]) / (checkPoints.x[n] - checkPoints.opx[this.im]))));
         }
         else {
             int alocked = 0;
@@ -4485,7 +4484,7 @@ public class xtGraphics extends Panel implements Runnable
             if (checkPoints.opx[alocked] - checkPoints.opx[this.im] >= 0) {
                 n9 = 180;
             }
-            n7 = (int)(90 + n9 + Math.atan((checkPoints.opz[alocked] - checkPoints.opz[this.im]) / (double)(checkPoints.opx[alocked] - checkPoints.opx[this.im])) / 0.017453292519943295);
+            n7 = (int)(90 + n9 + Math.toDegrees(Math.atan((checkPoints.opz[alocked] - checkPoints.opz[this.im]) / (double)(checkPoints.opx[alocked] - checkPoints.opx[this.im]))));
             {
             	this.rd.setFont(new Font("Arial", 1, 12));
                 this.ftm = this.rd.getFontMetrics();
@@ -4550,14 +4549,14 @@ public class xtGraphics extends Panel implements Runnable
         final int abs = (int) Math.abs(this.ana);
         if (!b) {
             if (abs > 7 || n2 > 0 || n2 == -2 || this.cntan != 0) {
-                int r = (int)(190.0f + 190.0f * (this.m.snap[0] * .01F));
+                int r = (int)(190F + 190F * (this.m.snap[0] * .01F));
                 if (r > 255) {
                     r = 255;
                 }
                 if (r < 0) {
                     r = 0;
                 }
-                int g = (int)(255.0f + 255.0f * (this.m.snap[1] * .01F));
+                int g = (int)(255F + 255F * (this.m.snap[1] * .01F));
                 if (g > 255) {
                     g = 255;
                 }
@@ -4572,7 +4571,7 @@ public class xtGraphics extends Panel implements Runnable
                         b2 = (b2 * abs + this.m.csky[2] * (45 - abs)) / 45;
                     }
                     if (abs >= 90) {
-                        int n10 = (int)(255.0f + 255.0f * (this.m.snap[0] * .01F));
+                        int n10 = (int)(255F + 255F * (this.m.snap[0] * .01F));
                         if (n10 > 255) {
                             n10 = 255;
                         }
@@ -4586,7 +4585,7 @@ public class xtGraphics extends Panel implements Runnable
                     }
                 }
                 else if (this.flk) {
-                    r = (int)(255.0f + 255.0f * (this.m.snap[0] * .01F));
+                    r = (int)(255F + 255F * (this.m.snap[0] * .01F));
                     if (r > 255) {
                         r = 255;
                     }
@@ -4596,14 +4595,14 @@ public class xtGraphics extends Panel implements Runnable
                     this.flk = false;
                 }
                 else {
-                    r = (int)(255.0f + 255.0f * (this.m.snap[0] * .01F));
+                    r = (int)(255F + 255F * (this.m.snap[0] * .01F));
                     if (r > 255) {
                         r = 255;
                     }
                     if (r < 0) {
                         r = 0;
                     }
-                    g = (int)(220.0f + 220.0f * (this.m.snap[1] * .01F));
+                    g = (int)(220F + 220F * (this.m.snap[1] * .01F));
                     if (g > 255) {
                         g = 255;
                     }
@@ -4614,14 +4613,14 @@ public class xtGraphics extends Panel implements Runnable
                 }
                 this.rd.setColor(new Color(r, g, b2));
                 this.rd.fillPolygon(arrow2DX, arrow2DY, 7);
-                int r2 = (int)(115.0f + 115.0f * (this.m.snap[0] * .01F));
+                int r2 = (int)(115F + 115F * (this.m.snap[0] * .01F));
                 if (r2 > 255) {
                     r2 = 255;
                 }
                 if (r2 < 0) {
                     r2 = 0;
                 }
-                int g2 = (int)(170.0f + 170.0f * (this.m.snap[1] * .01F));
+                int g2 = (int)(170F + 170F * (this.m.snap[1] * .01F));
                 if (g2 > 255) {
                     g2 = 255;
                 }
@@ -4637,7 +4636,7 @@ public class xtGraphics extends Panel implements Runnable
                     }
                 }
                 else if (this.flk) {
-                    r2 = (int)(255.0f + 255.0f * (this.m.snap[0] * .01F));
+                    r2 = (int)(255F + 255F * (this.m.snap[0] * .01F));
                     if (r2 > 255) {
                         r2 = 255;
                     }
@@ -4652,21 +4651,21 @@ public class xtGraphics extends Panel implements Runnable
         }
         else {
             int n11 = 0;
-            int r3 = (int)(159.0f + 159.0f * (this.m.snap[0] * .01F));
+            int r3 = (int)(159F + 159F * (this.m.snap[0] * .01F));
             if (r3 > 255) {
                 r3 = 255;
             }
             if (r3 < 0) {
                 r3 = 0;
             }
-            int g3 = (int)(207.0f + 207.0f * (this.m.snap[1] * .01F));
+            int g3 = (int)(207F + 207F * (this.m.snap[1] * .01F));
             if (g3 > 255) {
                 g3 = 255;
             }
             if (g3 < 0) {
                 g3 = 0;
             }
-            int b4 = (int)(255.0f + 255.0f * (this.m.snap[2] * .01F));
+            int b4 = (int)(255F + 255F * (this.m.snap[2] * .01F));
             if (b4 > 255) {
                 b4 = 255;
             }
@@ -4675,21 +4674,21 @@ public class xtGraphics extends Panel implements Runnable
             }
             this.rd.setColor(new Color(r3, g3, b4));
             this.rd.fillPolygon(arrow2DX, arrow2DY, 7);
-            int r4 = (int)(120.0f + 120.0f * (this.m.snap[0] * .01F));
+            int r4 = (int)(120F + 120F * (this.m.snap[0] * .01F));
             if (r4 > 255) {
                 r4 = 255;
             }
             if (r4 < 0) {
                 r4 = 0;
             }
-            int g4 = (int)(114.0f + 114.0f * (this.m.snap[1] * .01F));
+            int g4 = (int)(114F + 114F * (this.m.snap[1] * .01F));
             if (g4 > 255) {
                 g4 = 255;
             }
             if (g4 < 0) {
                 g4 = 0;
             }
-            int b5 = (int)(255.0f + 255.0f * (this.m.snap[2] * .01F));
+            int b5 = (int)(255F + 255F * (this.m.snap[2] * .01F));
             if (b5 > 255) {
                 b5 = 255;
             }
@@ -4705,7 +4704,7 @@ public class xtGraphics extends Panel implements Runnable
         this.rd.setComposite(AlphaComposite.getInstance(3, 0.5f));
         this.rd.setColor(new Color(this.m.csky[0], this.m.csky[1], this.m.csky[2]));
         this.rd.fillRoundRect(10, 55, 172, 172, 30, 30);
-        this.rd.setComposite(AlphaComposite.getInstance(3, 1.0f));
+        this.rd.setComposite(AlphaComposite.getInstance(3, 1F));
         this.rd.setColor(new Color(this.m.csky[0] / 2, this.m.csky[1] / 2, this.m.csky[2] / 2));
         for (int i = 0; i < checkPoints.n; ++i) {
             int n = i + 1;
@@ -4717,8 +4716,8 @@ public class xtGraphics extends Panel implements Runnable
                 n = 0;
                 b = true;
             }
-            final int[] array = { (int)(96.0f - (checkPoints.opx[this.im] - checkPoints.x[i]) / checkPoints.prox), (int)(96.0f - (checkPoints.opx[this.im] - checkPoints.x[n]) / checkPoints.prox) };
-            final int[] array2 = { (int)(141.0f - (checkPoints.z[i] - checkPoints.opz[this.im]) / checkPoints.prox), (int)(141.0f - (checkPoints.z[n] - checkPoints.opz[this.im]) / checkPoints.prox) };
+            final int[] array = { (int)(96F - (checkPoints.opx[this.im] - checkPoints.x[i]) / checkPoints.prox), (int)(96F - (checkPoints.opx[this.im] - checkPoints.x[n]) / checkPoints.prox) };
+            final int[] array2 = { (int)(141F - (checkPoints.z[i] - checkPoints.opz[this.im]) / checkPoints.prox), (int)(141F - (checkPoints.z[n] - checkPoints.opz[this.im]) / checkPoints.prox) };
             Utils.rot(array, array2, 96, 141, mad.cxz, 2);
             this.rd.drawLine(array[0], array2[0], array[1], array2[1]);
             if (b) {
@@ -4729,19 +4728,19 @@ public class xtGraphics extends Panel implements Runnable
             final int[] array3 = new int[this.nplayers];
             final int[] array4 = new int[this.nplayers];
             for (int j = 0; j < this.nplayers; ++j) {
-                array3[j] = (int)(96.0f - (checkPoints.opx[this.im] - checkPoints.opx[j]) / checkPoints.prox);
-                array4[j] = (int)(141.0f - (checkPoints.opz[j] - checkPoints.opz[this.im]) / checkPoints.prox);
+                array3[j] = (int)(96F - (checkPoints.opx[this.im] - checkPoints.opx[j]) / checkPoints.prox);
+                array4[j] = (int)(141F - (checkPoints.opz[j] - checkPoints.opz[this.im]) / checkPoints.prox);
             }
             Utils.rot(array3, array4, 96, 141, mad.cxz, this.nplayers);
             int n2 = 0;
-            int n3 = (int)(80.0f + 80.0f * (this.m.snap[1] * .01F));
+            int n3 = (int)(80F + 80F * (this.m.snap[1] * .01F));
             if (n3 > 255) {
                 n3 = 255;
             }
             if (n3 < 0) {
                 n3 = 0;
             }
-            int n4 = (int)(159.0f + 159.0f * (this.m.snap[2] * .01F));
+            int n4 = (int)(159F + 159F * (this.m.snap[2] * .01F));
             if (n4 > 255) {
                 n4 = 255;
             }
@@ -4772,7 +4771,7 @@ public class xtGraphics extends Panel implements Runnable
                 }
             }
         }
-        int r = (int)(159.0f + 159.0f * (this.m.snap[0] * .01F));
+        int r = (int)(159F + 159F * (this.m.snap[0] * .01F));
         if (r > 255) {
             r = 255;
         }
@@ -4804,7 +4803,7 @@ public class xtGraphics extends Panel implements Runnable
         this.lcary = contO.y;
         final float n14 = contO.z - this.lcarz;
         this.lcarz = contO.z;
-        // final float n15 = (float)Math.sqrt(n12 * n12 + n13 * n13 + n14 * n14) * 1.4f * 21.0f * 60.0f * 60.0f / 100000.0f;
+        // final float n15 = (float)Math.sqrt(n12 * n12 + n13 * n13 + n14 * n14) * 1.4f * 21F * 60F * 60F / 100000F;
         this.rd.setColor(new Color(0, 0, 100));
         	if (aflk) radarSpeed = (int) (Math.sqrt(n12 * n12 + n13 * n13 + n14 * n14) * 1.0584F);
         this.rd.drawString("" + radarSpeed, 62, 245);
@@ -4813,10 +4812,10 @@ public class xtGraphics extends Panel implements Runnable
     
     public void playsounds(final Mad mad, final Control control, final int n) {
         if ((this.fase == 0 || this.fase == 7001) && this.starcnt < 35 && this.cntwis != 8 && !this.mutes) {
-            boolean b = (control.up && mad.speed > 0.0f) || (control.down && mad.speed < 10.0f);
-            boolean b2 = (mad.skid == 1 && control.handb) || Math.abs(mad.scz[0] - (mad.scz[1] + mad.scz[0] + mad.scz[2] + mad.scz[3]) / 4.0f) > 1.0f || Math.abs(mad.scx[0] - (mad.scx[1] + mad.scx[0] + mad.scx[2] + mad.scx[3]) / 4.0f) > 1.0f;
+            boolean b = (control.up && mad.speed > 0F) || (control.down && mad.speed < 10F);
+            boolean b2 = (mad.skid == 1 && control.handb) || Math.abs(mad.scz[0] - (mad.scz[1] + mad.scz[0] + mad.scz[2] + mad.scz[3]) / 4F) > 1F || Math.abs(mad.scx[0] - (mad.scx[1] + mad.scx[0] + mad.scx[2] + mad.scx[3]) / 4F) > 1F;
             boolean b3 = false;
-            if (control.up && mad.speed < 10.0f) {
+            if (control.up && mad.speed < 10F) {
                 b2 = true;
                 b = true;
                 b3 = true;
@@ -4825,8 +4824,8 @@ public class xtGraphics extends Panel implements Runnable
                 if (!mad.capsized) {
                     if (!b2) {
                         if (mad.power != 100F) {
-                            if (Math.abs(mad.speed) > 0.0f && Math.abs(mad.speed) <= this.cd.swits[mad.cn][0]) {
-                                int n2 = (int)(3.0f * Math.abs(mad.speed) / this.cd.swits[mad.cn][0]);
+                            if (Math.abs(mad.speed) > 0F && Math.abs(mad.speed) <= this.cd.swits[mad.cn][0]) {
+                                int n2 = (int)(3F * Math.abs(mad.speed) / this.cd.swits[mad.cn][0]);
                                 if (n2 == 2) {
                                     if (this.pwait == 0) {
                                         n2 = 0;
@@ -4841,7 +4840,7 @@ public class xtGraphics extends Panel implements Runnable
                                 this.sparkeng(n2, mad.cn);
                             }
                             if (Math.abs(mad.speed) > this.cd.swits[mad.cn][0] && Math.abs(mad.speed) <= this.cd.swits[mad.cn][1]) {
-                                int n3 = (int)(3.0f * (Math.abs(mad.speed) - this.cd.swits[mad.cn][0]) / (this.cd.swits[mad.cn][1] - this.cd.swits[mad.cn][0]));
+                                int n3 = (int)(3F * (Math.abs(mad.speed) - this.cd.swits[mad.cn][0]) / (this.cd.swits[mad.cn][1] - this.cd.swits[mad.cn][0]));
                                 if (n3 == 2) {
                                     if (this.pwait == 0) {
                                         n3 = 0;
@@ -4856,7 +4855,7 @@ public class xtGraphics extends Panel implements Runnable
                                 this.sparkeng(n3, mad.cn);
                             }
                             if (Math.abs(mad.speed) > this.cd.swits[mad.cn][1] && Math.abs(mad.speed) <= this.cd.swits[mad.cn][2]) {
-                                this.sparkeng((int)(3.0f * (Math.abs(mad.speed) - this.cd.swits[mad.cn][1]) / (this.cd.swits[mad.cn][2] - this.cd.swits[mad.cn][1])), mad.cn);
+                                this.sparkeng((int)(3F * (Math.abs(mad.speed) - this.cd.swits[mad.cn][1]) / (this.cd.swits[mad.cn][2] - this.cd.swits[mad.cn][1])), mad.cn);
                             }
                         }
                         else {
@@ -4881,7 +4880,7 @@ public class xtGraphics extends Panel implements Runnable
                             }
                         }
                         else if (this.stopcnt <= -2) {
-                            this.air[2 + (int)(this.m.random() * 3.0f)].loop();
+                            this.air[2 + (int)(this.m.random() * 3F)].loop();
                             this.stopcnt = 7;
                         }
                     }
@@ -4895,13 +4894,13 @@ public class xtGraphics extends Panel implements Runnable
             else {
                 this.pwait = 15;
                 if (!mad.mtouch && !this.grrd && this.m.random() > 0.4) {
-                    this.air[(int)(this.m.random() * 4.0f)].loop();
+                    this.air[(int)(this.m.random() * 4F)].loop();
                     this.stopcnt = 5;
                     this.grrd = true;
                 }
                 if (!mad.wtouch && !this.aird) {
                     this.stopairs();
-                    this.air[(int)(this.m.random() * 4.0f)].loop();
+                    this.air[(int)(this.m.random() * 4F)].loop();
                     this.stopcnt = 10;
                     this.aird = true;
                 }
@@ -5022,19 +5021,19 @@ public class xtGraphics extends Panel implements Runnable
     public void crash(final float a, final int n) {
         if (this.bfcrash == 0) {
             if (n == 0) {
-                if (Math.abs(a) > 25.0f && Math.abs(a) < 170.0f) {
+                if (Math.abs(a) > 25F && Math.abs(a) < 170F) {
                     if (!this.mutes) {
                         this.lowcrash[this.crshturn].play();
                     }
                     this.bfcrash = 2;
                 }
-                if (Math.abs(a) >= 170.0f) {
+                if (Math.abs(a) >= 170F) {
                     if (!this.mutes) {
                         this.crash[this.crshturn].play();
                     }
                     this.bfcrash = 2;
                 }
-                if (Math.abs(a) > 25.0f) {
+                if (Math.abs(a) > 25F) {
                     if (this.crashup) {
                         --this.crshturn;
                     }
@@ -5050,13 +5049,13 @@ public class xtGraphics extends Panel implements Runnable
                 }
             }
             if (n == -1) {
-                if (Math.abs(a) > 25.0f && Math.abs(a) < 170.0f) {
+                if (Math.abs(a) > 25F && Math.abs(a) < 170F) {
                     if (!this.mutes) {
                         this.lowcrash[2].play();
                     }
                     this.bfcrash = 2;
                 }
-                if (Math.abs(a) > 170.0f) {
+                if (Math.abs(a) > 170F) {
                     if (!this.mutes) {
                         this.crash[2].play();
                     }
@@ -5073,7 +5072,7 @@ public class xtGraphics extends Panel implements Runnable
     }
     
     public void skid(final int n, final float n2) {
-        if (this.bfcrash == 0 && this.bfskid == 0 && n2 > 150.0f) {
+        if (this.bfcrash == 0 && this.bfskid == 0 && n2 > 150F) {
             if (n == 0) {
                 if (!this.mutes) {
                     this.skid[this.skflg].play();
@@ -5234,9 +5233,9 @@ public class xtGraphics extends Panel implements Runnable
         return mouseX > imageX - 5 && mouseX < imageX + width + 5 && mouseY > imageY - 5 && mouseY < imageY + height + 5;
     }
     
-    public void fleximage(final Image img, final int n, final int n2) {
-            if (n == 0) {
-                this.flexpix = new int[360000];
+    public void fleximage(final Image img, final int darkening, final int stage) {
+            if (darkening == 0) {
+                this.flexpix = new int[800 * 450];
                 final PixelGrabber pixelGrabber = new PixelGrabber(img, 0, 0, 800, 450, this.flexpix, 0, 800);
                 try {
                     pixelGrabber.grabPixels();
@@ -5244,37 +5243,37 @@ public class xtGraphics extends Panel implements Runnable
                 catch (final InterruptedException ex) {}
             }
             int n3 = 0;
-            int red = 0;
-            int green = 0;
-            int blue = 0;
-            int n4 = (int)(Math.random() * 128.0);
-            int n5 = (int)(5.0 + Math.random() * 15.0);
-            for (int i = 0; i < 360000; ++i) {
+            float red = 0;
+            float green = 0;
+            float blue = 0;
+            float n4 = (float) (Math.random() * 128F);
+            int n5 = (int) (5F + Math.random() * 15F);
+            for (int i = 0; i < 800 * 450; ++i) {
                 final Color color = new Color(this.flexpix[i]);
-                int n6;
-                int n7;
-                int n8;
+                float n6;
+                float n7;
+                float n8;
                 if (n3 == 0) {
                     n6 = (red = color.getRed());
                     n7 = (green = color.getGreen());
                     n8 = (blue = color.getBlue());
                 }
                 else {
-                    n6 = (red = (int)((color.getRed() + red * 0.38f * n) / (1.0f + 0.38f * n)));
-                    n7 = (green = (int)((color.getGreen() + green * 0.38f * n) / (1.0f + 0.38f * n)));
-                    n8 = (blue = (int)((color.getBlue() + blue * 0.38f * n) / (1.0f + 0.38f * n)));
+                    n6 = (red = ((color.getRed() + red * 0.38f * darkening) / (1F + 0.38f * darkening)));
+                    n7 = (green = ((color.getGreen() + green * 0.38f * darkening) / (1F + 0.38f * darkening)));
+                    n8 = (blue = ((color.getBlue() + blue * 0.38f * darkening) / (1F + 0.38f * darkening)));
                 }
                 if (++n3 == 800) {
                     n3 = 0;
                 }
-                final int r = (int)((n6 * 17 + n7 + n8 + n4) / 21.0f);
-                final int g = (int)((n7 * 17 + n6 + n8 + n4) / 22.0f);
-                final int b = (int)((n8 * 17 + n6 + n7 + n4) / 24.0f);
-                if (--n5 == 0) {
-                    n4 = (int)(Math.random() * 128.0);
-                    n5 = (int)(5.0 + Math.random() * 15.0);
+                final float r = ((n6 * 17 + n7 + n8 + n4) / 22F);
+                final float g = ((n7 * 17 + n6 + n8 + n4) / (stage == 32 ? 21 : 22F));
+                final float b = ((n8 * 17 + n6 + n7 + n4) / (stage == 32 ? 20 : 22F));
+                if (--n5 < 0) {
+                    n4 = (float) (Math.random() * 128F);
+                    n5 = (int) (5F + Math.random() * 15F);
                 }
-                this.flexpix[i] = new Color(r, g, b).getRGB();
+                this.flexpix[i] = new Color((int) r, (int) g, (int) b).getRGB();
             }
             this.fleximg = this.createImage(new MemoryImageSource(800, 450, this.flexpix, 0, 800));
             this.rd.drawImage(this.fleximg, 0, 0, null);
@@ -5293,37 +5292,13 @@ public class xtGraphics extends Panel implements Runnable
             final Color color = new Color(array[width * height - 1]);
             final Color color2 = new Color(array[i]);
             if (color2.getRed() != color2.getGreen() && color2.getGreen() != color2.getBlue()) {
-                int n = (int)(color2.getRed() + color2.getRed() * (this.m.snap[0] * .01F));
-                if (n > 255) {
-                    n = 255;
-                }
-                if (n < 0) {
-                    n = 0;
-                }
-                int n2 = (int)(color2.getGreen() + color2.getGreen() * (this.m.snap[1] * .01F));
-                if (n2 > 255) {
-                    n2 = 255;
-                }
-                if (n2 < 0) {
-                    n2 = 0;
-                }
-                int n3 = (int)(color2.getBlue() + color2.getBlue() * (this.m.snap[2] * .01F));
-                if (n3 > 255) {
-                    n3 = 255;
-                }
-                if (n3 < 0) {
-                    n3 = 0;
-                }
+                int n = Utils.clamp255((int)(color2.getRed() + color2.getRed() * (this.m.snap[0] * .01F)));
+                int n2 = Utils.clamp255((int)(color2.getGreen() + color2.getGreen() * (this.m.snap[1] * .01F)));
+                int n3 = Utils.clamp255((int)(color2.getBlue() + color2.getBlue() * (this.m.snap[2] * .01F)));
                 array[i] = (0xFF000000 | n << 16 | n2 << 8 | n3);
             }
             else {
-                int n4 = (int)((color.getRed() - color2.getRed()) / (float)color.getRed() * 255.0f);
-                if (n4 > 255) {
-                    n4 = 255;
-                }
-                if (n4 < 0) {
-                    n4 = 0;
-                }
+                int n4 = Utils.clamp255((int)((color.getRed() - color2.getRed()) / (float)color.getRed() * 255F));
                 array[i] = (n4 << 24 | 0x0 | 0x0 | 0x0);
             }
         }
@@ -5365,21 +5340,21 @@ public class xtGraphics extends Panel implements Runnable
                 int g;
                 int b;
                 if (n2 == 1 && array[j] == n3) {
-                    r = (int)(237.0f - 237.0f * (array2[0] / 150.0f));
+                    r = (int)(237F - 237F * (array2[0] / 150F));
                     if (r > 255) {
                         r = 255;
                     }
                     if (r < 0) {
                         r = 0;
                     }
-                    g = (int)(237.0f - 237.0f * (array2[1] / 150.0f));
+                    g = (int)(237F - 237F * (array2[1] / 150F));
                     if (g > 255) {
                         g = 255;
                     }
                     if (g < 0) {
                         g = 0;
                     }
-                    b = (int)(237.0f - 237.0f * (array2[2] / 150.0f));
+                    b = (int)(237F - 237F * (array2[2] / 150F));
                     if (b > 255) {
                         b = 255;
                     }
@@ -5466,32 +5441,32 @@ public class xtGraphics extends Panel implements Runnable
     	catch (final InterruptedException ex) {}
     	int n = 0;
     	int n2 = 0;
-    	int n3 = 0;
+    	float n3 = 0;
     	int n4 = 0;
     	for (int i = 0; i < screenSize; ++i) {
     		final Color color = new Color(array[i]);
-    		int n5;
+    		float n5;
     		if (n4 == 0) {
-    			n5 = (n3 = (color.getRed() + color.getGreen() + color.getBlue()) / 3);
+    			n5 = (n3 = (color.getRed() + color.getGreen() + color.getBlue()) / 3F);
     		}
     		else {
-    			n5 = (n3 = (color.getRed() + color.getGreen() + color.getBlue() + n3 * 30) / 33);
+    			n5 = (n3 = (color.getRed() + color.getGreen() + color.getBlue() + n3 * 30) / 33F);
     		}
     		if (++n4 == Medium.w) {
     			n4 = 0;
     		}
     		if (i > 800 * (8 + n2) + 281 && n2 < 188) {
-                final int r = (n5 + 60) / 3;
-                final int g = (n5 + 135) / 3;
-                final int b = (n5 + 220) / 3;
+                final float r = (n5 + 60) / 3F;
+                final float g = (n5 + 135) / 3F;
+                final float b = (n5 + 220) / 3F;
                 if (++n == 237) {
                     ++n2;
                     n = 0;
                 }
-                array[i] = new Color(r, g, b).getRGB();
+                array[i] = new Color((int) r, (int) g, (int) b).getRGB();
             }
             else {
-                array[i] = new Color(n5, n5, n5).getRGB();
+                array[i] = new Color((int) n5, (int) n5, (int) n5).getRGB();
             }
     	}
     	this.fleximg = this.createImage(new MemoryImageSource(Medium.w, Medium.h, array, 0, Medium.w));
@@ -5537,7 +5512,7 @@ public class xtGraphics extends Panel implements Runnable
         for (int i = 0; i < width * height; ++i) {
             final Color color = new Color(array[i]);
             if (color.getGreen() > color.getRed() + 5 && color.getGreen() > color.getBlue() + 5) {
-                int n = (int)(255.0f - (color.getGreen() - (color.getRed() + color.getBlue()) / 2) * 1.5f);
+                int n = (int)(255F - (color.getGreen() - (color.getRed() + color.getBlue()) / 2) * 1.5f);
                 if (n > 255) {
                     n = 255;
                 }
@@ -5681,7 +5656,7 @@ public class xtGraphics extends Panel implements Runnable
             }
             else {
                 this.flyr = this.flyrdest;
-                this.flyrdest = (int)(this.flyr + this.m.random() * 160.0f - 80.0f);
+                this.flyrdest = (int)(this.flyr + this.m.random() * 160F - 80F);
             }
             if (this.flyr > 160) {
                 this.flyr = 160;
@@ -5689,8 +5664,8 @@ public class xtGraphics extends Panel implements Runnable
             if (this.flatr > 170) {
                 ++this.flatrstart;
                 this.flatr = this.flatrstart * 3;
-                this.flyr = (int)(this.m.random() * 160.0f - 80.0f);
-                this.flyrdest = (int)(this.flyr + this.m.random() * 160.0f - 80.0f);
+                this.flyr = (int)(this.m.random() * 160F - 80F);
+                this.flyrdest = (int)(this.flyr + this.m.random() * 160F - 80F);
                 this.flang = 1;
             }
             for (int i = 0; i < 466; ++i) {
@@ -5703,12 +5678,12 @@ public class xtGraphics extends Panel implements Runnable
                         if (i + n + 100 < 670 && i + n + 100 > 0 && j + n2 + 110 < 400 && j + n2 + 110 > 0 && n3 < 268000 && n3 >= 0) {
                             final Color color = new Color(this.flexpix[n3]);
                             final Color color2 = new Color(this.smokey[i + j * 466]);
-                            final float n4 = (255.0f - color2.getRed()) / 255.0f;
-                            final float n5 = (255.0f - color2.getGreen()) / 255.0f;
-                            final float n6 = (255.0f - color2.getBlue()) / 255.0f;
-                            int r = (int)((color.getRed() * (this.flang * n4) + color2.getRed() * (1.0f - n4)) / (this.flang * n4 + (1.0f - n4)));
-                            int g = (int)((color.getGreen() * (this.flang * n5) + color2.getGreen() * (1.0f - n5)) / (this.flang * n5 + (1.0f - n5)));
-                            int b = (int)((color.getBlue() * (this.flang * n6) + color2.getBlue() * (1.0f - n6)) / (this.flang * n6 + (1.0f - n6)));
+                            final float n4 = (255F - color2.getRed()) / 255F;
+                            final float n5 = (255F - color2.getGreen()) / 255F;
+                            final float n6 = (255F - color2.getBlue()) / 255F;
+                            int r = (int)((color.getRed() * (this.flang * n4) + color2.getRed() * (1F - n4)) / (this.flang * n4 + (1F - n4)));
+                            int g = (int)((color.getGreen() * (this.flang * n5) + color2.getGreen() * (1F - n5)) / (this.flang * n5 + (1F - n5)));
+                            int b = (int)((color.getBlue() * (this.flang * n6) + color2.getBlue() * (1F - n6)) / (this.flang * n6 + (1F - n6)));
                             if (r > 255) {
                                 r = 255;
                             }

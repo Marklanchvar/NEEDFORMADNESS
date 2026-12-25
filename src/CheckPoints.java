@@ -58,7 +58,7 @@ public class CheckPoints
         this.roted = new boolean[chkCount];
         this.special = new boolean[chkCount];
         this.fn = 0;
-        this.stage = (int)(Math.random() * 27.0) + 1;
+        this.stage = 1 + (int)(Math.random() * 31F);
         this.nlaps = 0;
         this.nfix = 0;
         this.notb = false;

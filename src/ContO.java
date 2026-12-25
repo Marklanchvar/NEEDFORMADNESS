@@ -889,8 +889,8 @@ public class ContO
         final float[] contX = {this.x - Medium.x};
         final float[] contY = {this.y - Medium.y};
         final float[] contZ = {this.z - Medium.z};
-        Utils.rot(contX, contZ, Medium.cx, Medium.cz, Medium.xz, 1);
-        Utils.rot(contY, contZ, Medium.cy, Medium.cz, Medium.zy, 1);
+        Utils.rot(contX, contZ, Medium.scrnX, 0, Medium.xz, 1);
+        Utils.rot(contY, contZ, Medium.scrnY, 0, Medium.zy, 1);
         int left = Utils.xs(contX[0] + this.maxR * 2, contZ[0]);
         int right = Utils.xs(contX[0] - this.maxR * 2, contZ[0]);
         int up = Utils.ys(contY[0] + this.maxR, contZ[0]);
@@ -935,8 +935,8 @@ public class ContO
                             }
                         }
                         else {
-                            final float n6 = Medium.cy + (int)((this.m.ground - Medium.cy) * Utils.cos(Medium.zy) - (contY[0] - Medium.cz) * Utils.sin(Medium.zy));
-                            final float n7 = Medium.cz + (int)((this.m.ground - Medium.cy) * Utils.sin(Medium.zy) + (contY[0] - Medium.cz) * Utils.cos(Medium.zy));
+                            final float n6 = Medium.scrnY + (int)((this.m.ground - Medium.scrnY) * Utils.cos(Medium.zy) - (contY[0] ) * Utils.sin(Medium.zy));
+                            final float n7 = (int)((this.m.ground - Medium.scrnY) * Utils.sin(Medium.zy) + (contY[0] ) * Utils.cos(Medium.zy));
                             if (Utils.ys(n6 + this.maxR, n7) > 0 && Utils.ys(n6 - this.maxR, n7) < Medium.h) {
                                 for (int k = 0; k < this.npl; ++k) {
                                     this.p.get(k).s(graphics2D, this, 1);
@@ -966,7 +966,7 @@ public class ContO
                     apparentSize = -1;
                 }
                 if (this.shadow) {
-                    this.dist = (int)Math.sqrt((Medium.x + Medium.cx - this.x) * (Medium.x + Medium.cx - this.x) + (Medium.z - this.z) * (Medium.z - this.z) + (Medium.y + Medium.cy - this.y) * (Medium.y + Medium.cy - this.y));
+                    this.dist = (int)Math.sqrt((Medium.x + Medium.scrnX - this.x) * (Medium.x + Medium.scrnX - this.x) + (Medium.z - this.z) * (Medium.z - this.z) + (Medium.y + Medium.scrnY - this.y) * (Medium.y + Medium.scrnY - this.y));
                     for (int n9 = 0; n9 < 20; ++n9) {
                     	if (this.stg != null) {
                             if (this.stg[n9] != 0) {
@@ -991,7 +991,7 @@ public class ContO
                     }
                     this.dsprk(graphics2D, false);
                 }
-                this.dist = (int)(Math.sqrt((int)Math.sqrt((Medium.x + Medium.cx - this.x) * (Medium.x + Medium.cx - this.x) + (Medium.z - this.z) * (Medium.z - this.z) + (Medium.y + Medium.cy - this.y) * (Medium.y + Medium.cy - this.y))) * this.grounded);
+                this.dist = (int)(Math.sqrt((int)Math.sqrt((Medium.x + Medium.scrnX - this.x) * (Medium.x + Medium.scrnX - this.x) + (Medium.z - this.z) * (Medium.z - this.z) + (Medium.y + Medium.scrnY - this.y) * (Medium.y + Medium.scrnY - this.y))) * this.grounded);
             }
         }
         if (this.shadow && this.dist == 0) {
@@ -1072,8 +1072,8 @@ public class ContO
                 }
             }
         }
-        Utils.rot(array, array3, Medium.cx, Medium.cz, Medium.xz, 4);
-        Utils.rot(array2, array3, Medium.cy, Medium.cz, Medium.zy, 4);
+        Utils.rot(array, array3, Medium.scrnX, 0, Medium.xz, 4);
+        Utils.rot(array2, array3, Medium.scrnY, 0, Medium.zy, 4);
         boolean b2 = true;
         int n8 = 0;
         int n9 = 0;
@@ -1082,16 +1082,16 @@ public class ContO
         for (int n12 = 0; n12 < 4; ++n12) {
             array[n12] = Utils.xs(array[n12], array3[n12]);
             array2[n12] = Utils.ys(array2[n12], array3[n12]);
-            if (array2[n12] < Medium.ih || array3[n12] < Medium.cz) {
+            if (array2[n12] < Medium.ih || array3[n12] < Medium.nearZ) {
                 ++n8;
             }
-            if (array2[n12] > Medium.h || array3[n12] < Medium.cz) {
+            if (array2[n12] > Medium.h || array3[n12] < Medium.nearZ) {
                 ++n9;
             }
-            if (array[n12] < Medium.iw || array3[n12] < Medium.cz) {
+            if (array[n12] < Medium.iw || array3[n12] < Medium.nearZ) {
                 ++n10;
             }
-            if (array[n12] > Medium.w || array3[n12] < Medium.cz) {
+            if (array[n12] > Medium.w || array3[n12] < Medium.nearZ) {
                 ++n11;
             }
         }
@@ -1160,8 +1160,8 @@ public class ContO
             Utils.rot(array, array2, this.x - Medium.x, this.y - Medium.y, this.xy, 4);
             Utils.rot(array2, array3, this.y - Medium.y, this.z - Medium.y, this.zy, 4);
             Utils.rot(array, array3, this.x - Medium.x, this.z - Medium.z, this.xz, 4);
-            Utils.rot(array, array3, Medium.cx, Medium.cz, Medium.xz, 4);
-            Utils.rot(array2, array3, Medium.cy, Medium.cz, Medium.zy, 4);
+            Utils.rot(array, array3, Medium.scrnX, 0, Medium.xz, 4);
+            Utils.rot(array2, array3, Medium.scrnY, 0, Medium.zy, 4);
             int abs = 0;
             int abs2 = 0;
             int py = 0;
@@ -1185,26 +1185,26 @@ public class ContO
             if (abs2 < n3) {
                 abs2 = n3;
             }
-            final float n4 = Medium.cx + ((this.x - Medium.x - Medium.cx) * Utils.cos(Medium.xz) - (this.z - Medium.z - Medium.cz) * Utils.sin(Medium.xz));
-            final float n5 = Medium.cz + ((this.x - Medium.x - Medium.cx) * Utils.sin(Medium.xz) + (this.z - Medium.z - Medium.cz) * Utils.cos(Medium.xz));
-            final float n6 = Medium.cy + ((this.y - Medium.y - Medium.cy) * Utils.cos(Medium.zy) - (n5 - Medium.cz) * Utils.sin(Medium.zy));
-            final float n7 = Medium.cz + ((this.y - Medium.y - Medium.cy) * Utils.sin(Medium.zy) + (n5 - Medium.cz) * Utils.cos(Medium.zy));
-            array[0] = Utils.xs((int)(n4 - abs / 0.8 - this.m.random() * (abs / 2.4)), n7);
-            array2[0] = Utils.ys((int)(n6 - abs2 / 1.92 - this.m.random() * (abs2 / 5.67)), n7);
-            array[1] = Utils.xs((int)(n4 - abs / 0.8 - this.m.random() * (abs / 2.4)), n7);
-            array2[1] = Utils.ys((int)(n6 + abs2 / 1.92 + this.m.random() * (abs2 / 5.67)), n7);
-            array[2] = Utils.xs((int)(n4 - abs / 1.92 - this.m.random() * (abs / 5.67)), n7);
-            array2[2] = Utils.ys((int)(n6 + abs2 / 0.8 + this.m.random() * (abs2 / 2.4)), n7);
-            array[3] = Utils.xs((int)(n4 + abs / 1.92 + this.m.random() * (abs / 5.67)), n7);
-            array2[3] = Utils.ys((int)(n6 + abs2 / 0.8 + this.m.random() * (abs2 / 2.4)), n7);
-            array[4] = Utils.xs((int)(n4 + abs / 0.8 + this.m.random() * (abs / 2.4)), n7);
-            array2[4] = Utils.ys((int)(n6 + abs2 / 1.92 + this.m.random() * (abs2 / 5.67)), n7);
-            array[5] = Utils.xs((int)(n4 + abs / 0.8 + this.m.random() * (abs / 2.4)), n7);
-            array2[5] = Utils.ys((int)(n6 - abs2 / 1.92 - this.m.random() * (abs2 / 5.67)), n7);
-            array[6] = Utils.xs((int)(n4 + abs / 1.92 + this.m.random() * (abs / 5.67)), n7);
-            array2[6] = Utils.ys((int)(n6 - abs2 / 0.8 - this.m.random() * (abs2 / 2.4)), n7);
-            array[7] = Utils.xs((int)(n4 - abs / 1.92 - this.m.random() * (abs / 5.67)), n7);
-            array2[7] = Utils.ys((int)(n6 - abs2 / 0.8 - this.m.random() * (abs2 / 2.4)), n7);
+            final float n4 = Medium.scrnX + ((this.x - Medium.x - Medium.scrnX) * Utils.cos(Medium.xz) - (this.z - Medium.z ) * Utils.sin(Medium.xz));
+            final float n5 = ((this.x - Medium.x - Medium.scrnX) * Utils.sin(Medium.xz) + (this.z - Medium.z ) * Utils.cos(Medium.xz));
+            final float n6 = Medium.scrnY + ((this.y - Medium.y - Medium.scrnY) * Utils.cos(Medium.zy) - (n5 ) * Utils.sin(Medium.zy));
+            final float n7 = ((this.y - Medium.y - Medium.scrnY) * Utils.sin(Medium.zy) + (n5 ) * Utils.cos(Medium.zy));
+            array[0] = Utils.xs((int)(n4 - abs / .8F - this.m.random() * (abs / 2.4F)), n7);
+            array2[0] = Utils.ys((int)(n6 - abs2 / 1.92F - this.m.random() * (abs2 / 5.67F)), n7);
+            array[1] = Utils.xs((int)(n4 - abs / .8F - this.m.random() * (abs / 2.4F)), n7);
+            array2[1] = Utils.ys((int)(n6 + abs2 / 1.92F + this.m.random() * (abs2 / 5.67F)), n7);
+            array[2] = Utils.xs((int)(n4 - abs / 1.92F - this.m.random() * (abs / 5.67F)), n7);
+            array2[2] = Utils.ys((int)(n6 + abs2 / .8F + this.m.random() * (abs2 / 2.4F)), n7);
+            array[3] = Utils.xs((int)(n4 + abs / 1.92F + this.m.random() * (abs / 5.67F)), n7);
+            array2[3] = Utils.ys((int)(n6 + abs2 / .8F + this.m.random() * (abs2 / 2.4F)), n7);
+            array[4] = Utils.xs((int)(n4 + abs / .8F + this.m.random() * (abs / 2.4F)), n7);
+            array2[4] = Utils.ys((int)(n6 + abs2 / 1.92F + this.m.random() * (abs2 / 5.67F)), n7);
+            array[5] = Utils.xs((int)(n4 + abs / .8F + this.m.random() * (abs / 2.4F)), n7);
+            array2[5] = Utils.ys((int)(n6 - abs2 / 1.92F - this.m.random() * (abs2 / 5.67F)), n7);
+            array[6] = Utils.xs((int)(n4 + abs / 1.92F + this.m.random() * (abs / 5.67F)), n7);
+            array2[6] = Utils.ys((int)(n6 - abs2 / .8F - this.m.random() * (abs2 / 2.4F)), n7);
+            array[7] = Utils.xs((int)(n4 - abs / 1.92F - this.m.random() * (abs / 5.67F)), n7);
+            array2[7] = Utils.ys((int)(n6 - abs2 / .8F - this.m.random() * (abs2 / 2.4F)), n7);
             if (this.fcnt == 3) {
                 Utils.rot(array, array2, Utils.xs(n4, n7), Utils.ys(n6, n7), 22, 8);
             }
@@ -1328,8 +1328,8 @@ public class ContO
             if (this.roted) {
                 Utils.rot(electroX, electroZ, this.x - Medium.x, this.z - Medium.z, this.xz, 8);
             }
-            Utils.rot(electroX, electroZ, Medium.cx, Medium.cz, Medium.xz, 8);
-            Utils.rot(electroY, electroZ, Medium.cy, Medium.cz, Medium.zy, 8);
+            Utils.rot(electroX, electroZ, Medium.scrnX, 0, Medium.xz, 8);
+            Utils.rot(electroY, electroZ, Medium.scrnY, 0, Medium.zy, 8);
             boolean b = true;
             int left = 0;
             int right = 0;
@@ -1340,16 +1340,16 @@ public class ContO
             for (int k = 0; k < 8; ++k) {
                 array4[k] = Utils.xs(electroX[k], electroZ[k]);
                 array5[k] = Utils.ys(electroY[k], electroZ[k]);
-                if (array5[k] < Medium.ih || electroZ[k] < Medium.cz) {
+                if (array5[k] < Medium.ih || electroZ[k] < Medium.nearZ) {
                     ++left;
                 }
-                if (array5[k] > Medium.h || electroZ[k] < Medium.cz) {
+                if (array5[k] > Medium.h || electroZ[k] < Medium.nearZ) {
                     ++right;
                 }
-                if (array4[k] < Medium.iw || electroZ[k] < Medium.cz) {
+                if (array4[k] < Medium.iw || electroZ[k] < Medium.nearZ) {
                     ++down;
                 }
-                if (array4[k] > Medium.w || electroZ[k] < Medium.cz) {
+                if (array4[k] > Medium.w || electroZ[k] < Medium.nearZ) {
                     ++up;
                 }
             }
@@ -1466,7 +1466,7 @@ public class ContO
     
     public void pdust(final int n, final Graphics2D graphics2D, final boolean b) {
         if (b) {
-            this.sav[n] = (int)Math.sqrt((Medium.x + Medium.cx - this.sx[n]) * (Medium.x + Medium.cx - this.sx[n]) + (Medium.y + Medium.cy - this.sy[n]) * (Medium.y + Medium.cy - this.sy[n]) + (Medium.z - this.sz[n]) * (Medium.z - this.sz[n]));
+            this.sav[n] = (int)Math.sqrt((Medium.x + Medium.scrnX - this.sx[n]) * (Medium.x + Medium.scrnX - this.sx[n]) + (Medium.y + Medium.scrnY - this.sy[n]) * (Medium.y + Medium.scrnY - this.sy[n]) + (Medium.z - this.sz[n]) * (Medium.z - this.sz[n]));
         }
         if ((b && this.sav[n] > this.dist) || (!b && this.sav[n] <= this.dist)) {
             if (this.stg[n] == 1) {
@@ -1541,10 +1541,10 @@ public class ContO
                 }
                 this.smag[n][6] = this.smag[n][7];
             }
-            final float n8 = Medium.cx + ((this.sx[n] - Medium.x - Medium.cx) * Utils.cos(Medium.xz) - (this.sz[n] - Medium.z - Medium.cz) * Utils.sin(Medium.xz));
-            final float n9 = Medium.cz + ((this.sx[n] - Medium.x - Medium.cx) * Utils.sin(Medium.xz) + (this.sz[n] - Medium.z - Medium.cz) * Utils.cos(Medium.xz));
-            final float n10 = Medium.cy + ((this.sy[n] - Medium.y - Medium.cy - this.smag[n][7]) * Utils.cos(Medium.zy) - (n9 - Medium.cz) * Utils.sin(Medium.zy));
-            final float n11 = Medium.cz + ((this.sy[n] - Medium.y - Medium.cy - this.smag[n][7]) * Utils.sin(Medium.zy) + (n9 - Medium.cz) * Utils.cos(Medium.zy));
+            final float n8 = Medium.scrnX + ((this.sx[n] - Medium.x - Medium.scrnX) * Utils.cos(Medium.xz) - (this.sz[n] - Medium.z ) * Utils.sin(Medium.xz));
+            final float n9 = ((this.sx[n] - Medium.x - Medium.scrnX) * Utils.sin(Medium.xz) + (this.sz[n] - Medium.z ) * Utils.cos(Medium.xz));
+            final float n10 = Medium.scrnY + ((this.sy[n] - Medium.y - Medium.scrnY - this.smag[n][7]) * Utils.cos(Medium.zy) - (n9 ) * Utils.sin(Medium.zy));
+            final float n11 = ((this.sy[n] - Medium.y - Medium.scrnY - this.smag[n][7]) * Utils.sin(Medium.zy) + (n9 ) * Utils.cos(Medium.zy));
             final float[] sx = this.sx;
             sx[n] += this.scx[n] / (this.stg[n] + 1);
             final float[] sz = this.sz;
@@ -1579,16 +1579,16 @@ public class ContO
             int n16 = 0;
             int n17 = 0;
             for (int n18 = 0; n18 < 8; ++n18) {
-                if (array3[n18] < Medium.ih || n11 < Medium.cz) {
+                if (array3[n18] < Medium.ih || n11 < 0) {
                     ++n14;
                 }
-                if (array3[n18] > Medium.h || n11 < Medium.cz) {
+                if (array3[n18] > Medium.h || n11 < 0) {
                     ++n15;
                 }
-                if (array2[n18] < Medium.iw || n11 < Medium.cz) {
+                if (array2[n18] < Medium.iw || n11 < 0) {
                     ++n16;
                 }
-                if (array2[n18] > Medium.w || n11 < Medium.cz) {
+                if (array2[n18] > Medium.w || n11 < 0) {
                     ++n17;
                 }
             }
@@ -1658,7 +1658,7 @@ public class ContO
             int n = (int)(Math.sqrt(this.rcx * this.rcx + this.rcy * this.rcy + this.rcz * this.rcz) / 10.0);
             if (n > 5) {
                 boolean b2 = false;
-                if (this.dist < Math.sqrt((Medium.x + Medium.cx - this.srx) * (Medium.x + Medium.cx - this.srx) + (Medium.y + Medium.cy - this.sry) * (Medium.y + Medium.cy - this.sry) + (Medium.z - this.srz) * (Medium.z - this.srz))) {
+                if (this.dist < Math.sqrt((Medium.x + Medium.scrnX - this.srx) * (Medium.x + Medium.scrnX - this.srx) + (Medium.y + Medium.scrnY - this.sry) * (Medium.y + Medium.scrnY - this.sry) + (Medium.z - this.srz) * (Medium.z - this.srz))) {
                     b2 = true;
                 }
                 if (n > 33) {
@@ -1717,23 +1717,17 @@ public class ContO
                         this.vrz[j] = -((this.rcz + n3 * (1.0f - this.rcz / n3) * n5 * n6) * n4);
                     }
                 }
-                final float[] rx = this.rx;
-                final int n7 = j;
-                rx[n7] += (int)this.vrx[j];
-                final float[] ry = this.ry;
-                final int n8 = j;
-                ry[n8] += (int)this.vry[j];
-                final float[] rz = this.rz;
-                final int n9 = j;
-                rz[n9] += (int)this.vrz[j];
-                final float n10 = Medium.cx + ((this.rx[j] - Medium.x - Medium.cx) * Utils.cos(Medium.xz) - (this.rz[j] - Medium.z - Medium.cz) * Utils.sin(Medium.xz));
-                final float n11 = Medium.cz + ((this.rx[j] - Medium.x - Medium.cx) * Utils.sin(Medium.xz) + (this.rz[j] - Medium.z - Medium.cz) * Utils.cos(Medium.xz));
-                final float n12 = Medium.cy + ((this.ry[j] - Medium.y - Medium.cy) * Utils.cos(Medium.zy) - (n11 - Medium.cz) * Utils.sin(Medium.zy));
-                final float n13 = Medium.cz + ((this.ry[j] - Medium.y - Medium.cy) * Utils.sin(Medium.zy) + (n11 - Medium.cz) * Utils.cos(Medium.zy));
-                final float n14 = Medium.cx + ((this.rx[j] - Medium.x - Medium.cx + this.vrx[j]) * Utils.cos(Medium.xz) - (this.rz[j] - Medium.z - Medium.cz + this.vrz[j]) * Utils.sin(Medium.xz));
-                final float n15 = Medium.cz + ((this.rx[j] - Medium.x - Medium.cx + this.vrx[j]) * Utils.sin(Medium.xz) + (this.rz[j] - Medium.z - Medium.cz + this.vrz[j]) * Utils.cos(Medium.xz));
-                final float n16 = Medium.cy + ((this.ry[j] - Medium.y - Medium.cy + this.vry[j]) * Utils.cos(Medium.zy) - (n15 - Medium.cz) * Utils.sin(Medium.zy));
-                final float n17 = Medium.cz + ((this.ry[j] - Medium.y - Medium.cy + this.vry[j]) * Utils.sin(Medium.zy) + (n15 - Medium.cz) * Utils.cos(Medium.zy));
+                this.rx[j] += this.vrx[j];
+                this.ry[j] += this.vry[j];
+                this.rz[j] += this.vrz[j];
+                final float n10 = Medium.scrnX + ((this.rx[j] - Medium.x - Medium.scrnX) * Utils.cos(Medium.xz) - (this.rz[j] - Medium.z ) * Utils.sin(Medium.xz));
+                final float n11 = ((this.rx[j] - Medium.x - Medium.scrnX) * Utils.sin(Medium.xz) + (this.rz[j] - Medium.z ) * Utils.cos(Medium.xz));
+                final float n12 = Medium.scrnY + ((this.ry[j] - Medium.y - Medium.scrnY) * Utils.cos(Medium.zy) - (n11 ) * Utils.sin(Medium.zy));
+                final float n13 = ((this.ry[j] - Medium.y - Medium.scrnY) * Utils.sin(Medium.zy) + (n11 ) * Utils.cos(Medium.zy));
+                final float n14 = Medium.scrnX + ((this.rx[j] - Medium.x - Medium.scrnX + this.vrx[j]) * Utils.cos(Medium.xz) - (this.rz[j] - Medium.z  + this.vrz[j]) * Utils.sin(Medium.xz));
+                final float n15 = ((this.rx[j] - Medium.x - Medium.scrnX + this.vrx[j]) * Utils.sin(Medium.xz) + (this.rz[j] - Medium.z  + this.vrz[j]) * Utils.cos(Medium.xz));
+                final float n16 = Medium.scrnY + ((this.ry[j] - Medium.y - Medium.scrnY + this.vry[j]) * Utils.cos(Medium.zy) - (n15 ) * Utils.sin(Medium.zy));
+                final float n17 = ((this.ry[j] - Medium.y - Medium.scrnY + this.vry[j]) * Utils.sin(Medium.zy) + (n15 ) * Utils.cos(Medium.zy));
                 final int xs = Utils.xs(n10, n13);
                 final int ys = Utils.ys(n12, n13);
                 final int xs2 = Utils.xs(n14, n17);
@@ -1776,9 +1770,7 @@ public class ContO
                         this.rtg[j] = 0;
                     }
                     else {
-                        final int[] rtg = this.rtg;
-                        final int n18 = j;
-                        ++rtg[n18];
+                        ++this.rtg[j];
                     }
                 }
             }
