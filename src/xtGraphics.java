@@ -2190,7 +2190,7 @@ public class xtGraphics extends Panel implements Runnable
         this.dudeMove();
         this.rd.setColor(Color.BLACK);
         this.rd.fillRect(0, 0, 800, 90);
-        this.logo(0, 0);
+        this.logoFlik(0, 0);
         
         aflk = !aflk;
         --this.playhi;
@@ -2330,7 +2330,7 @@ public class xtGraphics extends Panel implements Runnable
 	        }
 	}
     
-    private void logo(int i, int j) {
+    private void logoFlik(int i, int j) {
     	if (this.overon(0, 0, 800, 90, app.xm, app.ym))
     		this.rd.drawImage(logomadnes2, i, j, null);
     	else

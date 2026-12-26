@@ -400,8 +400,9 @@ public class Medium
         //Medium.x = contO.x - Medium.scrnX + (contO.maxR * Utils.cos(-Medium.xz));
         //Medium.z = contO.z + (contO.maxR  * Utils.sin(-Medium.xz));
 
-        Medium.x = contO.x - (amp * Utils.cos(vxz)) - Medium.scrnX ;
-        Medium.z = contO.z - (amp * Utils.sin(vxz));
+        Medium.xz = -this.vxz + 90;
+        Medium.x = contO.x - (amp * Utils.sin(xz)) - Medium.scrnX ;
+        Medium.z = contO.z - (amp * Utils.cos(-xz));
         if (!counting) {
             this.vxz += 2;
         }
@@ -417,7 +418,7 @@ public class Medium
             ad = -180;
         }
         float rzy = 90 + ad - (float) Math.toDegrees(Math.atan(Math.sqrt((contO.z - Medium.z) * (contO.z - Medium.z) + (contO.x - Medium.x - Medium.scrnX) * (contO.x - Medium.x - Medium.scrnX)) / (contO.y - y - Medium.scrnY)));
-        Medium.xz = -this.vxz + 90;
+        
         if (counting) {
             rzy -= 15;
         }

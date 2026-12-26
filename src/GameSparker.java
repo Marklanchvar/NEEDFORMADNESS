@@ -440,6 +440,7 @@ public class GameSparker extends Applet implements Runnable
                 for (int n41 = 0; n41 < n34; ++n41) {
                     totalContOStorage[array16[array18[n41]]].d(this.rd);
                 }
+                xt.pauseimage(this.offImage);
                 if (xt.starcnt == 0) {
                 	
                     for (int n44 = 0; n44 < xt.nplayers; ++n44) {
