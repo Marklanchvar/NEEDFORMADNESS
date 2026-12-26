@@ -40,14 +40,8 @@ public class xtGraphics extends Panel implements Runnable
     int carstole;
     int looped;
     int warning;
-    boolean onviewpro;
-    String nickname;
-    String nickey;
-    String backlog;
-    int acexp;
     int nplayers;
     int im;
-    String[] plnames;
     int osc;
     int minsl;
     int maxsl;
@@ -64,9 +58,8 @@ public class xtGraphics extends Panel implements Runnable
     boolean holdit;
     int holdcnt;
     boolean winner;
-    int[] flexpix;
-    int[] smokey;
-    Image fleximg;
+    static int[] flexpix;
+    static Image fleximg;
     int flatrstart;
     Thread runner;
     int runtyp;
@@ -111,7 +104,7 @@ public class xtGraphics extends Panel implements Runnable
     Image selectcar;
     Image statb;
     Image statbo;
-    Image mdness;
+    Image madness;
     Image paused;
     Image radicalplay;
     Image logomadnes;
@@ -355,14 +348,8 @@ public class xtGraphics extends Panel implements Runnable
         this.stagbeat = 1;
         this.looped = 1;
         this.warning = 0;
-        this.onviewpro = false;
-        this.nickname = "";
-        this.nickey = "";
-        this.backlog = "";
-        this.acexp = 0;
         this.nplayers = 8;
         this.im = 0;
-        this.plnames = new String[] { "", "", "", "", "", "", "", "" };
         this.osc = 10;
         this.minsl = 0;
         this.maxsl = 15;
@@ -379,8 +366,7 @@ public class xtGraphics extends Panel implements Runnable
         this.holdit = false;
         this.holdcnt = 0;
         this.winner = true;
-        this.flexpix = null;
-        this.smokey = new int[94132];
+        xtGraphics.flexpix = null;
         this.flatrstart = 0;
         this.runtyp = 0;
         this.exitm = 0;
@@ -672,9 +658,6 @@ public class xtGraphics extends Panel implements Runnable
                 }
                 if (name.equals("class.gif")) {
                 }
-                if (name.equals("smokey.gif")) {
-                    this.smokeypix(b, mediaTracker, defaultToolkit);
-                }
                 if (name.equals("1.gif")) {
                     this.orank[0] = this.loadimage(b, mediaTracker, defaultToolkit);
                 }
@@ -833,8 +816,8 @@ public class xtGraphics extends Panel implements Runnable
                 if (name.equals("statbo.gif")) {
                     this.statbo = this.loadimage(b, mediaTracker, defaultToolkit);
                 }
-                if (name.equals("madness.gif")) {
-                    this.mdness = this.loadude(b, mediaTracker, defaultToolkit);
+                if (name.equals("madness.png")) {
+                    this.madness = this.loadimage(b, mediaTracker, defaultToolkit);
                 }
                 if (name.equals("fixhoop.png")) {
                     this.fixhoop = this.loadimage(b, mediaTracker, defaultToolkit);
@@ -1300,7 +1283,7 @@ public class xtGraphics extends Panel implements Runnable
         }
         if (this.flipo == 101) {
             this.mainbg();
-            this.rd.drawImage(this.mdness, 283, 32, null);
+            this.rd.drawImage(this.madness, 283, 32, null);
             this.rd.setFont(new Font("Arial", 1, 13));
             this.ftm = this.rd.getFontMetrics();
             this.drawcs(90, "At Radicalplay.com", 0, 0, 0, 3);
@@ -1351,7 +1334,7 @@ public class xtGraphics extends Panel implements Runnable
             if (this.flipo == 103) {
             	this.intertrack[2].stop();
                 this.flipo = 0;
-                this.fase = 10;
+                this.fase = 1000;
             }
             control.enter = false;
             control.handb = false;
@@ -1500,7 +1483,7 @@ public class xtGraphics extends Panel implements Runnable
     	}
     	if (this.drawcarb(true, null, " Exit X ", 670, 30, n, n2, b)) {
     		this.intertrack[1].stop();
-    		this.fase = 10;
+    		this.fase = 1000;
     		this.opselect = 0;
     	}
     }
@@ -2189,22 +2172,19 @@ public class xtGraphics extends Panel implements Runnable
                 changeCar = 0;
         }
         changeCar++;
-        array[menuCar].z = 0;
-        array[menuCar].y = 250 - array[menuCar].grat;
-        array[menuCar].x = 0;
-        array[menuCar].xz = 0;
-        array[menuCar].xy = 0;
-        array[menuCar].zy = 0;
-        array[menuCar].wzy = 0;
-        array[menuCar].wxz = 0;
-        
-        this.m.trk = false;
-        this.m.crs = false;
-        Medium.focus_point = 200;
-        Medium.scrnX = 200;
-        Medium.scrnY = 300;
+        for (int i = 0; i < this.app.carModels.length; i++) {
+        array[i].z = 0;
+        array[i].y = 250 - array[i].grat;
+        array[i].x = 0;
+        array[i].xz = 0;
+        array[i].xy = 0;
+        array[i].zy = 0;
+        array[i].wzy = 0;
+        array[i].wxz = 0;
+        }
 
-        this.m.ground = 0;
+        this.m.around(array[menuCar], false);
+        
         this.m.d(this.rd);
         array[menuCar].d(this.rd);
         this.dudeMove();
@@ -2245,14 +2225,14 @@ public class xtGraphics extends Panel implements Runnable
         	}
         	if (this.drawb(smalopbtn, 472, 274, 2, aflk, false, 1, control)) {
                 this.intertrack[0].stop();
-        		this.oldfase = 10;
+        		this.oldfase = this.fase;
         		this.fase = 11;
         		this.firstime = false;
             	this.flipo = 0;
         	}
         	if (this.drawb(smalopbtn, 472, 322, 2, aflk, false, 2, control)) {
                 this.intertrack[0].stop();
-        		this.oldfase = 10;
+        		this.oldfase = this.fase;
         		this.fase = 9999;
             	this.flipo = 0;
         	}
@@ -2359,7 +2339,7 @@ public class xtGraphics extends Panel implements Runnable
 	}
 
     public void pausedgame(final int n, final Control control, final Record record) {
-            this.rd.drawImage(this.fleximg, 0, 0, null);
+            this.rd.drawImage(xtGraphics.fleximg, 0, 0, null);
         if (control.up) {
             --this.opselect;
             if (this.opselect == -1) {
@@ -2448,7 +2428,7 @@ public class xtGraphics extends Panel implements Runnable
                 if (this.loadedt) {
                     this.strack.unload();
                 }
-                this.fase = 10;
+                this.fase = 1000;
                 this.opselect = 0;
             }
             control.enter = false;
@@ -2710,7 +2690,7 @@ public class xtGraphics extends Panel implements Runnable
                     this.app.savedata(this.sc[0], this.cd.names[this.sc[0]], this.stagbeat);
                 }
                     this.osc = this.sc[0];
-                this.flexpix = null;
+                xtGraphics.flexpix = null;
                 control.handb = false;
                 control.enter = false;
             }
@@ -2732,7 +2712,7 @@ public class xtGraphics extends Panel implements Runnable
         if (this.drawcarb(true, null, " Exit X ", 670, 30, mouseX, mouseY, mouseHold)) {
             this.intertrack[1].stop();
             
-        	this.fase = 10;
+        	this.fase = 1000;
         	this.opselect = -1;
         	this.opselect = 0;
         }
@@ -2844,7 +2824,7 @@ public class xtGraphics extends Panel implements Runnable
     }
     
     public void finish(final CheckPoints checkPoints, final ContO[] array, final Control control, final int n, final int n2, final boolean b) {
-    	this.rd.drawImage(this.fleximg, 0, 0, null);
+    	this.rd.drawImage(xtGraphics.fleximg, 0, 0, null);
         this.rd.setFont(new Font("Arial", 1, 11));
         this.ftm = this.rd.getFontMetrics();
         String string = ":";
@@ -3060,7 +3040,7 @@ public class xtGraphics extends Panel implements Runnable
         	if (this.loadedt) {
         		this.strack.unload();
         	}
-    		this.fase = 10;
+    		this.fase = 1000;
         	if (this.winner && checkPoints.stage == this.stagbeat && checkPoints.stage != 32) {
         		++checkPoints.stage;
         		++this.stagbeat;
@@ -5233,10 +5213,10 @@ public class xtGraphics extends Panel implements Runnable
         return mouseX > imageX - 5 && mouseX < imageX + width + 5 && mouseY > imageY - 5 && mouseY < imageY + height + 5;
     }
     
-    public void fleximage(final Image img, final int darkening, final int stage) {
+    public void fleximage(final Image img, final int darkening) {
             if (darkening == 0) {
-                this.flexpix = new int[800 * 450];
-                final PixelGrabber pixelGrabber = new PixelGrabber(img, 0, 0, 800, 450, this.flexpix, 0, 800);
+                xtGraphics.flexpix = new int[800 * 450];
+                final PixelGrabber pixelGrabber = new PixelGrabber(img, 0, 0, 800, 450, xtGraphics.flexpix, 0, 800);
                 try {
                     pixelGrabber.grabPixels();
                 }
@@ -5249,7 +5229,7 @@ public class xtGraphics extends Panel implements Runnable
             float n4 = (float) (Math.random() * 128F);
             int n5 = (int) (5F + Math.random() * 15F);
             for (int i = 0; i < 800 * 450; ++i) {
-                final Color color = new Color(this.flexpix[i]);
+                final Color color = new Color(xtGraphics.flexpix[i]);
                 float n6;
                 float n7;
                 float n8;
@@ -5267,17 +5247,49 @@ public class xtGraphics extends Panel implements Runnable
                     n3 = 0;
                 }
                 final float r = ((n6 * 17 + n7 + n8 + n4) / 22F);
-                final float g = ((n7 * 17 + n6 + n8 + n4) / (stage == 32 ? 21 : 22F));
-                final float b = ((n8 * 17 + n6 + n7 + n4) / (stage == 32 ? 20 : 22F));
+                final float g = ((n7 * 17 + n6 + n8 + n4) / 21F);
+                final float b = ((n8 * 17 + n6 + n7 + n4) / 20F);
                 if (--n5 < 0) {
                     n4 = (float) (Math.random() * 128F);
                     n5 = (int) (5F + Math.random() * 15F);
                 }
-                this.flexpix[i] = new Color((int) r, (int) g, (int) b).getRGB();
+                xtGraphics.flexpix[i] = new Color((int) r, (int) g, (int) b).getRGB();
             }
-            this.fleximg = this.createImage(new MemoryImageSource(800, 450, this.flexpix, 0, 800));
-            this.rd.drawImage(this.fleximg, 0, 0, null);
+            xtGraphics.fleximg = this.createImage(new MemoryImageSource(800, 450, xtGraphics.flexpix, 0, 800));
+            this.rd.drawImage(xtGraphics.fleximg, 0, 0, null);
     }
+    
+    public void fleximage2(final Image image, final int darkening) {
+        if (darkening == 0) {
+        	xtGraphics.flexpix = new int[800 * 450];
+            final PixelGrabber pixelgrabber = new PixelGrabber(image, 0, 0, 800, 450, xtGraphics.flexpix, 0, 800);
+            try {
+                pixelgrabber.grabPixels();
+            }
+            catch (final InterruptedException ex) {}
+            int k = 0;
+            do {
+                final Color color1 = new Color(xtGraphics.flexpix[k]);
+                final float[] af = new float[3];
+                Color.RGBtoHSB(color1.getRed(), color1.getGreen(), color1.getBlue(), af);
+                final Color color2 = Color.getHSBColor(.7F, af[1], af[2]);
+                xtGraphics.flexpix[k] = color2.getRGB();
+            } while (++k < 800 * 450);
+        }
+        int j = 0;
+        do {
+            if (this.m.random() > .2F) {
+                final Color color3 = new Color(xtGraphics.flexpix[j]);
+                float l = color3.getRed() - color3.getRed() * .4F;
+                float i2 = color3.getGreen() - color3.getGreen() * .35F;
+                float j2 = color3.getBlue() - color3.getBlue() * (.25F + darkening / 30F);
+                final Color color4 = new Color((int) l, (int) i2, (int) j2);
+                xtGraphics.flexpix[j] = color4.getRGB();
+            }
+        } while (++j < 800 * 450);
+        this.rd.drawImage(xtGraphics.fleximg = this.createImage(new MemoryImageSource(800, 450, xtGraphics.flexpix, 0, 800)), 0, 0, null);
+    }
+    
     
     private Image loadsnap(final Image img) {
         final int height = img.getHeight(this.ob);
@@ -5432,45 +5444,48 @@ public class xtGraphics extends Panel implements Runnable
     }
     
     public void pauseimage(final Image img) {
-    	final int screenSize = Medium.w * Medium.h;
-    	final int[] array = new int[screenSize];
-    	final PixelGrabber pixelGrabber = new PixelGrabber(img, 0, 0, Medium.w, Medium.h, array, 0, Medium.w);
-    	try {
-    		pixelGrabber.grabPixels();
-    	}
-    	catch (final InterruptedException ex) {}
-    	int n = 0;
-    	int n2 = 0;
-    	float n3 = 0;
-    	int n4 = 0;
-    	for (int i = 0; i < screenSize; ++i) {
-    		final Color color = new Color(array[i]);
-    		float n5;
-    		if (n4 == 0) {
-    			n5 = (n3 = (color.getRed() + color.getGreen() + color.getBlue()) / 3F);
-    		}
-    		else {
-    			n5 = (n3 = (color.getRed() + color.getGreen() + color.getBlue() + n3 * 30) / 33F);
-    		}
-    		if (++n4 == Medium.w) {
-    			n4 = 0;
-    		}
-    		if (i > 800 * (8 + n2) + 281 && n2 < 188) {
-                final float r = (n5 + 60) / 3F;
-                final float g = (n5 + 135) / 3F;
-                final float b = (n5 + 220) / 3F;
-                if (++n == 237) {
-                    ++n2;
-                    n = 0;
+        final int width = Medium.w;
+        final int height = Medium.h;
+        final int screenSize = width * height;
+        final int[] array = new int[screenSize];
+
+        final PixelGrabber pixelGrabber = new PixelGrabber(img, 0, 0, width, height, array, 0, width);
+        try {
+            pixelGrabber.grabPixels();
+        } catch (final InterruptedException ex) {
+            Thread.currentThread().interrupt();
+            return;
+        }
+
+        for (int row = 0, idx = 0; row < height; row++) {
+            final int rgb0 = array[idx];
+            final int r0 = (rgb0 >>> 16) & 0xFF;
+            final int g0 = (rgb0 >>> 8) & 0xFF;
+            final int b0 = rgb0 & 0xFF;
+
+            float acc = (r0 + g0 + b0) * (1.0f / 3.0f);
+            int gray0 = (int) acc;
+            array[idx++] = 0xFF000000 | (gray0 << 16) | (gray0 << 8) | gray0;
+
+            for (int col = 1; col < width; col++, idx++) {
+                final int rgb = array[idx];
+                final int r = (rgb >>> 16) & 0xFF;
+                final int g = (rgb >>> 8) & 0xFF;
+                final int b = rgb & 0xFF;
+
+                acc = (r + g + b + acc * 30.0f) * (1.0f / 33.0f);
+                int gray = (int) acc;
+                if (gray < 0) {
+                    gray = 0;
+                } else if (gray > 255) {
+                    gray = 255;
                 }
-                array[i] = new Color((int) r, (int) g, (int) b).getRGB();
+                array[idx] = 0xFF000000 | (gray << 16) | (gray << 8) | gray;
             }
-            else {
-                array[i] = new Color((int) n5, (int) n5, (int) n5).getRGB();
-            }
-    	}
-    	this.fleximg = this.createImage(new MemoryImageSource(Medium.w, Medium.h, array, 0, Medium.w));
-    	this.rd.drawImage(this.fleximg, 0, 0, null);
+        }
+
+        xtGraphics.fleximg = this.createImage(new MemoryImageSource(width, height, array, 0, width));
+        this.rd.drawImage(xtGraphics.fleximg, 0, 0, null);
     }
     
     public Image getImage(final String str) {
@@ -5619,98 +5634,6 @@ public class xtGraphics extends Panel implements Runnable
             array[i] = new Color(r, g, b).getRGB();
         }
         return this.createImage(new MemoryImageSource(width, height, array, 0, width));
-    }
-    
-    private void smokeypix(final byte[] imagedata, final MediaTracker mediaTracker, final Toolkit toolkit) {
-        final Image image = toolkit.createImage(imagedata);
-        mediaTracker.addImage(image, 0);
-        try {
-            mediaTracker.waitForID(0);
-        }
-        catch (final Exception ex) {}
-        final PixelGrabber pixelGrabber = new PixelGrabber(image, 0, 0, 466, 202, this.smokey, 0, 466);
-        try {
-            pixelGrabber.grabPixels();
-        }
-        catch (final InterruptedException ex2) {}
-        for (int i = 0; i < 94132; ++i) {
-            if (this.smokey[i] != this.smokey[0]) {
-                final Color color = new Color(this.smokey[i]);
-                final float[] hsbvals = new float[3];
-                Color.RGBtoHSB(color.getRed(), color.getGreen(), color.getBlue(), hsbvals);
-                hsbvals[0] = 0.11f;
-                hsbvals[1] = 0.45f;
-                this.smokey[i] = Color.getHSBColor(hsbvals[0], hsbvals[1], hsbvals[2]).getRGB();
-            }
-        }
-    }
-    
-    public void drawSmokeCarsbg() {
-            if (Math.abs(this.flyr - this.flyrdest) > 20) {
-                if (this.flyr > this.flyrdest) {
-                    this.flyr -= 20;
-                }
-                else {
-                    this.flyr += 20;
-                }
-            }
-            else {
-                this.flyr = this.flyrdest;
-                this.flyrdest = (int)(this.flyr + this.m.random() * 160F - 80F);
-            }
-            if (this.flyr > 160) {
-                this.flyr = 160;
-            }
-            if (this.flatr > 170) {
-                ++this.flatrstart;
-                this.flatr = this.flatrstart * 3;
-                this.flyr = (int)(this.m.random() * 160F - 80F);
-                this.flyrdest = (int)(this.flyr + this.m.random() * 160F - 80F);
-                this.flang = 1;
-            }
-            for (int i = 0; i < 466; ++i) {
-                for (int j = 0; j < 202; ++j) {
-                    if (this.smokey[i + j * 466] != this.smokey[0]) {
-                        final float pys = this.pys(i, 233, j, this.flyr);
-                        final int n = (int)((i - 233) / pys * this.flatr);
-                        final int n2 = (int)((j - this.flyr) / pys * this.flatr);
-                        final int n3 = i + n + 100 + (j + n2 + 110) * 670;
-                        if (i + n + 100 < 670 && i + n + 100 > 0 && j + n2 + 110 < 400 && j + n2 + 110 > 0 && n3 < 268000 && n3 >= 0) {
-                            final Color color = new Color(this.flexpix[n3]);
-                            final Color color2 = new Color(this.smokey[i + j * 466]);
-                            final float n4 = (255F - color2.getRed()) / 255F;
-                            final float n5 = (255F - color2.getGreen()) / 255F;
-                            final float n6 = (255F - color2.getBlue()) / 255F;
-                            int r = (int)((color.getRed() * (this.flang * n4) + color2.getRed() * (1F - n4)) / (this.flang * n4 + (1F - n4)));
-                            int g = (int)((color.getGreen() * (this.flang * n5) + color2.getGreen() * (1F - n5)) / (this.flang * n5 + (1F - n5)));
-                            int b = (int)((color.getBlue() * (this.flang * n6) + color2.getBlue() * (1F - n6)) / (this.flang * n6 + (1F - n6)));
-                            if (r > 255) {
-                                r = 255;
-                            }
-                            if (r < 0) {
-                                r = 0;
-                            }
-                            if (g > 255) {
-                                g = 255;
-                            }
-                            if (g < 0) {
-                                g = 0;
-                            }
-                            if (b > 255) {
-                                b = 255;
-                            }
-                            if (b < 0) {
-                                b = 0;
-                            }
-                            this.flexpix[n3] = new Color(r, g, b).getRGB();
-                        }
-                    }
-                }
-            }
-            this.flang += 2;
-            this.flatr += 10 + this.flatrstart * 2;
-            this.rd.drawImage(this.createImage(new MemoryImageSource(670, 400, this.flexpix, 0, 670)), 65, 25, null);
-        
     }
     
     public boolean msgcheck(String lowerCase) {

@@ -96,22 +96,22 @@ public class GameSparker extends Applet implements Runnable
         final Medium medium = new Medium();
         final Trackers trackers = new Trackers();
         final CheckPoints checkPoints = new CheckPoints();
-        final ContO[] array = new ContO[16 + 66]; // original cars + track pieces = 82
-        final CarDefine carDefine = new CarDefine(array, medium, trackers, this);
-        final xtGraphics xtGraphics = new xtGraphics(medium, carDefine, this.rd, this);
-        this.chkbx[0] = xtGraphics.getImage("data/checkbox1.gif");
-        this.chkbx[1] = xtGraphics.getImage("data/checkbox2.gif");
-        xtGraphics.loaddata();
+        final ContO[] totalContOModels = new ContO[16 + 66]; // original cars + track pieces = 82
+        final CarDefine carDefine = new CarDefine(totalContOModels, medium, trackers, this);
+        final xtGraphics xt = new xtGraphics(medium, carDefine, this.rd, this);
+        this.chkbx[0] = xt.getImage("data/checkbox1.gif");
+        this.chkbx[1] = xt.getImage("data/checkbox2.gif");
+        xt.loaddata();
         final Record record = new Record(medium);
-        this.loadbase(array, medium, trackers, xtGraphics);
-        final ContO[] array2 = new ContO[8000];
+        this.loadbase(totalContOModels, medium, trackers, xt);
+        final ContO[] totalContOStorage = new ContO[8000];
         final Mad[] array3 = new Mad[8];
         for (int i = 0; i < 8; ++i) {
-            array3[i] = new Mad(carDefine, medium, record, xtGraphics, i);
+            array3[i] = new Mad(carDefine, medium, record, xt, i);
             this.u[i] = new Control(medium);
         }
-        this.readdata(xtGraphics, carDefine, array);
-        xtGraphics.stoploading();
+        this.readdata(xt, carDefine, totalContOModels);
+        xt.stoploading();
         this.requestFocus();
         System.gc();
         boolean startFrame = false;
@@ -124,8 +124,8 @@ public class GameSparker extends Applet implements Runnable
         int n11 = 0;
         while (true) {
             final long startTime = new Date().getTime();
-        	if (xtGraphics.fase == 9999) {
-        		xtGraphics.settings();
+        	if (xt.fase == 9999) {
+        		xt.settings();
         		if (this.mouses == 2) {
         	        this.mouses = 0;
         	    }
@@ -133,26 +133,26 @@ public class GameSparker extends Applet implements Runnable
         	        this.mouses = 2;
         	    }
         	}
-            if (xtGraphics.fase == 111) {
+            if (xt.fase == 111) {
                 if (this.mouses == 1) {
                     n8 = 800;
                 }
                 if (n8 < 800) {
-                    xtGraphics.clicknow();
+                    xt.clicknow();
                     ++n8;
                 }
                 else {
                     n8 = 0;
                     if (!this.exwist) {
-                        xtGraphics.fase = 9;
+                        xt.fase = 9;
                     }
                     this.mouses = 0;
                     this.lostfcs = false;
                 }
             }
-            if (xtGraphics.fase == 9) {
+            if (xt.fase == 9) {
                 if (n8 < 76) {
-                    xtGraphics.rad(n8);
+                    xt.rad(n8);
                     this.catchlink();
                     if (this.mouses == 2) {
                         this.mouses = 0;
@@ -164,45 +164,43 @@ public class GameSparker extends Applet implements Runnable
                 }
                 else {
                     n8 = 0;
-                    xtGraphics.fase = 10;
-                    checkPoints.stage = -1;
-                    this.loadstage(array2, array, medium, trackers, checkPoints, xtGraphics, array3, record);
+                    xt.fase = 1000;
                     this.mouses = 0;
                     this.u[0].falseo(0);
                 }
             }
-            if (xtGraphics.fase == -9) { //start car select
-                if (xtGraphics.loadedt) {
-                    xtGraphics.mainbg();
+            if (xt.fase == -9) { //start car select
+                if (xt.loadedt) {
+                    xt.mainbg();
                     this.rd.setColor(Color.BLACK);
                     this.rd.fillRect(0, 0, 800, 450);
                     this.repaint();
-                    xtGraphics.strack.unload();
-                    xtGraphics.strack = null;
+                    xt.strack.unload();
+                    xt.strack = null;
                     xtGraphics.flexpix = null;
                     xtGraphics.fleximg = null;
                     System.gc();
-                    xtGraphics.loadedt = false;
+                    xt.loadedt = false;
                 }
                 if (n8 < 2) {
-                    xtGraphics.mainbg();
+                    xt.mainbg();
                     this.rd.setColor(Color.BLACK);
                     this.rd.fillRect(0, 0, 800, 450);
                     ++n8;
                 }
                 else {
-                    this.checkmemory(xtGraphics);
-                    xtGraphics.inishcarselect(array);
+                    this.checkmemory(xt);
+                    xt.inishcarselect(totalContOModels);
                     n8 = 0;
-                    xtGraphics.fase = 7;
+                    xt.fase = 7;
                     this.mvect = 50;
                     this.mouses = 0;
                 }
             }
-            if (xtGraphics.fase == 8) {
-                xtGraphics.credits(this.u[0], this.xm, this.ym, this.mouses);
-                xtGraphics.ctachm(this.xm, this.ym, this.mouses, this.u[0]);
-                if (xtGraphics.flipo <= 100) {
+            if (xt.fase == 8) {
+                xt.credits(this.u[0], this.xm, this.ym, this.mouses);
+                xt.ctachm(this.xm, this.ym, this.mouses, this.u[0]);
+                if (xt.flipo <= 100) {
                     this.catchlink();
                 }
                 if (this.mouses == 2) {
@@ -212,11 +210,19 @@ public class GameSparker extends Applet implements Runnable
                     this.mouses = 2;
                 }
             }
-            if (xtGraphics.fase == 10) { //main menu
+            if (xt.fase == 10) { //main menu
+            	
                 this.mvect = 80;
-                medium.around(array2[0], false);
-                xtGraphics.maini(this.u[0], array);
-                xtGraphics.ctachm(this.xm, this.ym, this.mouses, this.u[0]);
+                Medium.x = 0;
+                Medium.y = 0;
+                Medium.z = 0;
+                medium.trk = false;
+                medium.crs = false;
+                Medium.focus_point = 400;
+                Medium.scrnX = 200;
+                Medium.scrnY = 300;
+                xt.maini(this.u[0], totalContOModels);
+                xt.ctachm(this.xm, this.ym, this.mouses, this.u[0]);
                 if (this.mouses == 2) {
                     this.mouses = 0;
                 }
@@ -224,21 +230,26 @@ public class GameSparker extends Applet implements Runnable
                     this.mouses = 2;
                 }
             }
-            if (xtGraphics.fase == 102) {
+            if (xt.fase == 1000) {
+            	checkPoints.stage = -1;
+            	this.loadstage(totalContOStorage, totalContOModels, medium, trackers, checkPoints, xt, array3, record);
+            	xt.fase = 10;
+            }
+            if (xt.fase == 102) {
                 this.mvect = 100;
-                if (xtGraphics.loadedt) {
+                if (xt.loadedt) {
                     this.rd.setColor(Color.BLACK);
                     this.rd.fillRect(0, 0, 800, 450);
                     this.repaint();
-                    this.checkmemory(xtGraphics);
-                    xtGraphics.strack.unload();
-                    xtGraphics.strack = null;
+                    this.checkmemory(xt);
+                    xt.strack.unload();
+                    xt.strack = null;
                     xtGraphics.flexpix = null;
                     xtGraphics.fleximg = null;
                     System.gc();
-                    xtGraphics.loadedt = false;
+                    xt.loadedt = false;
                 }
-                xtGraphics.ctachm(this.xm, this.ym, this.mouses, this.u[0]);
+                xt.ctachm(this.xm, this.ym, this.mouses, this.u[0]);
                 if (this.mouses == 2) {
                     this.mouses = 0;
                 }
@@ -246,9 +257,9 @@ public class GameSparker extends Applet implements Runnable
                     this.mouses = 2;
                 }
             }
-            if (xtGraphics.fase == 11) {
-                xtGraphics.inst(this.u[0]);
-                xtGraphics.ctachm(this.xm, this.ym, this.mouses, this.u[0]);
+            if (xt.fase == 11) {
+                xt.inst(this.u[0]);
+                xt.ctachm(this.xm, this.ym, this.mouses, this.u[0]);
                 if (this.mouses == 2) {
                     this.mouses = 0;
                 }
@@ -256,10 +267,10 @@ public class GameSparker extends Applet implements Runnable
                     this.mouses = 2;
                 }
             }
-            if (xtGraphics.fase == -5) {
+            if (xt.fase == -5) {
                 this.mvect = 100;
-                xtGraphics.finish(checkPoints, array, this.u[0], this.xm, this.ym, this.moused);
-                xtGraphics.ctachm(this.xm, this.ym, this.mouses, this.u[0]);
+                xt.finish(checkPoints, totalContOModels, this.u[0], this.xm, this.ym, this.moused);
+                xt.ctachm(this.xm, this.ym, this.mouses, this.u[0]);
                 if (this.mouses == 2) {
                     this.mouses = 0;
                 }
@@ -267,9 +278,9 @@ public class GameSparker extends Applet implements Runnable
                     this.mouses = 2;
                 }
             }
-            if (xtGraphics.fase == 7) { //car select
-                xtGraphics.carselect(this.u[0], array, array3[0], this.xm, this.ym, this.moused);
-                xtGraphics.ctachm(this.xm, this.ym, this.mouses, this.u[0]);
+            if (xt.fase == 7) { //car select
+                xt.carselect(this.u[0], totalContOModels, array3[0], this.xm, this.ym, this.moused);
+                xt.ctachm(this.xm, this.ym, this.mouses, this.u[0]);
                 if (this.mouses == 2) {
                     this.mouses = 0;
                 }
@@ -277,9 +288,9 @@ public class GameSparker extends Applet implements Runnable
                     this.mouses = 2;
                 }
             }
-            if (xtGraphics.fase == 6) {
-                xtGraphics.musicomp(checkPoints.stage, this.u[0]);
-                xtGraphics.ctachm(this.xm, this.ym, this.mouses, this.u[0]);
+            if (xt.fase == 6) {
+                xt.musicomp(checkPoints.stage, this.u[0]);
+                xt.ctachm(this.xm, this.ym, this.mouses, this.u[0]);
                 if (this.mouses == 2) {
                     this.mouses = 0;
                 }
@@ -287,13 +298,13 @@ public class GameSparker extends Applet implements Runnable
                     this.mouses = 2;
                 }
             }
-            if (xtGraphics.fase == 5) {
+            if (xt.fase == 5) {
                 this.mvect = 100;
-                xtGraphics.loadmusic(checkPoints.stage, checkPoints.trackname, checkPoints.trackvol);
+                xt.loadmusic(checkPoints.stage, checkPoints.trackname, checkPoints.trackvol);
             }
-            if (xtGraphics.fase == 4) {
-                xtGraphics.cantgo(this.u[0]);
-                xtGraphics.ctachm(this.xm, this.ym, this.mouses, this.u[0]);
+            if (xt.fase == 4) {
+                xt.cantgo(this.u[0]);
+                xt.ctachm(this.xm, this.ym, this.mouses, this.u[0]);
                 if (this.mouses == 2) {
                     this.mouses = 0;
                 }
@@ -301,23 +312,23 @@ public class GameSparker extends Applet implements Runnable
                     this.mouses = 2;
                 }
             }
-            if (xtGraphics.fase == 3) {
+            if (xt.fase == 3) {
                 this.rd.setColor(Color.BLACK);
                 this.rd.fillRect(0, 0, 800, 450);
                 this.repaint();
-                xtGraphics.inishstageselect(checkPoints);
+                xt.inishstageselect(checkPoints);
             }
-            if (xtGraphics.fase == 2) {
+            if (xt.fase == 2) {
                 this.mvect = 100;
-                xtGraphics.loadingstage(checkPoints.stage);
+                xt.loadingstage(checkPoints.stage);
                 checkPoints.nfix = 0;
                 checkPoints.notb = false;
-                this.loadstage(array2, array, medium, trackers, checkPoints, xtGraphics, array3, record);
+                this.loadstage(totalContOStorage, totalContOModels, medium, trackers, checkPoints, xt, array3, record);
                 this.u[0].falseo(0);
                 this.mvect = 20;
             }
-            if (xtGraphics.fase == 1) { //stage select
-            	xtGraphics.trackbg(true);
+            if (xt.fase == 1) { //stage select
+            	xt.trackbg(true);
                 if (checkPoints.stage != -3) {
                     medium.aroundtrack(checkPoints, 400);
                     if (medium.hit == 5000 && this.mvect < 40) {
@@ -325,13 +336,13 @@ public class GameSparker extends Applet implements Runnable
                     }
                     int n12 = 0;
                     final int[] array4 = new int[this.notb];
-                    for (int j = xtGraphics.nplayers; j < this.notb; ++j) {
-                        if (array2[j].dist != 0) {
+                    for (int j = xt.nplayers; j < this.notb; ++j) {
+                        if (totalContOStorage[j].dist != 0) {
                             array4[n12] = j;
                             ++n12;
                         }
                         else {
-                            array2[j].d(this.rd);
+                            totalContOStorage[j].d(this.rd);
                         }
                     }
                     final int[] array5 = new int[n12];
@@ -340,8 +351,8 @@ public class GameSparker extends Applet implements Runnable
                     }
                     for (int l = 0; l < n12; ++l) {
                         for (int n13 = l + 1; n13 < n12; ++n13) {
-                            if (array2[array4[l]].dist != array2[array4[n13]].dist) {
-                                if (array2[array4[l]].dist < array2[array4[n13]].dist) {
+                            if (totalContOStorage[array4[l]].dist != totalContOStorage[array4[n13]].dist) {
+                                if (totalContOStorage[array4[l]].dist < totalContOStorage[array4[n13]].dist) {
                                     final int[] array6 = array5;
                                     final int n14 = l;
                                     ++array6[n14];
@@ -367,30 +378,30 @@ public class GameSparker extends Applet implements Runnable
                     for (int n18 = 0; n18 < n12; ++n18) {
                         for (int n19 = 0; n19 < n12; ++n19) {
                             if (array5[n19] == n18) {
-                                array2[array4[n19]].d(this.rd);
+                                totalContOStorage[array4[n19]].d(this.rd);
                             }
                         }
                     }
                 }
-                    xtGraphics.ctachm(this.xm, this.ym, this.mouses, this.u[0]);
+                    xt.ctachm(this.xm, this.ym, this.mouses, this.u[0]);
                 if (this.mouses == 2) {
                     this.mouses = 0;
                 }
                 if (this.mouses == 1) {
                     this.mouses = 2;
                 }
-                xtGraphics.stageselect(checkPoints, this.u[0], this.xm, this.ym, this.moused);
+                xt.stageselect(checkPoints, this.u[0], this.xm, this.ym, this.moused);
             }
-            if (xtGraphics.fase == 0) { // ingame
-                for (int n33 = 0; n33 < xtGraphics.nplayers; ++n33) {
+            if (xt.fase == 0) { // ingame
+                for (int n33 = 0; n33 < xt.nplayers; ++n33) {
                     if (array3[n33].newcar) {
-                        final float xz = array2[n33].xz;
-                        final float xy = array2[n33].xy;
-                        final float zy = array2[n33].zy;
-                        array2[n33] = new ContO(array[array3[n33].cn], array2[n33].x, array2[n33].y, array2[n33].z, 0);
-                        array2[n33].xz = xz;
-                        array2[n33].xy = xy;
-                        array2[n33].zy = zy;
+                        final float xz = totalContOStorage[n33].xz;
+                        final float xy = totalContOStorage[n33].xy;
+                        final float zy = totalContOStorage[n33].zy;
+                        totalContOStorage[n33] = new ContO(totalContOModels[array3[n33].cn], totalContOStorage[n33].x, totalContOStorage[n33].y, totalContOStorage[n33].z, 0);
+                        totalContOStorage[n33].xz = xz;
+                        totalContOStorage[n33].xy = xy;
+                        totalContOStorage[n33].zy = zy;
                         array3[n33].newcar = false;
                     }
                 }
@@ -398,12 +409,12 @@ public class GameSparker extends Applet implements Runnable
                 int n34 = 0;
                 final int[] array16 = new int[this.nob];
                 for (int n35 = 0; n35 < this.nob; ++n35) {
-                    if (array2[n35].dist != 0) {
+                    if (totalContOStorage[n35].dist != 0) {
                         array16[n34] = n35;
                         ++n34;
                     }
                     else {
-                        array2[n35].d(this.rd);
+                        totalContOStorage[n35].d(this.rd);
                     }
                 }
                 final int[] array17 = new int[n34];
@@ -413,7 +424,7 @@ public class GameSparker extends Applet implements Runnable
                 }
                 for (int n37 = 0; n37 < n34; ++n37) {
                     for (int n38 = n37 + 1; n38 < n34; ++n38) {
-                        if (array2[array16[n37]].dist < array2[array16[n38]].dist) {
+                        if (totalContOStorage[array16[n37]].dist < totalContOStorage[array16[n38]].dist) {
                             final int[] array19 = array17;
                             final int n39 = n37;
                             ++array19[n39];
@@ -427,43 +438,44 @@ public class GameSparker extends Applet implements Runnable
                     array18[array17[n37]] = n37;
                 }
                 for (int n41 = 0; n41 < n34; ++n41) {
-                    array2[array16[array18[n41]]].d(this.rd);
+                    totalContOStorage[array16[array18[n41]]].d(this.rd);
                 }
-                if (xtGraphics.starcnt == 0) {
-                    for (int n42 = 0; n42 < xtGraphics.nplayers; ++n42) {
-                        for (int n43 = 0; n43 < xtGraphics.nplayers; ++n43) {
+                if (xt.starcnt == 0) {
+                	
+                    for (int n44 = 0; n44 < xt.nplayers; ++n44) {
+                        array3[n44].drive(this.u[n44], totalContOStorage[n44], trackers, checkPoints);
+                    }
+                	for (int n46 = 1; n46 < xt.nplayers; ++n46) {
+                        this.u[n46].preform(array3[n46], totalContOStorage[n46], checkPoints, trackers);
+                    }
+                    checkPoints.checkstat(array3, totalContOStorage, record, xt.nplayers, xt.im);
+                    for (int n42 = 0; n42 < xt.nplayers; ++n42) {
+                        for (int n43 = 0; n43 < xt.nplayers; ++n43) {
                             if (n43 != n42) {
-                                array3[n42].colide(array2[n42], array3[n43], array2[n43]);
+                                array3[n42].colide(totalContOStorage[n42], array3[n43], totalContOStorage[n43]);
                             }
                         }
                     }
-                    for (int n44 = 0; n44 < xtGraphics.nplayers; ++n44) {
-                        array3[n44].drive(this.u[n44], array2[n44], trackers, checkPoints);
-                    }
-                    for (int n45 = 0; n45 < xtGraphics.nplayers; ++n45) {
-                        record.rec(array2[n45], n45, array3[n45].squash, array3[n45].lastcolido, array3[n45].cntdest, 0);
-                    }
-                    checkPoints.checkstat(array3, array2, record, xtGraphics.nplayers, xtGraphics.im);
-                    for (int n46 = 1; n46 < xtGraphics.nplayers; ++n46) {
-                        this.u[n46].preform(array3[n46], array2[n46], checkPoints, trackers);
+                    for (int n45 = 0; n45 < xt.nplayers; ++n45) {
+                        record.rec(totalContOStorage[n45], n45, array3[n45].squash, array3[n45].lastcolido, array3[n45].cntdest, 0);
                     }
                 }
                 else {
-                    if (xtGraphics.starcnt == 130) {
+                    if (xt.starcnt == 130) {
                         medium.adv = 1900;
                         Medium.zy = 40;
                         medium.vxz = 70;
                         this.rd.setColor(Color.WHITE);
                         this.rd.fillRect(0, 0, 800, 450);
                     }
-                    if (xtGraphics.starcnt != 0) {
-                        final xtGraphics xtGraphics2 = xtGraphics;
+                    if (xt.starcnt != 0) {
+                        final xtGraphics xtGraphics2 = xt;
                         --xtGraphics2.starcnt;
                     }
                 }
-                if (xtGraphics.starcnt < 38) {
+                if (xt.starcnt < 38) {
                     if (this.view >= 0 && this.view <= 2) {
-                        medium.follow(array2[0], array3[0].cxz, this.u[0].lookback, this.view);
+                        medium.follow(totalContOStorage[0], array3[0].cxz, this.u[0].lookback, this.view);
                         if (array3[0].outshakedam > 0) {
                             this.shaka = array3[0].outshakedam / 20;
                             if (this.shaka > 25) {
@@ -477,57 +489,57 @@ public class GameSparker extends Applet implements Runnable
                         this.lmxz = Medium.xz;
                     }
                     if (this.view == 3) {
-                        medium.around(array2[0], false);
+                        medium.around(totalContOStorage[0], false);
                         this.mvect = 80;
                     }
                     if (this.view == 4) {
-                        medium.watch(array2[0], array3[0].mxz);
+                        medium.watch(totalContOStorage[0], array3[0].mxz);
                         this.mvect = 65 + Math.abs(this.lmxz - Medium.xz) / 5 * 100;
                         if (this.mvect > 90) {
                             this.mvect = 90;
                         }
                         this.lmxz = Medium.xz;
                     }
-                    xtGraphics.stat(array3[0], array2[0], checkPoints, this.u[0], false);
+                    xt.stat(array3[0], totalContOStorage[0], checkPoints, this.u[0], false);
                 }
                 else {
-                    medium.around(array2[0], true);
+                    medium.around(totalContOStorage[0], true);
                     this.mvect = 80;
                     if (this.u[0].enter || this.u[0].handb) {
-                        xtGraphics.starcnt = 38;
+                        xt.starcnt = 38;
                         this.u[0].enter = false;
                         this.u[0].handb = false;
                     }
-                    if (xtGraphics.starcnt == 38) {
+                    if (xt.starcnt == 38) {
                         this.mouses = 0;
                         medium.vert = false;
                         medium.adv = 900;
                         medium.vxz = 180;
-                        checkPoints.checkstat(array3, array2, record, xtGraphics.nplayers, xtGraphics.im);
-                        medium.follow(array2[0], array3[0].cxz, 0, view);
-                        xtGraphics.stat(array3[0], array2[0], checkPoints, this.u[0], true);
+                        checkPoints.checkstat(array3, totalContOStorage, record, xt.nplayers, xt.im);
+                        medium.follow(totalContOStorage[0], array3[0].cxz, 0, view);
+                        xt.stat(array3[0], totalContOStorage[0], checkPoints, this.u[0], true);
                         this.rd.setColor(Color.WHITE);
                         this.rd.fillRect(0, 0, 800, 450);
                     }
                 }
             }
-            if (xtGraphics.fase == -1) {
+            if (xt.fase == -1) {
                 if (n7 == 0) {
-                    for (int n67 = 0; n67 < xtGraphics.nplayers; ++n67) {
-                        record.ocar[n67] = new ContO(array2[n67], 0, 0, 0, 0);
-                        array2[n67] = new ContO(record.car[0][n67], 0, 0, 0, 0);
+                    for (int n67 = 0; n67 < xt.nplayers; ++n67) {
+                        record.ocar[n67] = new ContO(totalContOStorage[n67], 0, 0, 0, 0);
+                        totalContOStorage[n67] = new ContO(record.car[0][n67], 0, 0, 0, 0);
                     }
                 }
                 medium.d(this.rd);
                 int n68 = 0;
                 final int[] array26 = new int[this.nob];
                 for (int n69 = 0; n69 < this.nob; ++n69) {
-                    if (array2[n69].dist != 0) {
+                    if (totalContOStorage[n69].dist != 0) {
                         array26[n68] = n69;
                         ++n68;
                     }
                     else {
-                        array2[n69].d(this.rd);
+                        totalContOStorage[n69].d(this.rd);
                     }
                 }
                 final int[] array27 = new int[n68];
@@ -536,8 +548,8 @@ public class GameSparker extends Applet implements Runnable
                 }
                 for (int n71 = 0; n71 < n68; ++n71) {
                     for (int n72 = n71 + 1; n72 < n68; ++n72) {
-                        if (array2[array26[n71]].dist != array2[array26[n72]].dist) {
-                            if (array2[array26[n71]].dist < array2[array26[n72]].dist) {
+                        if (totalContOStorage[array26[n71]].dist != totalContOStorage[array26[n72]].dist) {
+                            if (totalContOStorage[array26[n71]].dist < totalContOStorage[array26[n72]].dist) {
                                 final int[] array28 = array27;
                                 final int n73 = n71;
                                 ++array28[n73];
@@ -563,7 +575,7 @@ public class GameSparker extends Applet implements Runnable
                 for (int n77 = 0; n77 < n68; ++n77) {
                     for (int n78 = 0; n78 < n68; ++n78) {
                         if (array27[n78] == n77) {
-                            array2[array26[n78]].d(this.rd);
+                            totalContOStorage[array26[n78]].d(this.rd);
                         }
                     }
                 }
@@ -573,36 +585,36 @@ public class GameSparker extends Applet implements Runnable
                     this.u[0].handb = false;
                     this.mouses = 0;
                 }
-                for (int n79 = 0; n79 < xtGraphics.nplayers; ++n79) {
+                for (int n79 = 0; n79 < xt.nplayers; ++n79) {
                     if (record.fix[n79] == n7) {
-                        if (array2[n79].dist == 0) {
-                            array2[n79].fcnt = 8;
+                        if (totalContOStorage[n79].dist == 0) {
+                            totalContOStorage[n79].fcnt = 8;
                         }
                         else {
-                            array2[n79].fix = true;
+                            totalContOStorage[n79].fix = true;
                         }
                     }
-                    if (array2[n79].fcnt == 7 || array2[n79].fcnt == 8) {
-                        array2[n79] = new ContO(array[array3[n79].cn], 0, 0, 0, 0);
+                    if (totalContOStorage[n79].fcnt == 7 || totalContOStorage[n79].fcnt == 8) {
+                        totalContOStorage[n79] = new ContO(totalContOModels[array3[n79].cn], 0, 0, 0, 0);
                         record.cntdest[n79] = 0;
                     }
                     if (n7 == 299) {
-                        array2[n79] = new ContO(record.ocar[n79], 0, 0, 0, 0);
+                        totalContOStorage[n79] = new ContO(record.ocar[n79], 0, 0, 0, 0);
                     }
-                    record.play(array2[n79], array3[n79], n79, n7);
+                    record.play(totalContOStorage[n79], array3[n79], n79, n7);
                 }
                 if (++n7 == 300) {
                     n7 = 0;
-                    xtGraphics.fase = -6;
+                    xt.fase = -6;
                 }
                 else {
-                    xtGraphics.replyn();
+                    xt.replyn();
                 }
-                medium.around(array2[0], false);
+                medium.around(totalContOStorage[0], false);
             }
-            if (xtGraphics.fase == -2) {
+            if (xt.fase == -2) {
                 this.u[0].falseo(3);
-                if (record.hcaught && record.wasted == 0 && record.whenwasted != 229 && (checkPoints.stage == 1 || checkPoints.stage == 2) && xtGraphics.looped != 0) {
+                if (record.hcaught && record.wasted == 0 && record.whenwasted != 229 && (checkPoints.stage == 1 || checkPoints.stage == 2) && xt.looped != 0) {
                     record.hcaught = false;
                 }
                 if (record.hcaught) {
@@ -620,16 +632,16 @@ public class GameSparker extends Applet implements Runnable
                     medium.adv = (int)(900.0f * medium.random());
                     medium.vxz = (int)(360.0f * medium.random());
                     n7 = 0;
-                    xtGraphics.fase = -3;
+                    xt.fase = -3;
                     n8 = 0;
                     n9 = 0;
                 }
                 else {
                     n7 = -2;
-                    xtGraphics.fase = -4;
+                    xt.fase = -4;
                 }
             }
-            if (xtGraphics.fase == -3) {
+            if (xt.fase == -3) {
                 if (n7 == 0) {
                     if (record.wasted == 0) {
                         if (record.whenwasted == 229) {
@@ -651,20 +663,20 @@ public class GameSparker extends Applet implements Runnable
                         final Medium medium3 = medium;
                         medium3.vxz += 90;
                     }
-                    for (int n80 = 0; n80 < xtGraphics.nplayers; ++n80) {
-                        array2[n80] = new ContO(record.starcar[n80], 0, 0, 0, 0);
+                    for (int n80 = 0; n80 < xt.nplayers; ++n80) {
+                        totalContOStorage[n80] = new ContO(record.starcar[n80], 0, 0, 0, 0);
                     }
                 }
                 medium.d(this.rd);
                 int n81 = 0;
                 final int[] array32 = new int[200];
                 for (int n82 = 0; n82 < this.nob; ++n82) {
-                    if (array2[n82].dist != 0) {
+                    if (totalContOStorage[n82].dist != 0) {
                         array32[n81] = n82;
                         ++n81;
                     }
                     else {
-                        array2[n82].d(this.rd);
+                        totalContOStorage[n82].d(this.rd);
                     }
                 }
                 final int[] array33 = new int[n81];
@@ -673,8 +685,8 @@ public class GameSparker extends Applet implements Runnable
                 }
                 for (int n84 = 0; n84 < n81; ++n84) {
                     for (int n85 = n84 + 1; n85 < n81; ++n85) {
-                        if (array2[array32[n84]].dist != array2[array32[n85]].dist) {
-                            if (array2[array32[n84]].dist < array2[array32[n85]].dist) {
+                        if (totalContOStorage[array32[n84]].dist != totalContOStorage[array32[n85]].dist) {
+                            if (totalContOStorage[array32[n84]].dist < totalContOStorage[array32[n85]].dist) {
                                 final int[] array34 = array33;
                                 final int n86 = n84;
                                 ++array34[n86];
@@ -700,54 +712,54 @@ public class GameSparker extends Applet implements Runnable
                 for (int n90 = 0; n90 < n81; ++n90) {
                     for (int n91 = 0; n91 < n81; ++n91) {
                         if (array33[n91] == n90) {
-                            array2[array32[n91]].d(this.rd);
+                            totalContOStorage[array32[n91]].d(this.rd);
                         }
                     }
                 }
-                for (int n92 = 0; n92 < xtGraphics.nplayers; ++n92) {
+                for (int n92 = 0; n92 < xt.nplayers; ++n92) {
                     if (record.hfix[n92] == n7) {
-                        if (array2[n92].dist == 0) {
-                            array2[n92].fcnt = 8;
+                        if (totalContOStorage[n92].dist == 0) {
+                            totalContOStorage[n92].fcnt = 8;
                         }
                         else {
-                            array2[n92].fix = true;
+                            totalContOStorage[n92].fix = true;
                         }
                     }
-                    if (array2[n92].fcnt == 7 || array2[n92].fcnt == 8) {
-                        array2[n92] = new ContO(array[array3[n92].cn], 0, 0, 0, 0);
+                    if (totalContOStorage[n92].fcnt == 7 || totalContOStorage[n92].fcnt == 8) {
+                        totalContOStorage[n92] = new ContO(totalContOModels[array3[n92].cn], 0, 0, 0, 0);
                         record.cntdest[n92] = 0;
                     }
-                    record.playh(array2[n92], array3[n92], n92, n7, xtGraphics.im);
+                    record.playh(totalContOStorage[n92], array3[n92], n92, n7, xt.im);
                 }
                 if (n9 == 2 && n7 == 299) {
                     this.u[0].enter = true;
                 }
                 if (this.u[0].enter || this.u[0].handb) {
-                    xtGraphics.fase = -4;
+                    xt.fase = -4;
                     this.u[0].enter = false;
                     this.u[0].handb = false;
                     n7 = -7;
                 }
                 else {
-                    xtGraphics.levelhigh(record.wasted, record.whenwasted, record.closefinish, n7, checkPoints.stage);
+                    xt.levelhigh(record.wasted, record.whenwasted, record.closefinish, n7, checkPoints.stage);
                     if (n7 == 0 || n7 == 1 || n7 == 2) {
                         this.rd.setColor(Color.BLACK);
                         this.rd.fillRect(0, 0, 800, 450);
                     }
-                    if (record.wasted != xtGraphics.im) {
+                    if (record.wasted != xt.im) {
                         if (record.closefinish == 0) {
                             if (n8 == 9 || n8 == 11) {
                                 this.rd.setColor(Color.WHITE);
                                 this.rd.fillRect(0, 0, 800, 450);
                             }
                             if (n8 == 0) {
-                                medium.around(array2[xtGraphics.im], false);
+                                medium.around(totalContOStorage[xt.im], false);
                             }
                             if (n8 > 0 && n8 < 20) {
-                                medium.transaround(array2[xtGraphics.im], array2[record.wasted], n8);
+                                medium.transaround(totalContOStorage[xt.im], totalContOStorage[record.wasted], n8);
                             }
                             if (n8 == 20) {
-                                medium.around(array2[record.wasted], false);
+                                medium.around(totalContOStorage[record.wasted], false);
                             }
                             if (n7 > record.whenwasted && n8 != 20) {
                                 ++n8;
@@ -760,25 +772,25 @@ public class GameSparker extends Applet implements Runnable
                         }
                         else if (record.closefinish == 1) {
                             if (n8 == 0) {
-                                medium.around(array2[xtGraphics.im], false);
+                                medium.around(totalContOStorage[xt.im], false);
                             }
                             if (n8 > 0 && n8 < 20) {
-                                medium.transaround(array2[xtGraphics.im], array2[record.wasted], n8);
+                                medium.transaround(totalContOStorage[xt.im], totalContOStorage[record.wasted], n8);
                             }
                             if (n8 == 20) {
-                                medium.around(array2[record.wasted], false);
+                                medium.around(totalContOStorage[record.wasted], false);
                             }
                             if (n8 > 20 && n8 < 40) {
-                                medium.transaround(array2[record.wasted], array2[xtGraphics.im], n8 - 20);
+                                medium.transaround(totalContOStorage[record.wasted], totalContOStorage[xt.im], n8 - 20);
                             }
                             if (n8 == 40) {
-                                medium.around(array2[xtGraphics.im], false);
+                                medium.around(totalContOStorage[xt.im], false);
                             }
                             if (n8 > 40 && n8 < 60) {
-                                medium.transaround(array2[xtGraphics.im], array2[record.wasted], n8 - 40);
+                                medium.transaround(totalContOStorage[xt.im], totalContOStorage[record.wasted], n8 - 40);
                             }
                             if (n8 == 60) {
-                                medium.around(array2[record.wasted], false);
+                                medium.around(totalContOStorage[record.wasted], false);
                             }
                             if (n7 > 160 && n8 < 20) {
                                 ++n8;
@@ -797,31 +809,31 @@ public class GameSparker extends Applet implements Runnable
                         }
                         else {
                             if (n8 == 0) {
-                                medium.around(array2[xtGraphics.im], false);
+                                medium.around(totalContOStorage[xt.im], false);
                             }
                             if (n8 > 0 && n8 < 20) {
-                                medium.transaround(array2[xtGraphics.im], array2[record.wasted], n8);
+                                medium.transaround(totalContOStorage[xt.im], totalContOStorage[record.wasted], n8);
                             }
                             if (n8 == 20) {
-                                medium.around(array2[record.wasted], false);
+                                medium.around(totalContOStorage[record.wasted], false);
                             }
                             if (n8 > 20 && n8 < 40) {
-                                medium.transaround(array2[record.wasted], array2[xtGraphics.im], n8 - 20);
+                                medium.transaround(totalContOStorage[record.wasted], totalContOStorage[xt.im], n8 - 20);
                             }
                             if (n8 == 40) {
-                                medium.around(array2[xtGraphics.im], false);
+                                medium.around(totalContOStorage[xt.im], false);
                             }
                             if (n8 > 40 && n8 < 60) {
-                                medium.transaround(array2[xtGraphics.im], array2[record.wasted], n8 - 40);
+                                medium.transaround(totalContOStorage[xt.im], totalContOStorage[record.wasted], n8 - 40);
                             }
                             if (n8 == 60) {
-                                medium.around(array2[record.wasted], false);
+                                medium.around(totalContOStorage[record.wasted], false);
                             }
                             if (n8 > 60 && n8 < 80) {
-                                medium.transaround(array2[record.wasted], array2[xtGraphics.im], n8 - 60);
+                                medium.transaround(totalContOStorage[record.wasted], totalContOStorage[xt.im], n8 - 60);
                             }
                             if (n8 == 80) {
-                                medium.around(array2[xtGraphics.im], false);
+                                medium.around(totalContOStorage[xt.im], false);
                             }
                             if (n7 > 90 && n8 < 20) {
                                 ++n8;
@@ -864,7 +876,7 @@ public class GameSparker extends Applet implements Runnable
                         if (n7 > record.whenwasted && n8 != n10) {
                             ++n8;
                         }
-                        medium.around(array2[xtGraphics.im], false);
+                        medium.around(totalContOStorage[xt.im], false);
                         if ((n8 == 0 || n8 == n10) && ++n7 == 300) {
                             n7 = 0;
                             n8 = 0;
@@ -873,46 +885,38 @@ public class GameSparker extends Applet implements Runnable
                     }
                 }
             }
-            if (xtGraphics.fase == -4) {
+            if (xt.fase == -4) {
                 if (n7 == 0) {
-                    xtGraphics.sendwin(checkPoints);
-                    if (xtGraphics.winner && checkPoints.stage != 32 && checkPoints.stage == xtGraphics.stagbeat) {
-                    	xtGraphics.stagbeat++;
-                        this.savedata(xtGraphics.sc[0], carDefine.names[xtGraphics.sc[0]], xtGraphics.stagbeat);
-                    	xtGraphics.stagbeat--;
+                    xt.sendwin(checkPoints);
+                    if (xt.winner && checkPoints.stage != 32 && checkPoints.stage == xt.stagbeat) {
+                    	xt.stagbeat++;
+                        this.savedata(xt.sc[0], carDefine.names[xt.sc[0]], xt.stagbeat);
+                    	xt.stagbeat--;
                     }
                 }
                 if (n7 <= 0) {
-                    this.rd.drawImage(xtGraphics.mdness, 289, 30, null);
-                    this.rd.drawImage(xtGraphics.dude[0], 135, 10, null);
+                    this.rd.drawImage(xt.madness, 289, 30, null);
+                    this.rd.drawImage(xt.dude[0], 135, 10, null);
                 }
                 if (n7 >= 0) {
-                    xtGraphics.fleximage(this.offImage, n7, checkPoints.stage);
+                    if (xt.winner)
+                    	xt.fleximage(this.offImage, n7);
+                    else
+                    	xt.fleximage2(this.offImage, n7);
                 }
                 if (++n7 == 7) {
-                    xtGraphics.fase = -5;
+                    xt.fase = -5;
                 }
             }
-            if (xtGraphics.fase == -6) {
+            if (xt.fase == -6) {
                 this.repaint();
-                //xtGraphics.pauseimage(this.offImage);
-                n7 = 0;
-                xtGraphics.fase = -7;
+                xt.pauseimage(this.offImage);
+                xt.fase = -7;
                 this.mouses = 0;
             }
-            if (xtGraphics.fase == -7) {
-                
-                if (n7 < 8) {
-                    xtGraphics.fleximage(this.offImage, n7, 32);
-                	n7++;
-                };
-                xtGraphics.pausedgame(checkPoints.stage, this.u[0], record);
-                /*
-                if (n7 != 0) {
-                    n7 = 0;
-                }
-                */
-                xtGraphics.ctachm(this.xm, this.ym, this.mouses, this.u[0]);
+            if (xt.fase == -7) {
+                xt.pausedgame(checkPoints.stage, this.u[0], record);
+                xt.ctachm(this.xm, this.ym, this.mouses, this.u[0]);
                 if (this.mouses == 2) {
                     this.mouses = 0;
                 }
@@ -920,21 +924,21 @@ public class GameSparker extends Applet implements Runnable
                     this.mouses = 2;
                 }
             }
-            if (xtGraphics.fase == -8) {
-                xtGraphics.cantreply();
+            if (xt.fase == -8) {
+                xt.cantreply();
                 if (++n7 == 150 || this.u[0].enter || this.u[0].handb || this.mouses == 1) {
-                    xtGraphics.fase = -7;
+                    xt.fase = -7;
                     this.mouses = 0;
                     this.u[0].enter = false;
                     this.u[0].handb = false;
                 }
             }
             if (this.lostfcs) {
-            	if (xtGraphics.fase == 0) {
+            	if (xt.fase == 0) {
                     this.u[0].enter = true;
                 }
                 else {
-                    xtGraphics.nofocus();
+                    xt.nofocus();
                 }
                 if (this.mouses == 1 || this.mouses == 2) {
                     this.lostfcs = false;
@@ -942,25 +946,25 @@ public class GameSparker extends Applet implements Runnable
             }
             try {
                 rd.setColor(medium.lightson ? Color.WHITE : Color.BLACK);
-            	rd.drawString("Fase " + xtGraphics.fase, 200, 225);
-            	rd.drawString("FlipO " + xtGraphics.flipo, 200, 240);
-            	rd.drawString("Old Fase " + xtGraphics.oldfase, 200, 270);
+            	rd.drawString("Fase " + xt.fase, 200, 225);
+            	rd.drawString("FlipO " + xt.flipo, 200, 240);
+            	rd.drawString("Old Fase " + xt.oldfase, 200, 270);
             	rd.drawString("Frame Time " + actat, 200, 300);
             } catch (Exception e) {}
             
             this.repaint();
-                xtGraphics.playsounds(array3[xtGraphics.im], this.u[0], checkPoints.stage);
+                xt.playsounds(array3[xt.im], this.u[0], checkPoints.stage);
             final long endTime = new Date().getTime();
-            boolean isGaming = (xtGraphics.fase == 0 || xtGraphics.fase == -1 || xtGraphics.fase == -3);
+            boolean isGaming = (xt.fase == 0 || xt.fase == -1 || xt.fase == -3);
             if (isGaming && !startFrame) {
             	startFrame = !startFrame;
-            	actat = 460;
+            	actat = 350;
             } else if (!isGaming && startFrame) {
             	startFrame = !startFrame;
             	actat = 350;
             }
             	if (nfr == 10) {
-            		if (endTime - lastTime < (isGaming ? 530 : 400)) {
+            		if (endTime - lastTime < (isGaming ? 400 : 400)) {
             			actat++;
             		}
             		else {
@@ -969,7 +973,7 @@ public class GameSparker extends Applet implements Runnable
             				actat = 5;
             			}
             		}
-            		if (xtGraphics.starcnt == 0 && isGaming) medium.adjstfade(actat);
+            		if (xt.starcnt == 0 && isGaming) medium.adjstfade(actat);
             		lastTime = startTime;
             		nfr = 0;
             	}
@@ -1344,8 +1348,8 @@ public class GameSparker extends Applet implements Runnable
                     trackers.rady[trackers.nt] = 7100;
                     trackers.x[trackers.nt] = n2 + 500;
                     trackers.radx[trackers.nt] = 600;
-                    trackers.z[trackers.nt] = getint9 * 4800 / 2 + getint10 - 2400;
-                    trackers.radz[trackers.nt] = getint9 * 4800 / 2;
+                    trackers.z[trackers.nt] = getint9 * 4800* .5F + getint10 - 2400;
+                    trackers.radz[trackers.nt] = getint9 * 4800* .5F;
                     trackers.xy[trackers.nt] = 90;
                     trackers.zy[trackers.nt] = 0;
                     trackers.dam[trackers.nt] = 167;
@@ -1369,8 +1373,8 @@ public class GameSparker extends Applet implements Runnable
                     trackers.rady[trackers.nt] = 7100;
                     trackers.x[trackers.nt] = n3 - 500;
                     trackers.radx[trackers.nt] = 600;
-                    trackers.z[trackers.nt] = getint11 * 4800 / 2 + getint12 - 2400;
-                    trackers.radz[trackers.nt] = getint11 * 4800 / 2;
+                    trackers.z[trackers.nt] = getint11 * 4800* .5F + getint12 - 2400;
+                    trackers.radz[trackers.nt] = getint11 * 4800* .5F;
                     trackers.xy[trackers.nt] = -90;
                     trackers.zy[trackers.nt] = 0;
                     trackers.dam[trackers.nt] = 167;
@@ -1394,8 +1398,8 @@ public class GameSparker extends Applet implements Runnable
                     trackers.rady[trackers.nt] = 7100;
                     trackers.z[trackers.nt] = n4 + 500;
                     trackers.radz[trackers.nt] = 600;
-                    trackers.x[trackers.nt] = getint13 * 4800 / 2 + getint14 - 2400;
-                    trackers.radx[trackers.nt] = getint13 * 4800 / 2;
+                    trackers.x[trackers.nt] = getint13 * 4800* .5F + getint14 - 2400;
+                    trackers.radx[trackers.nt] = getint13 * 4800* .5F;
                     trackers.zy[trackers.nt] = 90;
                     trackers.xy[trackers.nt] = 0;
                     trackers.dam[trackers.nt] = 167;
@@ -1419,8 +1423,8 @@ public class GameSparker extends Applet implements Runnable
                     trackers.rady[trackers.nt] = 7100;
                     trackers.z[trackers.nt] = n6 - 500;
                     trackers.radz[trackers.nt] = 600;
-                    trackers.x[trackers.nt] = getint15 * 4800 / 2 + getint16 - 2400;
-                    trackers.radx[trackers.nt] = getint15 * 4800 / 2;
+                    trackers.x[trackers.nt] = getint15 * 4800* .5F + getint16 - 2400;
+                    trackers.radx[trackers.nt] = getint15 * 4800* .5F;
                     trackers.zy[trackers.nt] = -90;
                     trackers.xy[trackers.nt] = 0;
                     trackers.dam[trackers.nt] = 167;
@@ -1570,7 +1574,6 @@ public class GameSparker extends Applet implements Runnable
     }
     
     public void readdata(final xtGraphics xtGraphics, final CarDefine carDefine, final ContO[] array) {
-        xtGraphics.nickname = "";
         try {
             final File file = new File("" + Madness.fpath + "data/save.txt");
             final String[] array2 = { "", ""};

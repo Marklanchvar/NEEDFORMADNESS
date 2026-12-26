@@ -365,8 +365,8 @@ public class Medium
         }
     }
     
-    public void around(final ContO contO, final boolean b) {
-        if (!b) {
+    public void around(final ContO contO, final boolean counting) {
+        if (!counting) {
             if (!this.vert) {
                 this.adv += 2;
             }
@@ -386,39 +386,42 @@ public class Medium
                 this.adv = 617;
             }
         }
-        int n = 500 + this.adv;
-        if (b && n < 1300) {
-            n = 1300;
+        float amp = this.adv;
+        if (counting && amp < 1300) {
+            amp = 1300;
         }
-        if (n < 1000) {
-            n = 1000;
+        if (amp < 1000) {
+            amp = 1000;
         }
-        Medium.y = contO.y - Medium.scrnY - this.adv;
-        if (Medium.y > 0) {
+        Medium.y = contO.y - this.adv;
+        if (Medium.y > -contO.grat) {
             this.vert = false;
         }
-        Medium.x = contO.x - Medium.scrnX + (contO.maxR * Utils.cos(-Medium.xz));
-        Medium.z = contO.z + (contO.maxR  * Utils.sin(-Medium.xz));
-        if (!b) {
+        //Medium.x = contO.x - Medium.scrnX + (contO.maxR * Utils.cos(-Medium.xz));
+        //Medium.z = contO.z + (contO.maxR  * Utils.sin(-Medium.xz));
+
+        Medium.x = contO.x - (amp * Utils.cos(vxz)) - Medium.scrnX ;
+        Medium.z = contO.z - (amp * Utils.sin(vxz));
+        if (!counting) {
             this.vxz += 2;
         }
         else {
             this.vxz += 4;
         }
-        int n2 = 0;
+        int ad = 0;
         float y = Medium.y;
         if (y > 0) {
             y = 0;
         }
         if (contO.y - y - Medium.scrnY < 0) {
-            n2 = -180;
+            ad = -180;
         }
-        float n3 = (float) (90 + n2 - Math.toDegrees(Math.atan(Math.sqrt((contO.z - Medium.z) * (contO.z - Medium.z) + (contO.x - Medium.x - Medium.scrnX) * (contO.x - Medium.x - Medium.scrnX)) / (contO.y - y - Medium.scrnY))));
+        float rzy = 90 + ad - (float) Math.toDegrees(Math.atan(Math.sqrt((contO.z - Medium.z) * (contO.z - Medium.z) + (contO.x - Medium.x - Medium.scrnX) * (contO.x - Medium.x - Medium.scrnX)) / (contO.y - y - Medium.scrnY)));
         Medium.xz = -this.vxz + 90;
-        if (b) {
-            n3 -= 15;
+        if (counting) {
+            rzy -= 15;
         }
-        Medium.zy += (n3 - Medium.zy) / 10;
+        Medium.zy += (rzy - Medium.zy) * .1F;
     }
     
     public void getaround(final ContO contO) {
