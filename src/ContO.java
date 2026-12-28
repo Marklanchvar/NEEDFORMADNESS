@@ -479,10 +479,7 @@ public class ContO
         this.err = "";
         this.roofat = 0;
         this.wh = 0;
-        try {
-        	this.m = contO.m;
-        } catch (Exception e) {}
-
+        this.m = contO.m;
         this.t = contO.t;
         this.npl = contO.npl;
         this.maxR = contO.maxR;

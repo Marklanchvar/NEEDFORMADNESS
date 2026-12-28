@@ -223,7 +223,6 @@ public class xtGraphics extends Panel implements Runnable
     RadicalMod strack;
     boolean loadedt;
     boolean mutem;
-    boolean badmac;
     boolean arrace;
     int alocked;
     int lalocked;
@@ -405,7 +404,6 @@ public class xtGraphics extends Panel implements Runnable
         this.mutes = false;
         this.loadedt = false;
         this.mutem = false;
-        this.badmac = false;
         this.arrace = false;
         this.alocked = -1;
         this.lalocked = -1;
@@ -523,7 +521,6 @@ public class xtGraphics extends Panel implements Runnable
         for (int i = 0; i < 5; ++i) {
             this.pengs[i] = false;
         }
-        this.badmac = false;
     }
     
     public void loaddata() {
@@ -2331,10 +2328,9 @@ public class xtGraphics extends Panel implements Runnable
 	}
     
     private void logoFlik(int i, int j) {
-    	if (this.overon(0, 0, 800, 90, app.xm, app.ym))
-    		this.rd.drawImage(logomadnes2, i, j, null);
-    	else
     		this.rd.drawImage(logomadnes, i, j, null);
+    		
+    		
     	
 	}
 
@@ -5457,14 +5453,18 @@ public class xtGraphics extends Panel implements Runnable
             return;
         }
 
+        final float WR = 0.2126f;
+        final float WG = 0.7152f;
+        final float WB = 0.0722f;
+
         for (int row = 0, idx = 0; row < height; row++) {
             final int rgb0 = array[idx];
             final int r0 = (rgb0 >>> 16) & 0xFF;
             final int g0 = (rgb0 >>> 8) & 0xFF;
             final int b0 = rgb0 & 0xFF;
 
-            float acc = (r0 + g0 + b0) * (1.0f / 3.0f);
-            int gray0 = (int) acc;
+            float acc = r0 * WR + g0 * WG + b0 * WB;
+            int gray0 = (int) (acc + .5F);
             array[idx++] = 0xFF000000 | (gray0 << 16) | (gray0 << 8) | gray0;
 
             for (int col = 1; col < width; col++, idx++) {
@@ -5473,8 +5473,11 @@ public class xtGraphics extends Panel implements Runnable
                 final int g = (rgb >>> 8) & 0xFF;
                 final int b = rgb & 0xFF;
 
-                acc = (r + g + b + acc * 30.0f) * (1.0f / 33.0f);
-                int gray = (int) acc;
+                final float lum = r * WR + g * WG + b * WB;
+                // Preserves your original 1:10 smoothing ratio (1/11 new pixel, 10/11 accumulator)
+                acc = (lum + acc * 10F) * (1F / 11F);
+
+                int gray = Utils.clamp255((int) (acc + .5F));
                 if (gray < 0) {
                     gray = 0;
                 } else if (gray > 255) {

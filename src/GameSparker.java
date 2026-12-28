@@ -189,7 +189,6 @@ public class GameSparker extends Applet implements Runnable
                     ++n8;
                 }
                 else {
-                    this.checkmemory(xt);
                     xt.inishcarselect(totalContOModels);
                     n8 = 0;
                     xt.fase = 7;
@@ -241,7 +240,6 @@ public class GameSparker extends Applet implements Runnable
                     this.rd.setColor(Color.BLACK);
                     this.rd.fillRect(0, 0, 800, 450);
                     this.repaint();
-                    this.checkmemory(xt);
                     xt.strack.unload();
                     xt.strack = null;
                     xtGraphics.flexpix = null;
@@ -1000,12 +998,6 @@ public class GameSparker extends Applet implements Runnable
                 Thread.sleep(millis);
             }
             catch (final InterruptedException ex) {}
-        }
-    }
-    
-    public void checkmemory(final xtGraphics xtGraphics) {
-        if (this.applejava || Runtime.getRuntime().freeMemory() / 1048576L < 50L) {
-            xtGraphics.badmac = true;
         }
     }
     

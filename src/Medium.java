@@ -400,7 +400,7 @@ public class Medium
         //Medium.x = contO.x - Medium.scrnX + (contO.maxR * Utils.cos(-Medium.xz));
         //Medium.z = contO.z + (contO.maxR  * Utils.sin(-Medium.xz));
 
-        Medium.xz = -this.vxz + 90;
+        Medium.xz = -this.vxz;
         Medium.x = contO.x - (amp * Utils.sin(xz)) - Medium.scrnX ;
         Medium.z = contO.z - (amp * Utils.cos(-xz));
         if (!counting) {
