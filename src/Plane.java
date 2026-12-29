@@ -270,33 +270,73 @@ public class Plane implements Comparable<Plane>
 		this.projf /= 3F;
 	}
 
+	public void transform(final ContO object) {
+		if (this.master == 1) {
+			this.n = this.av > 3000 && !this.m.crs ? 12 : 20;
+		}
+
+		final float objectX = object.x - Medium.x;
+		final float objectY = object.y - Medium.y;
+		final float objectZ = object.z - Medium.z;
+		final boolean flipped = (this.isFlip11 || this.isFlip12 || this.isFlip13) && this.m.lastmaf == 1;
+		for (int i = 0; i < this.n; ++i) {
+			this.x[i] = (flipped ? -this.ox[i] : this.ox[i]) + objectX;
+			this.z[i] = this.oy[i] + objectY;
+			this.y[i] = (flipped ? -this.oz[i] : this.oz[i]) + objectZ;
+		}
+
+		if (this.wz != 0) {
+			Utils.rot(this.z, this.y, this.wy + objectY, this.wz + objectZ, object.wzy, this.n);
+		}
+		if (this.wx != 0) {
+			Utils.rot(this.x, this.y, this.wx + objectX, this.wz + objectZ, object.wxz, this.n);
+		}
+		Utils.rot(this.x, this.z, objectX, objectY, object.xy, this.n);
+		Utils.rot(this.z, this.y, objectY, objectZ, object.zy, this.n);
+		Utils.rot(this.x, this.y, objectX, objectZ, object.xz, this.n);
+	}
+
+	public void depth() {
+		if (this.n == 0) {
+			this.av = 0;
+			return;
+		}
+		float depth = 0;
+		final float cameraXzSin = Utils.sin(Medium.xz);
+		final float cameraXzCos = Utils.cos(Medium.xz);
+		final float cameraZySin = Utils.sin(Medium.zy);
+		final float cameraZyCos = Utils.cos(Medium.zy);
+		for (int i = 0; i < this.n; ++i) {
+			final float cameraY = (this.x[i] - Medium.scrnX) * cameraXzSin + this.y[i] * cameraXzCos;
+			depth += (this.z[i] - Medium.scrnY) * cameraZySin + cameraY * cameraZyCos;
+		}
+		int depthOffset = this.glass == 2 ? 200 : this.gr;
+		if (this.m.lightson && this.light == 2) {
+			depthOffset -= 40;
+		}
+		this.av = depth / this.n + depthOffset;
+	}
+
+	public void normal() {
+		if (!this.m.trk) {
+			this.projf = 1F;
+			for (int i = 0; i < 3; ++i) {
+				for (int j = 0; j < 3; ++j) {
+					if (j != i) {
+						this.projf *= (float)(Math.sqrt((this.x[i] - this.x[j]) * (this.x[i] - this.x[j])
+								+ (this.y[i] - this.y[j]) * (this.y[i] - this.y[j])) / 100.0);
+					}
+				}
+			}
+			this.projf /= 3F;
+		}
+	}
+
 	public void d(final Graphics2D graphics2D, final ContO object, boolean outlineInvisible, final float apparentSize) {
 		final float objectX = object.x - Medium.x;
 		final float objectY = object.y - Medium.y;
 		final float objectZ = object.z - Medium.z;
-		if (this.master == 1) {
-			if (this.av > 3000 && !this.m.crs) {
-				this.n = 12;
-			}
-			else {
-				this.n = 20;
-			}
-		}
-		if (this.embos == 0) {
-			for (int i = 0; i < this.n; ++i) {
-				this.x[i] = this.ox[i] + objectX;
-				this.z[i] = this.oy[i] + objectY;
-				this.y[i] = this.oz[i] + objectZ;
-			}
-			if ((this.isFlip11 || this.isFlip12 || this.isFlip13) && this.m.lastmaf == 1) {
-				for (int j = 0; j < this.n; ++j) {
-					this.x[j] = -this.ox[j] + objectX;
-					this.z[j] = this.oy[j] + objectY;
-					this.y[j] = -this.oz[j] + objectZ;
-				}
-			}
-		}
-		else {
+		if (this.embos != 0) {
 			if (this.embos <= 11 && this.m.random() > .5F && this.glass != 1) {
 				for (int k = 0; k < this.n; ++k) {
 					this.x[k] = (int)(this.ox[k] + objectX + (15F - this.m.random() * 30F));
@@ -526,11 +566,13 @@ public class Plane implements Comparable<Plane>
 				this.embos = 16;
 			}
 		}
-		if (this.wz != 0) {
-			Utils.rot(this.z, this.y, this.wy + objectY, this.wz + objectZ, object.wzy, this.n);
-		}
-		if (this.wx != 0) {
-			Utils.rot(this.x, this.y, this.wx + objectX, this.wz + objectZ, object.wxz, this.n);
+		if (this.embos != 0) {
+			if (this.wz != 0) {
+				Utils.rot(this.z, this.y, this.wy + objectY, this.wz + objectZ, object.wzy, this.n);
+			}
+			if (this.wx != 0) {
+				Utils.rot(this.x, this.y, this.wx + objectX, this.wz + objectZ, object.wxz, this.n);
+			}
 		}
 		if (this.chip == 1 && (this.m.random() > .6F || this.bfase == 0)) {
 			this.chip = 0;
@@ -626,19 +668,10 @@ public class Plane implements Comparable<Plane>
 				this.chip = 0;
 			}
 		}
-		Utils.rot(this.x, this.z, objectX, objectY, object.xy, this.n);
-		Utils.rot(this.z, this.y, objectY, objectZ, object.zy, this.n);
-		Utils.rot(this.x, this.y, objectX, objectZ, object.xz, this.n);
-		if (!this.m.trk) {
-			this.projf = 1F;
-			for (int n34 = 0; n34 < 3; ++n34) {
-				for (int n35 = 0; n35 < 3; ++n35) {
-					if (n35 != n34) {
-						this.projf *= (float)(Math.sqrt((this.x[n34] - this.x[n35]) * (this.x[n34] - this.x[n35]) + (this.y[n34] - this.y[n35]) * (this.y[n34] - this.y[n35])) / 100.0);
-					}
-				}
-			}
-			this.projf /= 3F;
+		if (this.embos != 0) {
+			Utils.rot(this.x, this.z, objectX, objectY, object.xy, this.n);
+			Utils.rot(this.z, this.y, objectY, objectZ, object.zy, this.n);
+			Utils.rot(this.x, this.y, objectX, objectZ, object.xz, this.n);
 		}
 		Utils.rot(this.x, this.y, Medium.scrnX, 0, Medium.xz, this.n);
 		boolean backfacing = false;
@@ -739,10 +772,6 @@ public class Plane implements Comparable<Plane>
 		}
 		if (fillVisible != 0) {
 			int lastmaf = 1;
-			int gr = this.gr;
-			if (this.glass == 2) {
-				gr = 200;
-			}
 			if (this.fs != 0) {
 				int n54;
 				int n55;
@@ -764,21 +793,10 @@ public class Plane implements Comparable<Plane>
 				if (this.fs != 22) {
 					lastmaf *= this.fs;
 					if (lastmaf == -1) {
-						gr += 40;
 						lastmaf = -111;
 					}
 				}
 			}
-			if (this.m.lightson && this.light == 2) {
-				gr -= 40;
-			}
-
-			av = 0;
-			for (int n62 = 0; n62 < this.n; ++n62) {
-				av += this.y[n62];
-			}
-			av /= this.n;
-			av += gr;
 
 			if (!this.m.trk && (this.av > this.m.fade[this.disline] || this.av == 0)) {
 				fillVisible = 0;

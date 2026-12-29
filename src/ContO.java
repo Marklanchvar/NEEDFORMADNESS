@@ -978,9 +978,18 @@ public class ContO
                 }
                 
                 for (int n17 = 0; n17 < this.npl; ++n17) {
-                	this.p.get(n17).d(graphics2D, this, this.noline, apparentSize);
+                    this.p.get(n17).transform(this);
+                }
+                for (int n17 = 0; n17 < this.npl; ++n17) {
+                    this.p.get(n17).depth();
                 }
                 Collections.sort(this.p, Collections.reverseOrder());
+                for (int n17 = 0; n17 < this.npl; ++n17) {
+                    this.p.get(n17).normal();
+                }
+                for (int n17 = 0; n17 < this.npl; ++n17) {
+                    this.p.get(n17).d(graphics2D, this, this.noline, apparentSize);
+                }
                 
                 if (this.shadow) {
                 	if (this.stg != null)
