@@ -1,2 +1,2 @@
-graphics(1,1,0)
-NFM(14,32)
+graphics(0,1,0)
+NFM(9,32)

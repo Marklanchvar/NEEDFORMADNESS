@@ -883,7 +883,7 @@ public class xtGraphics extends Panel implements Runnable
                     this.nfmcoms = this.loadimage(b, mediaTracker, defaultToolkit);
                 }
                 if (name.equals("nfmcom.gif")) {
-                    this.nfmcom = this.loadBimage(b, mediaTracker, defaultToolkit, 0);
+                    this.nfmcom = this.loadimage(b, mediaTracker, defaultToolkit);
                 }
                 if (name.equals("brit.gif")) {
                     this.brt = this.loadimage(b, mediaTracker, defaultToolkit);
@@ -892,91 +892,91 @@ public class xtGraphics extends Panel implements Runnable
                     this.arn = this.loadimage(b, mediaTracker, defaultToolkit);
                 }
                 if (name.equals("play.gif")) {
-                    this.play = this.loadBimage(b, mediaTracker, defaultToolkit, 0);
+                    this.play = this.loadimage(b, mediaTracker, defaultToolkit);
                 }
                 if (name.equals("cancel.gif")) {
-                    this.cancel = this.loadBimage(b, mediaTracker, defaultToolkit, 0);
+                    this.cancel = this.loadimage(b, mediaTracker, defaultToolkit);
                 }
                 if (name.equals("sdets.gif")) {
-                    this.sdets = this.loadBimage(b, mediaTracker, defaultToolkit, 0);
+                    this.sdets = this.loadimage(b, mediaTracker, defaultToolkit);
                 }
                 if (name.equals("bob.gif")) {
-                    this.bob = this.loadBimage(b, mediaTracker, defaultToolkit, 1);
+                    this.bob = this.loadimage(b, mediaTracker, defaultToolkit);
                 }
                 if (name.equals("bot.gif")) {
-                    this.bot = this.loadBimage(b, mediaTracker, defaultToolkit, 1);
+                    this.bot = this.loadimage(b, mediaTracker, defaultToolkit);
                 }
                 if (name.equals("bol.gif")) {
-                    this.bol = this.loadBimage(b, mediaTracker, defaultToolkit, 0);
+                    this.bol = this.loadimage(b, mediaTracker, defaultToolkit);
                 }
                 if (name.equals("bolp.gif")) {
-                    this.bolp = this.loadBimage(b, mediaTracker, defaultToolkit, 0);
+                    this.bolp = this.loadimage(b, mediaTracker, defaultToolkit);
                 }
                 if (name.equals("bor.gif")) {
-                    this.bor = this.loadBimage(b, mediaTracker, defaultToolkit, 0);
+                    this.bor = this.loadimage(b, mediaTracker, defaultToolkit);
                 }
                 if (name.equals("borp.gif")) {
-                    this.borp = this.loadBimage(b, mediaTracker, defaultToolkit, 0);
+                    this.borp = this.loadimage(b, mediaTracker, defaultToolkit);
                 }
                 if (name.equals("change.gif")) {
-                    this.change = this.loadBimage(b, mediaTracker, defaultToolkit, 0);
+                    this.change = this.loadimage(b, mediaTracker, defaultToolkit);
                 }
                 if (name.equals("pln.gif")) {
-                    this.pln = this.loadBimage(b, mediaTracker, defaultToolkit, 0);
+                    this.pln = this.loadimage(b, mediaTracker, defaultToolkit);
                 }
                 if (name.equals("pon.gif")) {
-                    this.pon = this.loadBimage(b, mediaTracker, defaultToolkit, 0);
+                    this.pon = this.loadimage(b, mediaTracker, defaultToolkit);
                 }
                 if (name.equals("bols.gif")) {
-                    this.bols = this.loadBimage(b, mediaTracker, defaultToolkit, 0);
+                    this.bols = this.loadimage(b, mediaTracker, defaultToolkit);
                 }
                 if (name.equals("bolps.gif")) {
-                    this.bolps = this.loadBimage(b, mediaTracker, defaultToolkit, 0);
+                    this.bolps = this.loadimage(b, mediaTracker, defaultToolkit);
                 }
                 if (name.equals("bors.gif")) {
-                    this.bors = this.loadBimage(b, mediaTracker, defaultToolkit, 0);
+                    this.bors = this.loadimage(b, mediaTracker, defaultToolkit);
                 }
                 if (name.equals("borps.gif")) {
-                    this.borps = this.loadBimage(b, mediaTracker, defaultToolkit, 0);
+                    this.borps = this.loadimage(b, mediaTracker, defaultToolkit);
                 }
                 if (name.equals("games.gif")) {
-                    this.games = this.loadBimage(b, mediaTracker, defaultToolkit, 0);
+                    this.games = this.loadimage(b, mediaTracker, defaultToolkit);
                 }
                 if (name.equals("exit.gif")) {
-                    this.exit = this.loadBimage(b, mediaTracker, defaultToolkit, 0);
+                    this.exit = this.loadimage(b, mediaTracker, defaultToolkit);
                 }
                 if (name.equals("chat.gif")) {
-                    this.chat = this.loadBimage(b, mediaTracker, defaultToolkit, 0);
+                    this.chat = this.loadimage(b, mediaTracker, defaultToolkit);
                 }
                 if (name.equals("players.gif")) {
-                    this.players = this.loadBimage(b, mediaTracker, defaultToolkit, 0);
+                    this.players = this.loadimage(b, mediaTracker, defaultToolkit);
                 }
                 if (name.equals("roomp.gif")) {
-                    this.roomp = this.loadBimage(b, mediaTracker, defaultToolkit, 0);
+                    this.roomp = this.loadimage(b, mediaTracker, defaultToolkit);
                 }
                 if (name.equals("myfr.gif")) {
-                    this.myfr = this.loadBimage(b, mediaTracker, defaultToolkit, 0);
+                    this.myfr = this.loadimage(b, mediaTracker, defaultToolkit);
                 }
                 if (name.equals("mycl.gif")) {
-                    this.mycl = this.loadBimage(b, mediaTracker, defaultToolkit, 0);
+                    this.mycl = this.loadimage(b, mediaTracker, defaultToolkit);
                 }
                 if (name.equals("cnmc.gif")) {
-                    this.cnmc = this.loadBimage(b, mediaTracker, defaultToolkit, 0);
+                    this.cnmc = this.loadimage(b, mediaTracker, defaultToolkit);
                 }
                 if (name.equals("ready.gif")) {
-                    this.redy = this.loadBimage(b, mediaTracker, defaultToolkit, 0);
+                    this.redy = this.loadimage(b, mediaTracker, defaultToolkit);
                 }
                 if (name.equals("notreg.gif")) {
-                    this.ntrg = this.loadBimage(b, mediaTracker, defaultToolkit, 0);
+                    this.ntrg = this.loadimage(b, mediaTracker, defaultToolkit);
                 }
                 if (name.equals("cgame.gif")) {
-                    this.cgame = this.loadBimage(b, mediaTracker, defaultToolkit, 0);
+                    this.cgame = this.loadimage(b, mediaTracker, defaultToolkit);
                 }
                 if (name.equals("ccar.gif")) {
-                    this.ccar = this.loadBimage(b, mediaTracker, defaultToolkit, 0);
+                    this.ccar = this.loadimage(b, mediaTracker, defaultToolkit);
                 }
                 if (name.equals("lanm.gif")) {
-                    this.lanm = this.loadBimage(b, mediaTracker, defaultToolkit, 0);
+                    this.lanm = this.loadimage(b, mediaTracker, defaultToolkit);
                 }
                 if (name.equals("asu.gif")) {
                     this.asu = this.loadimage(b, mediaTracker, defaultToolkit);
@@ -985,19 +985,19 @@ public class xtGraphics extends Panel implements Runnable
                     this.asd = this.loadimage(b, mediaTracker, defaultToolkit);
                 }
                 if (name.equals("pls.gif")) {
-                    this.pls = this.loadBimage(b, mediaTracker, defaultToolkit, 0);
+                    this.pls = this.loadimage(b, mediaTracker, defaultToolkit);
                 }
                 if (name.equals("sts.gif")) {
-                    this.sts = this.loadBimage(b, mediaTracker, defaultToolkit, 0);
+                    this.sts = this.loadimage(b, mediaTracker, defaultToolkit);
                 }
                 if (name.equals("gmc.gif")) {
-                    this.gmc = this.loadBimage(b, mediaTracker, defaultToolkit, 0);
+                    this.gmc = this.loadimage(b, mediaTracker, defaultToolkit);
                 }
                 if (name.equals("stg.gif")) {
-                    this.stg = this.loadBimage(b, mediaTracker, defaultToolkit, 0);
+                    this.stg = this.loadimage(b, mediaTracker, defaultToolkit);
                 }
                 if (name.equals("crd.gif")) {
-                    this.crd = this.loadBimage(b, mediaTracker, defaultToolkit, 0);
+                    this.crd = this.loadimage(b, mediaTracker, defaultToolkit);
                 }
                 if (name.equals("bcl.gif")) {
                     this.bcl[0] = this.loadimage(b, mediaTracker, defaultToolkit);
@@ -5510,96 +5510,6 @@ public class xtGraphics extends Panel implements Runnable
         }
         catch (final Exception ex) {}
         return image;
-    }
-    
-    private Image loadude(final byte[] imagedata, final MediaTracker mediaTracker, final Toolkit toolkit) {
-        final Image image = toolkit.createImage(imagedata);
-        mediaTracker.addImage(image, 0);
-        try {
-            mediaTracker.waitForID(0);
-        }
-        catch (final Exception ex) {}
-        final int height = image.getHeight(this.ob);
-        final int width = image.getWidth(this.ob);
-        final int[] array = new int[width * height];
-        final PixelGrabber pixelGrabber = new PixelGrabber(image, 0, 0, width, height, array, 0, width);
-        try {
-            pixelGrabber.grabPixels();
-        }
-        catch (final InterruptedException ex2) {}
-        for (int i = 0; i < width * height; ++i) {
-            final Color color = new Color(array[i]);
-            if (color.getGreen() > color.getRed() + 5 && color.getGreen() > color.getBlue() + 5) {
-                int n = (int)(255F - (color.getGreen() - (color.getRed() + color.getBlue()) / 2) * 1.5f);
-                if (n > 255) {
-                    n = 255;
-                }
-                if (n < 0) {
-                    n = 0;
-                }
-                array[i] = (n << 24 | 0x0 | 0x0 | 0x0);
-            }
-        }
-        final BufferedImage bufferedImage = new BufferedImage(width, height, 2);
-        bufferedImage.setRGB(0, 0, width, height, array, 0, width);
-        return bufferedImage;
-    }
-    
-    private Image loadBimage(final byte[] imagedata, final MediaTracker mediaTracker, final Toolkit toolkit, final int n) {
-        final Image image = toolkit.createImage(imagedata);
-        mediaTracker.addImage(image, 0);
-        try {
-            mediaTracker.waitForID(0);
-        }
-        catch (final Exception ex) {}
-        final int height = image.getHeight(this.ob);
-        final int width = image.getWidth(this.ob);
-        final int[] pix = new int[width * height];
-        final PixelGrabber pixelGrabber = new PixelGrabber(image, 0, 0, width, height, pix, 0, width);
-        try {
-            pixelGrabber.grabPixels();
-        }
-        catch (final InterruptedException ex2) {}
-        for (int i = 0; i < width * height; ++i) {
-            if (pix[i] != pix[0] || n != 0) {
-                final Color color = new Color(pix[i]);
-                final float[] hsbvals = new float[3];
-                Color.RGBtoHSB(color.getRed(), color.getGreen(), color.getBlue(), hsbvals);
-                hsbvals[0] = 0.12f;
-                hsbvals[1] = 0.45f;
-                if (n == 3) {
-                    hsbvals[0] = 0.13f;
-                    hsbvals[1] = 0.45f;
-                }
-                pix[i] = Color.getHSBColor(hsbvals[0], hsbvals[1], hsbvals[2]).getRGB();
-            }
-        }
-        if (n == 2) {
-            final Color color2 = new Color(pix[0]);
-            final int n2 = 0x40000000 | color2.getRed() << 16 | color2.getGreen() << 8 | color2.getBlue();
-            final Color color3 = new Color(pix[1]);
-            final int n3 = Integer.MIN_VALUE | color3.getRed() << 16 | color3.getGreen() << 8 | color3.getBlue();
-            for (int j = 2; j < width * height; ++j) {
-                if (pix[j] == pix[0]) {
-                    pix[j] = n2;
-                }
-                if (pix[j] == pix[1]) {
-                    pix[j] = n3;
-                }
-            }
-            pix[0] = n2;
-            pix[1] = n3;
-        }
-        Image image2;
-        if (n == 2) {
-            final BufferedImage bufferedImage = new BufferedImage(width, height, 2);
-            bufferedImage.setRGB(0, 0, width, height, pix, 0, width);
-            image2 = bufferedImage;
-        }
-        else {
-            image2 = this.createImage(new MemoryImageSource(width, height, pix, 0, width));
-        }
-        return image2;
     }
     
     private Image dodgen(final Image img) {

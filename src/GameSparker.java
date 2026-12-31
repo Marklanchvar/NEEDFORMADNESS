@@ -7,7 +7,6 @@ import java.io.BufferedReader;
 import java.io.FileReader;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipInputStream;
-import java.net.URL;
 import java.io.DataInputStream;
 import java.io.FileInputStream;
 import java.io.File;
@@ -118,7 +117,7 @@ public class GameSparker extends Applet implements Runnable
         long lastTime = 0;
         int nfr = 0;
         int n7 = 0;
-        int n8 = 0;
+        int recordTimer = 0;
         int n9 = 0;
         int n10 = 0;
         int n11 = 0;
@@ -135,14 +134,14 @@ public class GameSparker extends Applet implements Runnable
         	}
             if (xt.fase == 111) {
                 if (this.mouses == 1) {
-                    n8 = 800;
+                    recordTimer = 800;
                 }
-                if (n8 < 800) {
+                if (recordTimer < 800) {
                     xt.clicknow();
-                    ++n8;
+                    ++recordTimer;
                 }
                 else {
-                    n8 = 0;
+                    recordTimer = 0;
                     if (!this.exwist) {
                         xt.fase = 9;
                     }
@@ -151,8 +150,8 @@ public class GameSparker extends Applet implements Runnable
                 }
             }
             if (xt.fase == 9) {
-                if (n8 < 76) {
-                    xt.rad(n8);
+                if (recordTimer < 76) {
+                    xt.rad(recordTimer);
                     this.catchlink();
                     if (this.mouses == 2) {
                         this.mouses = 0;
@@ -160,10 +159,10 @@ public class GameSparker extends Applet implements Runnable
                     if (this.mouses == 1) {
                         this.mouses = 2;
                     }
-                    ++n8;
+                    ++recordTimer;
                 }
                 else {
-                    n8 = 0;
+                    recordTimer = 0;
                     xt.fase = 1000;
                     this.mouses = 0;
                     this.u[0].falseo(0);
@@ -182,15 +181,15 @@ public class GameSparker extends Applet implements Runnable
                     System.gc();
                     xt.loadedt = false;
                 }
-                if (n8 < 2) {
+                if (recordTimer < 2) {
                     xt.mainbg();
                     this.rd.setColor(Color.BLACK);
                     this.rd.fillRect(0, 0, 800, 450);
-                    ++n8;
+                    ++recordTimer;
                 }
                 else {
                     xt.inishcarselect(totalContOModels);
-                    n8 = 0;
+                    recordTimer = 0;
                     xt.fase = 7;
                     this.mvect = 50;
                     this.mouses = 0;
@@ -438,7 +437,7 @@ public class GameSparker extends Applet implements Runnable
                 for (int n41 = 0; n41 < n34; ++n41) {
                     totalContOStorage[array16[array18[n41]]].d(this.rd);
                 }
-                xt.pauseimage(this.offImage);
+                //xt.pauseimage(this.offImage);
                 if (xt.starcnt == 0) {
                 	
                     for (int n44 = 0; n44 < xt.nplayers; ++n44) {
@@ -517,8 +516,6 @@ public class GameSparker extends Applet implements Runnable
                         checkPoints.checkstat(array3, totalContOStorage, record, xt.nplayers, xt.im);
                         medium.follow(totalContOStorage[0], array3[0].cxz, 0, view);
                         xt.stat(array3[0], totalContOStorage[0], checkPoints, this.u[0], true);
-                        this.rd.setColor(Color.WHITE);
-                        this.rd.fillRect(0, 0, 800, 450);
                     }
                 }
             }
@@ -632,7 +629,7 @@ public class GameSparker extends Applet implements Runnable
                     medium.vxz = (int)(360.0f * medium.random());
                     n7 = 0;
                     xt.fase = -3;
-                    n8 = 0;
+                    recordTimer = 0;
                     n9 = 0;
                 }
                 else {
@@ -747,123 +744,123 @@ public class GameSparker extends Applet implements Runnable
                     }
                     if (record.wasted != xt.im) {
                         if (record.closefinish == 0) {
-                            if (n8 == 9 || n8 == 11) {
+                            if (recordTimer == 9 || recordTimer == 11) {
                                 this.rd.setColor(Color.WHITE);
                                 this.rd.fillRect(0, 0, 800, 450);
                             }
-                            if (n8 == 0) {
+                            if (recordTimer == 0) {
                                 medium.around(totalContOStorage[xt.im], false);
                             }
-                            if (n8 > 0 && n8 < 20) {
-                                medium.transaround(totalContOStorage[xt.im], totalContOStorage[record.wasted], n8);
+                            if (recordTimer > 0 && recordTimer < 20) {
+                                medium.transaround(totalContOStorage[xt.im], totalContOStorage[record.wasted], recordTimer);
                             }
-                            if (n8 == 20) {
+                            if (recordTimer == 20) {
                                 medium.around(totalContOStorage[record.wasted], false);
                             }
-                            if (n7 > record.whenwasted && n8 != 20) {
-                                ++n8;
+                            if (n7 > record.whenwasted && recordTimer != 20) {
+                                ++recordTimer;
                             }
-                            if ((n8 == 0 || n8 == 20) && ++n7 == 300) {
+                            if ((recordTimer == 0 || recordTimer == 20) && ++n7 == 300) {
                                 n7 = 0;
-                                n8 = 0;
+                                recordTimer = 0;
                                 ++n9;
                             }
                         }
                         else if (record.closefinish == 1) {
-                            if (n8 == 0) {
+                            if (recordTimer == 0) {
                                 medium.around(totalContOStorage[xt.im], false);
                             }
-                            if (n8 > 0 && n8 < 20) {
-                                medium.transaround(totalContOStorage[xt.im], totalContOStorage[record.wasted], n8);
+                            if (recordTimer > 0 && recordTimer < 20) {
+                                medium.transaround(totalContOStorage[xt.im], totalContOStorage[record.wasted], recordTimer);
                             }
-                            if (n8 == 20) {
+                            if (recordTimer == 20) {
                                 medium.around(totalContOStorage[record.wasted], false);
                             }
-                            if (n8 > 20 && n8 < 40) {
-                                medium.transaround(totalContOStorage[record.wasted], totalContOStorage[xt.im], n8 - 20);
+                            if (recordTimer > 20 && recordTimer < 40) {
+                                medium.transaround(totalContOStorage[record.wasted], totalContOStorage[xt.im], recordTimer - 20);
                             }
-                            if (n8 == 40) {
+                            if (recordTimer == 40) {
                                 medium.around(totalContOStorage[xt.im], false);
                             }
-                            if (n8 > 40 && n8 < 60) {
-                                medium.transaround(totalContOStorage[xt.im], totalContOStorage[record.wasted], n8 - 40);
+                            if (recordTimer > 40 && recordTimer < 60) {
+                                medium.transaround(totalContOStorage[xt.im], totalContOStorage[record.wasted], recordTimer - 40);
                             }
-                            if (n8 == 60) {
+                            if (recordTimer == 60) {
                                 medium.around(totalContOStorage[record.wasted], false);
                             }
-                            if (n7 > 160 && n8 < 20) {
-                                ++n8;
+                            if (n7 > 160 && recordTimer < 20) {
+                                ++recordTimer;
                             }
-                            if (n7 > 230 && n8 < 40) {
-                                ++n8;
+                            if (n7 > 230 && recordTimer < 40) {
+                                ++recordTimer;
                             }
-                            if (n7 > 280 && n8 < 60) {
-                                ++n8;
+                            if (n7 > 280 && recordTimer < 60) {
+                                ++recordTimer;
                             }
-                            if ((n8 == 0 || n8 == 20 || n8 == 40 || n8 == 60) && ++n7 == 300) {
+                            if ((recordTimer == 0 || recordTimer == 20 || recordTimer == 40 || recordTimer == 60) && ++n7 == 300) {
                                 n7 = 0;
-                                n8 = 0;
+                                recordTimer = 0;
                                 ++n9;
                             }
                         }
                         else {
-                            if (n8 == 0) {
+                            if (recordTimer == 0) {
                                 medium.around(totalContOStorage[xt.im], false);
                             }
-                            if (n8 > 0 && n8 < 20) {
-                                medium.transaround(totalContOStorage[xt.im], totalContOStorage[record.wasted], n8);
+                            if (recordTimer > 0 && recordTimer < 20) {
+                                medium.transaround(totalContOStorage[xt.im], totalContOStorage[record.wasted], recordTimer);
                             }
-                            if (n8 == 20) {
+                            if (recordTimer == 20) {
                                 medium.around(totalContOStorage[record.wasted], false);
                             }
-                            if (n8 > 20 && n8 < 40) {
-                                medium.transaround(totalContOStorage[record.wasted], totalContOStorage[xt.im], n8 - 20);
+                            if (recordTimer > 20 && recordTimer < 40) {
+                                medium.transaround(totalContOStorage[record.wasted], totalContOStorage[xt.im], recordTimer - 20);
                             }
-                            if (n8 == 40) {
+                            if (recordTimer == 40) {
                                 medium.around(totalContOStorage[xt.im], false);
                             }
-                            if (n8 > 40 && n8 < 60) {
-                                medium.transaround(totalContOStorage[xt.im], totalContOStorage[record.wasted], n8 - 40);
+                            if (recordTimer > 40 && recordTimer < 60) {
+                                medium.transaround(totalContOStorage[xt.im], totalContOStorage[record.wasted], recordTimer - 40);
                             }
-                            if (n8 == 60) {
+                            if (recordTimer == 60) {
                                 medium.around(totalContOStorage[record.wasted], false);
                             }
-                            if (n8 > 60 && n8 < 80) {
-                                medium.transaround(totalContOStorage[record.wasted], totalContOStorage[xt.im], n8 - 60);
+                            if (recordTimer > 60 && recordTimer < 80) {
+                                medium.transaround(totalContOStorage[record.wasted], totalContOStorage[xt.im], recordTimer - 60);
                             }
-                            if (n8 == 80) {
+                            if (recordTimer == 80) {
                                 medium.around(totalContOStorage[xt.im], false);
                             }
-                            if (n7 > 90 && n8 < 20) {
-                                ++n8;
+                            if (n7 > 90 && recordTimer < 20) {
+                                ++recordTimer;
                             }
-                            if (n7 > 160 && n8 < 40) {
-                                ++n8;
+                            if (n7 > 160 && recordTimer < 40) {
+                                ++recordTimer;
                             }
-                            if (n7 > 230 && n8 < 60) {
-                                ++n8;
+                            if (n7 > 230 && recordTimer < 60) {
+                                ++recordTimer;
                             }
-                            if (n7 > 280 && n8 < 80) {
-                                ++n8;
+                            if (n7 > 280 && recordTimer < 80) {
+                                ++recordTimer;
                             }
-                            if ((n8 == 0 || n8 == 20 || n8 == 40 || n8 == 60 || n8 == 80) && ++n7 == 300) {
+                            if ((recordTimer == 0 || recordTimer == 20 || recordTimer == 40 || recordTimer == 60 || recordTimer == 80) && ++n7 == 300) {
                                 n7 = 0;
-                                n8 = 0;
+                                recordTimer = 0;
                                 ++n9;
                             }
                         }
                     }
                     else {
-                        if (n10 == 67 && (n8 == 3 || n8 == 31 || n8 == 66)) {
+                        if (n10 == 67 && (recordTimer == 3 || recordTimer == 31 || recordTimer == 66)) {
                             this.rd.setColor(Color.WHITE);
                             this.rd.fillRect(0, 0, 800, 450);
                         }
-                        if (n10 == 69 && (n8 == 3 || n8 == 5 || n8 == 31 || n8 == 33 || n8 == 66 || n8 == 68)) {
+                        if (n10 == 69 && (recordTimer == 3 || recordTimer == 5 || recordTimer == 31 || recordTimer == 33 || recordTimer == 66 || recordTimer == 68)) {
                             this.rd.setColor(Color.WHITE);
                             this.rd.fillRect(0, 0, 800, 450);
                         }
-                        if (n10 == 30 && n8 >= 1 && n8 < 30) {
-                            if (n8 % (int)(2.0f + medium.random() * 3.0f) == 0 && n11 == 0) {
+                        if (n10 == 30 && recordTimer >= 1 && recordTimer < 30) {
+                            if (recordTimer % (int)(2.0f + medium.random() * 3.0f) == 0 && n11 == 0) {
                                 this.rd.setColor(Color.WHITE);
                                 this.rd.fillRect(0, 0, 800, 450);
                                 n11 = 1;
@@ -872,13 +869,13 @@ public class GameSparker extends Applet implements Runnable
                                 n11 = 0;
                             }
                         }
-                        if (n7 > record.whenwasted && n8 != n10) {
-                            ++n8;
+                        if (n7 > record.whenwasted && recordTimer != n10) {
+                            ++recordTimer;
                         }
                         medium.around(totalContOStorage[xt.im], false);
-                        if ((n8 == 0 || n8 == n10) && ++n7 == 300) {
+                        if ((recordTimer == 0 || recordTimer == n10) && ++n7 == 300) {
                             n7 = 0;
-                            n8 = 0;
+                            recordTimer = 0;
                             ++n9;
                         }
                     }

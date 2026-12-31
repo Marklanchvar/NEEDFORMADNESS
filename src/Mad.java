@@ -1826,7 +1826,7 @@ public class Mad
     
     public void distruct(final ContO contO) {
         for (int i = 0; i < contO.npl; ++i) {
-            if (contO.p.get(i).wz == 0 || contO.p.get(i).gr == -17 || contO.p.get(i).gr == -16) {
+            if (contO.p.get(i).wz == 0) {
                 contO.p.get(i).embos = 1;
             }
         }
@@ -1919,10 +1919,6 @@ public class Mad
                             contO.p.get(k).c[1] = hsbColor.getGreen();
                             contO.p.get(k).c[2] = hsbColor.getBlue();
                         }
-                        if (contO.p.get(k).glass == 1) {
-                            final Plane plane2 = contO.p.get(k);
-                            plane2.gr += (int)Math.abs(n5 * 1.5);
-                        }
                     }
                 }
             }
@@ -1944,11 +1940,7 @@ public class Mad
                                 }
                             }
                         }
-                        if (contO.p.get(n10).glass == 1) {
-                            final Plane plane3 = contO.p.get(n10);
-                            plane3.gr += 5;
-                        }
-                        else if (n11 != 0.0f) {
+                        if (n11 != 0.0f) {
                             final Plane plane4 = contO.p.get(n10);
                             plane4.bfase += (int)n11;
                         }
@@ -2029,10 +2021,6 @@ public class Mad
                         contO.p.get(i).c[1] = hsbColor.getGreen();
                         contO.p.get(i).c[2] = hsbColor.getBlue();
                     }
-                    if (contO.p.get(i).glass == 1) {
-                        final Plane plane2 = contO.p.get(i);
-                        plane2.gr += (int)Math.abs(a * 1.5);
-                    }
                 }
             }
         }
@@ -2099,10 +2087,6 @@ public class Mad
                         contO.p.get(i).c[0] = hsbColor.getRed();
                         contO.p.get(i).c[1] = hsbColor.getGreen();
                         contO.p.get(i).c[2] = hsbColor.getBlue();
-                    }
-                    if (contO.p.get(i).glass == 1) {
-                        final Plane plane2 = contO.p.get(i);
-                        plane2.gr += (int)Math.abs(a * 1.5);
                     }
                 }
             }

@@ -2,10 +2,7 @@ import java.awt.AlphaComposite;
 import java.awt.Color;
 import java.awt.Graphics2D;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Collections;
-import java.util.Comparator;
-import java.util.List;
 import java.util.Random;
 import java.io.DataInputStream;
 import java.io.ByteArrayInputStream;
@@ -28,7 +25,7 @@ public class ContO
     float dist;
     float maxR;
     float disp;
-    int disline;
+    int disappearLine;
     boolean shadow;
     boolean noline;
     boolean decor;
@@ -104,7 +101,7 @@ public class ContO
     	this.dist = 0;
     	this.maxR = 0;
     	this.disp = 0;
-    	this.disline = 14;
+    	this.disappearLine = 14;
     	this.shadow = false;
     	this.noline = false;
     	this.decor = false;
@@ -142,7 +139,7 @@ public class ContO
     	for (int i = 0; i < 210 + 160; ++i) {
     		array[i] = 0;
     	}
-    	String string = "";
+    	String base = "";
     	int n = 0;
     	int n2 = 0;
     	int n3 = 0;
@@ -153,34 +150,29 @@ public class ContO
     	final float[] array4 = new float[100];
     	final float[] array5 = new float[100];
     	final int[] array6 = { 0, 0, 0 };
-    	boolean b = false;
+    	boolean isRoad = false;
     	final Wheels wheels = new Wheels();
     	boolean b2 = false;
     	int n6 = 0;
-    	int getvalue = 1;
     	int getvalue2 = 0;
-    	int getvalue3 = 0;
     	int n7 = 0;
     	int n8 = 0;
     	boolean b3 = false;
     	int n9 = 0;
     	
-    	boolean isFlip11 = false;
-    	boolean isFlip12 = false;
-    	boolean isFlip13 = false;
-    	boolean isOutline10 = false;
+    	boolean isFlip = false;
+    	boolean isOutlineGlow = false;
     	boolean isElectric = false;
     	
     	try {
     		final DataInputStream dataInputStream = new DataInputStream(new ByteArrayInputStream(buf));
     		String line;
     		while ((line = dataInputStream.readLine()) != null) {
-    			string = "" + line.trim();
+    			base = "" + line.trim();
     			if (this.npl < 210) {
-    				if (string.startsWith("<p>")) {
+    				if (base.startsWith("<p>")) {
     					n = 1;
     					n3 = 0;
-    					getvalue = 0;
     					getvalue2 = 0;
     					n7 = 0;
     					array[this.npl] = 1;
@@ -188,66 +180,55 @@ public class ContO
     						b3 = false;
     					}
     					
-    					isFlip11 = false;
-    					isFlip12 = false;
-    					isFlip13 = false;
-    					isOutline10 = false;
+    					isFlip = false;
+    					isOutlineGlow = false;
     					isElectric = false;
     					
     				}
     				if (n != 0) {
-    					if (string.startsWith("gr(")) {
-    						getvalue = this.getvalue("gr", string, 0);
-    					}
-    					if (string.startsWith("fs(")) {
-    						getvalue2 = this.getvalue("fs", string, 0);
+    					if (base.startsWith("fs(")) {
+    						getvalue2 = this.getvalue("fs", base, 0);
     						array[this.npl] = 2;
     					}
-    					if (string.startsWith("c(")) {
+    					if (base.startsWith("c(")) {
     						n8 = 0;
-    						array6[0] = this.getvalue("c", string, 0);
-    						array6[1] = this.getvalue("c", string, 1);
-    						array6[2] = this.getvalue("c", string, 2);
+    						array6[0] = this.getvalue("c", base, 0);
+    						array6[1] = this.getvalue("c", base, 1);
+    						array6[2] = this.getvalue("c", base, 2);
     					}
-    					if (string.startsWith("glass")) {
+    					if (base.startsWith("glass")) {
     						n8 = 1;
     					}
-    					if (string.startsWith("gshadow")) {
+    					if (base.startsWith("gshadow")) {
     						n8 = 2;
     					}
-    					if (string.startsWith("lightF")) {
+    					if (base.startsWith("lightF")) {
     						n7 = 1;
     					}
-    					if (string.startsWith("light")) {
+    					if (base.startsWith("light")) {
     						n7 = 1;
     					}
-    					if (string.startsWith("lightB")) {
+    					if (base.startsWith("lightB")) {
     						n7 = 2;
     					}
-    					if (string.startsWith("noOutline")) {
+    					if (base.startsWith("noOutline")) {
     						b3 = true;
     					}
     					
-    					if (string.startsWith("flip11")) {
-    						isFlip11 = true;
+    					if (base.startsWith("flip")) {
+    						isFlip = true;
     					}
-    					if (string.startsWith("flip12")) {
-    						isFlip12 = true;
+    					if (base.startsWith("gledge")) {
+    						isOutlineGlow = true;
     					}
-    					if (string.startsWith("flip13")) {
-    						isFlip13 = true;
-    					}
-    					if (string.startsWith("outline10")) {
-    						isOutline10 = true;
-    					}
-    					if (string.startsWith("electric")) {
+    					if (base.startsWith("electric")) {
     						isElectric = true;
     					}
     					
-    					if (string.startsWith("p(")) {
-    						array3[n3] = (int)(this.getvalue("p", string, 0) * n4 * n5 * array2[0]);
-    						array4[n3] = (int)(this.getvalue("p", string, 1) * n4 * array2[1]);
-    						array5[n3] = (int)(this.getvalue("p", string, 2) * n4 * array2[2]);
+    					if (base.startsWith("p(")) {
+    						array3[n3] = this.getvalue("p", base, 0) * n4 * n5 * array2[0];
+    						array4[n3] = this.getvalue("p", base, 1) * n4 * array2[1];
+    						array5[n3] = this.getvalue("p", base, 2) * n4 * array2[2];
     						final int maxR = (int)Math.sqrt(array3[n3] * array3[n3] + array4[n3] * array4[n3] + array5[n3] * array5[n3]);
     						if (maxR > this.maxR) {
     							this.maxR = maxR;
@@ -255,33 +236,32 @@ public class ContO
     						++n3;
     					}
     				}
-    				if (string.startsWith("</p>")) {
+    				if (base.startsWith("</p>")) {
     					//this.p[this.npl] = new Plane(this.m, this.t, array3, array5, array4, n3, array6, n8, getvalue, getvalue2, 0, 0, 0, this.disline, 0, b, n7, b3);
-    					this.p.add(new Plane(this.m, this.t, array3, array5, array4, n3, array6, n8, getvalue, getvalue2, 0, 0, 0, this.disline, 0, b, n7, b3));
-    					this.p.get(this.npl).isFlip11 = isFlip11 || getvalue == -11;
-    					this.p.get(this.npl).isFlip12 = isFlip12 || getvalue == -12;
-    					this.p.get(this.npl).isFlip13 = isFlip13 || getvalue == -13;
-    					this.p.get(this.npl).isOutline10 = isOutline10 || getvalue == -10;
-    					this.p.get(this.npl).isElectric = isElectric || getvalue == -18;
+    					this.p.add(new Plane(this.m, this.t, array3, array5, array4, n3, array6, n8, getvalue2, 0, 0, 0, this.disappearLine, 0, n7, b3));
+    					this.p.get(this.npl).isRoad = isRoad;
+    					this.p.get(this.npl).isFlip = isFlip;
+    					this.p.get(this.npl).isOutlineGlow = isOutlineGlow;
+    					this.p.get(this.npl).isElectric = isElectric;
     					
     					++this.npl;
     					n = 0;
     				}
     			}
-    			if (string.startsWith("rims(")) {
-    				wheels.setrims(this.getvalue("rims", string, 0), this.getvalue("rims", string, 1), this.getvalue("rims", string, 2), this.getvalue("rims", string, 3), this.getvalue("rims", string, 4));
+    			if (base.startsWith("rims(")) {
+    				wheels.setrims(this.getvalue("rims", base, 0), this.getvalue("rims", base, 1), this.getvalue("rims", base, 2), this.getvalue("rims", base, 3), this.getvalue("rims", base, 4));
     			}
-    			if (string.startsWith("w(")) {
+    			if (base.startsWith("w(")) {
     				if (n6 < 4) {
-        				this.keyx[n6] = (int)(this.getvalue("w", string, 0) * n4 * array2[0]);
-        				this.keyz[n6] = (int)(this.getvalue("w", string, 2) * n4 * array2[2]);
+        				this.keyx[n6] = (int)(this.getvalue("w", base, 0) * n4 * array2[0]);
+        				this.keyz[n6] = (int)(this.getvalue("w", base, 2) * n4 * array2[2]);
     				}
-    				wheels.make(this.m, this.t, this.p, this.npl, (int)(this.getvalue("w", string, 0) * n4 * n5 * array2[0]), (int)(this.getvalue("w", string, 1) * n4 * array2[1]), (int)(this.getvalue("w", string, 2) * n4 * array2[2]), this.getvalue("w", string, 3), (int)(this.getvalue("w", string, 4) * n4 * n5), (int)(this.getvalue("w", string, 5) * n4), getvalue3);
+    				wheels.make(this.m, this.t, this.p, this.npl, (int)(this.getvalue("w", base, 0) * n4 * n5 * array2[0]), (int)(this.getvalue("w", base, 1) * n4 * array2[1]), (int)(this.getvalue("w", base, 2) * n4 * array2[2]), this.getvalue("w", base, 3), (int)(this.getvalue("w", base, 4) * n4 * n5), (int)(this.getvalue("w", base, 5) * n4));
     				this.npl += 20;
     				++n6;
     			}
-    			if (string.startsWith("tracks")) {
-    				final int getvalue4 = this.getvalue("tracks", string, 0);
+    			if (base.startsWith("tracks")) {
+    				final int getvalue4 = this.getvalue("tracks", base, 0);
     				this.txy = new float[getvalue4];
     				this.tzy = new float[getvalue4];
     				this.tc = new int[getvalue4][3];
@@ -297,7 +277,7 @@ public class ContO
     				b2 = true;
     			}
     			if (b2) {
-    				if (string.startsWith("<track>")) {
+    				if (base.startsWith("<track>")) {
     					n2 = 1;
     					this.notwall[this.tnt] = false;
     					this.dam[this.tnt] = 1;
@@ -314,109 +294,103 @@ public class ContO
     					this.tc[this.tnt][1] = 0;
     					this.tc[this.tnt][2] = 0;    				}
     				if (n2 != 0) {
-    					if (string.startsWith("c")) {
-    						this.tc[this.tnt][0] = this.getvalue("c", string, 0);
-    						this.tc[this.tnt][1] = this.getvalue("c", string, 1);
-    						this.tc[this.tnt][2] = this.getvalue("c", string, 2);
+    					if (base.startsWith("c")) {
+    						this.tc[this.tnt][0] = this.getvalue("c", base, 0);
+    						this.tc[this.tnt][1] = this.getvalue("c", base, 1);
+    						this.tc[this.tnt][2] = this.getvalue("c", base, 2);
     					}
-    					if (string.startsWith("xy")) {
-    						this.txy[this.tnt] = this.getvalue("xy", string, 0);
+    					if (base.startsWith("xy")) {
+    						this.txy[this.tnt] = this.getvalue("xy", base, 0);
     					}
-    					if (string.startsWith("zy")) {
-    						this.tzy[this.tnt] = this.getvalue("zy", string, 0);
+    					if (base.startsWith("zy")) {
+    						this.tzy[this.tnt] = this.getvalue("zy", base, 0);
     					}
-    					if (string.startsWith("radx")) {
-    						this.tradx[this.tnt] = (int)(this.getvalue("radx", string, 0) * n4);
+    					if (base.startsWith("radx")) {
+    						this.tradx[this.tnt] = (int)(this.getvalue("radx", base, 0) * n4);
     					}
-    					if (string.startsWith("rady")) {
-    						this.trady[this.tnt] = (int)(this.getvalue("rady", string, 0) * n4);
+    					if (base.startsWith("rady")) {
+    						this.trady[this.tnt] = (int)(this.getvalue("rady", base, 0) * n4);
     					}
-    					if (string.startsWith("radz")) {
-    						this.tradz[this.tnt] = (int)(this.getvalue("radz", string, 0) * n4);
+    					if (base.startsWith("radz")) {
+    						this.tradz[this.tnt] = (int)(this.getvalue("radz", base, 0) * n4);
     					}
-    					if (string.startsWith("ty")) {
-    						this.ty[this.tnt] = (int)(this.getvalue("ty", string, 0) * n4);
+    					if (base.startsWith("ty")) {
+    						this.ty[this.tnt] = (int)(this.getvalue("ty", base, 0) * n4);
     					}
-    					if (string.startsWith("tx")) {
-    						this.tx[this.tnt] = (int)(this.getvalue("tx", string, 0) * n4);
+    					if (base.startsWith("tx")) {
+    						this.tx[this.tnt] = (int)(this.getvalue("tx", base, 0) * n4);
     					}
-    					if (string.startsWith("tz")) {
-    						this.tz[this.tnt] = (int)(this.getvalue("tz", string, 0) * n4);
+    					if (base.startsWith("tz")) {
+    						this.tz[this.tnt] = (int)(this.getvalue("tz", base, 0) * n4);
     					}
-    					if (string.startsWith("skid")) {
-    						this.skd[this.tnt] = this.getvalue("skid", string, 0);
+    					if (base.startsWith("skid")) {
+    						this.skd[this.tnt] = this.getvalue("skid", base, 0);
     					}
-    					if (string.startsWith("dam")) {
+    					if (base.startsWith("dam")) {
     						this.dam[this.tnt] = 3;
     					}
-    					if (string.startsWith("notwall")) {
+    					if (base.startsWith("notwall")) {
     						this.notwall[this.tnt] = true;
     					}
     				}
-    				if (string.startsWith("</track>")) {
+    				if (base.startsWith("</track>")) {
     					n2 = 0;
     					++this.tnt;
     				}
     			}
-    			if (string.startsWith("disp(")) {
-    				this.disp = this.getvalue("disp", string, 0);
+    			if (base.startsWith("disp(")) {
+    				this.disp = this.getvalue("disp", base, 0);
     			}
-    			if (string.startsWith("disline(")) {
-    				this.disline = this.getvalue("disline", string, 0) * 2;
+    			if (base.startsWith("disline(")) {
+    				this.disappearLine = this.getvalue("disline", base, 0) * 2;
     			}
-    			if (string.startsWith("shadow")) {
+    			if (base.startsWith("shadow")) {
     				this.shadow = true;
     			}
-    			if (string.startsWith("stonecold")) {
+    			if (base.startsWith("stonecold")) {
     				this.noline = true;
     			}
-    			if (string.startsWith("newstone")) {
+    			if (base.startsWith("newstone")) {
     				this.noline = true;
     				b3 = true;
     				n9 = 1;
     			}
-    			if (string.startsWith("decorative")) {
+    			if (base.startsWith("decorative")) {
     				this.decor = true;
     			}
-    			if (string.startsWith("road")) {
-    				b = true;
+    			if (base.startsWith("road")) {
+    				isRoad = true;
     			}
-    			if (string.startsWith("notroad")) {
-    				b = false;
+    			if (base.startsWith("notroad")) {
+    				isRoad = false;
     			}
-    			if (string.startsWith("grounded(")) {
-    				this.grounded = this.getvalue("grounded", string, 0) / 100.0f;
+    			if (base.startsWith("grounded(")) {
+    				this.grounded = this.getvalue("grounded", base, 0) / 100.0f;
     			}
-    			if (string.startsWith("div(")) {
-    				n4 = this.getvalue("div", string, 0) / 10.0f;
+    			if (base.startsWith("div(")) {
+    				n4 = this.getvalue("div", base, 0) / 10.0f;
     			}
-    			if (string.startsWith("idiv(")) {
-    				n4 = this.getvalue("idiv", string, 0) / 100.0f;
+    			if (base.startsWith("idiv(")) {
+    				n4 = this.getvalue("idiv", base, 0) / 100.0f;
     			}
-    			if (string.startsWith("iwid(")) {
-    				n5 = this.getvalue("iwid", string, 0) / 100.0f;
+    			if (base.startsWith("iwid(")) {
+    				n5 = this.getvalue("iwid", base, 0) / 100.0f;
     			}
-    			if (string.startsWith("ScaleX(")) {
-    				array2[0] = this.getvalue("ScaleX", string, 0) / 100.0f;
+    			if (base.startsWith("ScaleX(")) {
+    				array2[0] = this.getvalue("ScaleX", base, 0) / 100.0f;
     			}
-    			if (string.startsWith("ScaleY(")) {
-    				array2[1] = this.getvalue("ScaleY", string, 0) / 100.0f;
+    			if (base.startsWith("ScaleY(")) {
+    				array2[1] = this.getvalue("ScaleY", base, 0) / 100.0f;
     			}
-    			if (string.startsWith("ScaleZ(")) {
-    				array2[2] = this.getvalue("ScaleZ", string, 0) / 100.0f;
-    			}
-    			if (string.startsWith("gwgr(")) {
-    				getvalue3 = this.getvalue("gwgr", string, 0);
-    					if (getvalue3 < 0 && getvalue3 >= -15) {
-    						getvalue3 = -16;
-    					}
+    			if (base.startsWith("ScaleZ(")) {
+    				array2[2] = this.getvalue("ScaleZ", base, 0) / 100.0f;
     			}
     		}
     		dataInputStream.close();
     	}
     	catch (final Exception obj) {
     		if (!this.errd) {
-    			this.err = "Error While Loading 3D Model\n\nLine:     " + string + "\n\nError Detail:\n" + obj + "           \n \n";
+    			this.err = "Error While Loading 3D Model\n\nLine:     " + base + "\n\nError Detail:\n" + obj + "           \n \n";
     			System.out.println(this.err);
     			this.errd = true;
     		}
@@ -449,7 +423,7 @@ public class ContO
         this.dist = 0;
         this.maxR = 0;
         this.disp = 0;
-        this.disline = 14;
+        this.disappearLine = 14;
         this.shadow = false;
         this.noline = false;
         this.decor = false;
@@ -484,7 +458,7 @@ public class ContO
         this.npl = contO.npl;
         this.maxR = contO.maxR;
         this.disp = contO.disp;
-        this.disline = contO.disline;
+        this.disappearLine = contO.disappearLine;
         this.noline = contO.noline;
         this.shadow = contO.shadow;
         this.grounded = contO.grounded;
@@ -498,13 +472,12 @@ public class ContO
         	if (contO.p.get(i).master == 1) {
         		contO.p.get(i).n = 20;
         	}
-        	this.p.add(new Plane(this.m, this.t, contO.p.get(i).ox, contO.p.get(i).oz, contO.p.get(i).oy, contO.p.get(i).n, contO.p.get(i).oc, contO.p.get(i).glass, contO.p.get(i).gr, contO.p.get(i).fs, contO.p.get(i).wx, contO.p.get(i).wy, contO.p.get(i).wz, contO.disline, contO.p.get(i).bfase, contO.p.get(i).road, contO.p.get(i).light, contO.p.get(i).solo));
+        	this.p.add(new Plane(this.m, this.t, contO.p.get(i).ox, contO.p.get(i).oz, contO.p.get(i).oy, contO.p.get(i).n, contO.p.get(i).oc, contO.p.get(i).glass, contO.p.get(i).fs, contO.p.get(i).wx, contO.p.get(i).wy, contO.p.get(i).wz, contO.disappearLine, contO.p.get(i).bfase, contO.p.get(i).light, contO.p.get(i).solo));
 
-        	this.p.get(i).isFlip11 = contO.p.get(i).isFlip11;
-        	this.p.get(i).isFlip12 = contO.p.get(i).isFlip12;
-        	this.p.get(i).isFlip13 = contO.p.get(i).isFlip13;
-        	this.p.get(i).isOutline10 = contO.p.get(i).isOutline10;
+        	this.p.get(i).isFlip = contO.p.get(i).isFlip;
+        	this.p.get(i).isOutlineGlow = contO.p.get(i).isOutlineGlow;
         	this.p.get(i).isElectric = contO.p.get(i).isElectric;
+        	this.p.get(i).isRoad = contO.p.get(i).isRoad;
 
         }
         this.x = x2;
@@ -595,7 +568,7 @@ public class ContO
         this.dist = 0;
         this.maxR = 0;
         this.disp = 0;
-        this.disline = 14;
+        this.disappearLine = 14;
         this.shadow = false;
         this.noline = false;
         this.decor = false;
@@ -635,7 +608,7 @@ public class ContO
         this.zy = 0;
         this.grat = 0;
         this.sprkat = 0;
-        this.disline = 4;
+        this.disappearLine = 4;
         this.noline = true;
         this.shadow = false;
         this.grounded = 115.0f;
@@ -762,7 +735,8 @@ public class ContO
                     array6[l] = (int)((this.m.cpol[l] + this.m.cgrnd[l]) / (2.2f + n20 - n17));
                 }
             }
-            this.p.add(k, new Plane(this.m, this.t, array7, array9, array8, 6, array6, 3, -8, 0, 0, 0, 0, this.disline, 0, true, 0, false));
+            this.p.add(k, new Plane(this.m, this.t, array7, array9, array8, 6, array6, 3, 0, 0, 0, 0, this.disappearLine, 0, 0, false));
+            this.p.get(k).isRoad = true;
         }
         final float n21 = (float)(0.02 * random.nextFloat());
         for (int n22 = 0; n22 < 3; ++n22) {
@@ -773,7 +747,8 @@ public class ContO
                 array6[n22] = (int)((this.m.cpol[n22] + this.m.cgrnd[n22]) / (2.15f + n21));
             }
         }
-        this.p.add(4, new Plane(this.m, this.t, array3, array4, array5, 8, array6, 3, -8, 0, 0, 0, 0, this.disline, 0, true, 0, false));
+        this.p.add(4, new Plane(this.m, this.t, array3, array4, array5, 8, array6, 3, 0, 0, 0, 0, this.disappearLine, 0, 0, false));
+        this.p.get(4).isRoad = true;
         final float[] array10 = new float[2];
         final float[] array11 = new float[2];
         for (int n23 = 0; n23 < 4; ++n23) {
@@ -896,7 +871,7 @@ public class ContO
         int up = Utils.ys(contY[0] + this.maxR, contZ[0]);
         int down = Utils.ys(contY[0] - this.maxR, contZ[0]);
         int apparentSize = Utils.xs(contX[0] + this.maxR, contZ[0]) - Utils.xs(contX[0] - this.maxR, contZ[0]);
-        if (left > Medium.iw && right < Medium.w && contZ[0] > -this.maxR && (contZ[0] < this.m.fade[this.disline] + this.maxR || this.m.trk) && (apparentSize > this.disp || this.m.trk) && (!this.decor || !this.m.trk)) {
+        if (left > Medium.iw && right < Medium.w && contZ[0] > -this.maxR && (contZ[0] < this.m.fade[this.disappearLine] + this.maxR || this.m.trk) && (apparentSize > this.disp || this.m.trk) && (!this.decor || !this.m.trk)) {
             if (this.shadow) {
                 if (!this.m.crs) {
                     if (contZ[0] < 2000) {
@@ -988,7 +963,7 @@ public class ContO
                     this.p.get(n17).normal();
                 }
                 for (int n17 = 0; n17 < this.npl; ++n17) {
-                    this.p.get(n17).d(graphics2D, this, this.noline, apparentSize);
+                    this.p.get(n17).d(graphics2D, this, apparentSize);
                 }
                 
                 if (this.shadow) {

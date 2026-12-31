@@ -50,7 +50,7 @@ public class Medium
     boolean td;
     int bcxz;
     boolean bt;
-    int vxz;
+    float vxz;
     int adv;
     boolean vert;
     int lastmaf;
@@ -387,11 +387,11 @@ public class Medium
             }
         }
         float amp = this.adv;
-        if (counting && amp < 1300) {
+        if (counting && amp > 1300) {
             amp = 1300;
         }
         if (amp < 1000) {
-            amp = 1000;
+        	amp = 1000;
         }
         Medium.y = contO.y - this.adv;
         if (Medium.y > -contO.grat) {
@@ -407,15 +407,12 @@ public class Medium
             this.vxz += 2;
         }
         else {
-            this.vxz += 4;
+            this.vxz += 3.2F;
         }
         int ad = 0;
         float y = Medium.y;
         if (y > 0) {
             y = 0;
-        }
-        if (contO.y - y - Medium.scrnY < 0) {
-            ad = -180;
         }
         float rzy = 90 + ad - (float) Math.toDegrees(Math.atan(Math.sqrt((contO.z - Medium.z) * (contO.z - Medium.z) + (contO.x - Medium.x - Medium.scrnX) * (contO.x - Medium.x - Medium.scrnX)) / (contO.y - y - Medium.scrnY)));
         
@@ -441,13 +438,13 @@ public class Medium
         if (contO.y - this.adv > 10) {
             this.vert = false;
         }
-        int n = 500 + this.adv;
-        if (n < 1000) {
-            n = 1000;
+        int amp = 500 + this.adv;
+        if (amp < 1000) {
+            amp = 1000;
         }
         final float y = contO.y - this.adv;
-        final float x = contO.x + ((contO.x - n - contO.x) * Utils.cos(this.vxz));
-        final float z = contO.z + ((contO.x - n - contO.x) * Utils.sin(this.vxz));
+        final float x = contO.x - (amp * Utils.sin(xz)) - Medium.scrnX;
+        final float z = contO.z - (amp * Utils.cos(-xz));
         int n2 = 0;
         if (Math.abs(y - Medium.y) > this.fvect) {
             if (Medium.y < y) {
@@ -495,12 +492,12 @@ public class Medium
         while (this.vxz > 360) {
             this.vxz -= 360;
         }
-        int i = -this.vxz + 90;
+        float i = -this.vxz + 90;
         int n3 = 0;
         if (contO.x - Medium.x - Medium.scrnX > 0) {
             n3 = 180;
         }
-        float j = (float) -(90 + n3 + Math.atan((contO.z - Medium.z) / (contO.x - Medium.x - Medium.scrnX)) / 0.017453292519943295);
+        float j = (float) -(90 + n3 + Math.toDegrees(Math.atan((contO.z - Medium.z) / (contO.x - Medium.x - Medium.scrnX))));
         float y2 = Medium.y;
         int n4 = 0;
         if (y2 > 0) {
@@ -512,7 +509,7 @@ public class Medium
         final float n5 = (float) Math.sqrt((contO.z - Medium.z) * (contO.z - Medium.z) + (contO.x - Medium.x - Medium.scrnX) * (contO.x - Medium.x - Medium.scrnX));
         float n6 = 25;
         if (n5 != 0) {
-            n6 = (float) (90 + n4 - Math.atan(n5 / (contO.y - y2 - Medium.scrnY)) / 0.017453292519943295);
+            n6 = (float) (90 + n4 - Math.toDegrees(Math.atan(n5 / (contO.y - y2 - Medium.scrnY))));
         }
         while (i < 0) {
             i += 360;
@@ -570,9 +567,9 @@ public class Medium
     }
     
     public void transaround(final ContO contO, final ContO contO2, final int n) {
-        final float n2 = (contO.x * (20 - n) + contO2.x * n) / 20;
-        final float n3 = (contO.y * (20 - n) + contO2.y * n) / 20;
-        final float n4 = (contO.z * (20 - n) + contO2.z * n) / 20;
+        final float camX = (contO.x * (20 - n) + contO2.x * n) * .05F;
+        final float camY = (contO.y * (20 - n) + contO2.y * n) * .05F;
+        final float camZ = (contO.z * (20 - n) + contO2.z * n) * .05F;
         if (!this.vert) {
             this.adv += 2;
         }
@@ -585,26 +582,27 @@ public class Medium
         if (this.adv < -500) {
             this.vert = false;
         }
-        int n5 = 500 + this.adv;
-        if (n5 < 1000) {
-            n5 = 1000;
+        int amp = 500 + this.adv;
+        if (amp < 1000) {
+            amp = 1000;
         }
-        Medium.y = n3 - this.adv;
+        Medium.y = camY - this.adv;
         if (Medium.y > 10) {
             this.vert = false;
         }
-        Medium.x = n2 + ((n2 - n5 - n2) * Utils.cos(this.vxz));
-        Medium.z = n4 + ((n2 - n5 - n2) * Utils.sin(this.vxz));
+        Medium.x = camX - (amp * Utils.cos(xz)) - Medium.scrnX;
+        Medium.z = camZ - (amp * Utils.sin(xz));
+
         this.vxz += 2;
-        int n6 = 0;
-        float y = Medium.y;
-        if (y > 0) {
-            y = 0;
+        int xz180 = 0;
+        float camYcopy = Medium.y;
+        if (camYcopy > 0) {
+            camYcopy = 0;
         }
-        if (n3 - y - Medium.scrnY < 0) {
-            n6 = -180;
+        if (camY - camYcopy - Medium.scrnY < 0) {
+            xz180 = -180;
         }
-        final float n7 = (float) (90 + n6 - Math.atan(Math.sqrt((n4 - Medium.z) * (n4 - Medium.z) + (n2 - Medium.x - Medium.scrnX) * (n2 - Medium.x - Medium.scrnX)) / (n3 - y - Medium.scrnY)) / 0.017453292519943295);
+        final float n7 = (float) (90 + xz180 - Math.toDegrees(Math.atan(Math.sqrt((camZ - Medium.z) * (camZ - Medium.z) + (camX - Medium.x - Medium.scrnX) * (camX - Medium.x - Medium.scrnX)) / (camY - camYcopy - Medium.scrnY))));
         Medium.xz = -this.vxz + 90;
         Medium.zy += (n7 - Medium.zy) / 10;
     }
@@ -647,9 +645,10 @@ public class Medium
         }
         n += this.bcxz;
         Medium.xz = -n;
-        Medium.x = contO.x - Medium.scrnX + (contO.maxR + dist[view % 3]) * Utils.sin(n);
-        Medium.z = contO.z - (contO.maxR + dist[view % 3]) * Utils.cos(n);
-        Medium.y = contO.y - Medium.scrnY - (contO.maxR + dist[view % 3]) * Utils.sin(20);
+        float amp = (contO.maxR + dist[view % 3]);
+        Medium.x = contO.x - Medium.scrnX + amp * Utils.sin(n);
+        Medium.z = contO.z - amp * Utils.cos(n);
+        Medium.y = contO.y - Medium.scrnY - amp * Utils.sin(20);
     }
     
     public void getfollow(final ContO contO, float cxz, final int n2) {
