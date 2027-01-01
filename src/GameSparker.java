@@ -10,6 +10,8 @@ import java.util.zip.ZipInputStream;
 import java.io.DataInputStream;
 import java.io.FileInputStream;
 import java.io.File;
+import java.util.ArrayList;
+import java.util.Collections;
 import java.awt.Component;
 import java.awt.image.BufferedImage;
 import java.awt.AlphaComposite;
@@ -64,8 +66,8 @@ public class GameSparker extends Applet implements Runnable
         this.bufferY = 0;
         this.bufferW = 0;
         this.bufferH = 0;
-        this.apmult = 1.0f;
-        this.reqmult = 0.0f;
+        this.apmult = 1F;
+        this.reqmult = 0F;
         this.chkbx = new Image[2];
         this.u = new Control[8];
         this.mouses = 0;
@@ -115,8 +117,8 @@ public class GameSparker extends Applet implements Runnable
         System.gc();
         boolean startFrame = false;
         long lastTime = 0;
-        int nfr = 0;
-        int n7 = 0;
+        int newFrame = 0;
+        int recorderCursor = 0;
         int recordTimer = 0;
         int n9 = 0;
         int n10 = 0;
@@ -331,54 +333,7 @@ public class GameSparker extends Applet implements Runnable
                     if (medium.hit == 5000 && this.mvect < 40) {
                         ++this.mvect;
                     }
-                    int n12 = 0;
-                    final int[] array4 = new int[this.notb];
-                    for (int j = xt.nplayers; j < this.notb; ++j) {
-                        if (totalContOStorage[j].dist != 0) {
-                            array4[n12] = j;
-                            ++n12;
-                        }
-                        else {
-                            totalContOStorage[j].d(this.rd);
-                        }
-                    }
-                    final int[] array5 = new int[n12];
-                    for (int k = 0; k < n12; ++k) {
-                        array5[k] = 0;
-                    }
-                    for (int l = 0; l < n12; ++l) {
-                        for (int n13 = l + 1; n13 < n12; ++n13) {
-                            if (totalContOStorage[array4[l]].dist != totalContOStorage[array4[n13]].dist) {
-                                if (totalContOStorage[array4[l]].dist < totalContOStorage[array4[n13]].dist) {
-                                    final int[] array6 = array5;
-                                    final int n14 = l;
-                                    ++array6[n14];
-                                }
-                                else {
-                                    final int[] array7 = array5;
-                                    final int n15 = n13;
-                                    ++array7[n15];
-                                }
-                            }
-                            else if (n13 > l) {
-                                final int[] array8 = array5;
-                                final int n16 = l;
-                                ++array8[n16];
-                            }
-                            else {
-                                final int[] array9 = array5;
-                                final int n17 = n13;
-                                ++array9[n17];
-                            }
-                        }
-                    }
-                    for (int n18 = 0; n18 < n12; ++n18) {
-                        for (int n19 = 0; n19 < n12; ++n19) {
-                            if (array5[n19] == n18) {
-                                totalContOStorage[array4[n19]].d(this.rd);
-                            }
-                        }
-                    }
+                    this.drawContOsByDistance(totalContOStorage, xt.nplayers, this.notb);
                 }
                     xt.ctachm(this.xm, this.ym, this.mouses, this.u[0]);
                 if (this.mouses == 2) {
@@ -403,40 +358,7 @@ public class GameSparker extends Applet implements Runnable
                     }
                 }
                 medium.d(this.rd);
-                int n34 = 0;
-                final int[] array16 = new int[this.nob];
-                for (int n35 = 0; n35 < this.nob; ++n35) {
-                    if (totalContOStorage[n35].dist != 0) {
-                        array16[n34] = n35;
-                        ++n34;
-                    }
-                    else {
-                        totalContOStorage[n35].d(this.rd);
-                    }
-                }
-                final int[] array17 = new int[n34];
-                final int[] array18 = new int[n34];
-                for (int n36 = 0; n36 < n34; ++n36) {
-                    array17[n36] = 0;
-                }
-                for (int n37 = 0; n37 < n34; ++n37) {
-                    for (int n38 = n37 + 1; n38 < n34; ++n38) {
-                        if (totalContOStorage[array16[n37]].dist < totalContOStorage[array16[n38]].dist) {
-                            final int[] array19 = array17;
-                            final int n39 = n37;
-                            ++array19[n39];
-                        }
-                        else {
-                            final int[] array20 = array17;
-                            final int n40 = n38;
-                            ++array20[n40];
-                        }
-                    }
-                    array18[array17[n37]] = n37;
-                }
-                for (int n41 = 0; n41 < n34; ++n41) {
-                    totalContOStorage[array16[array18[n41]]].d(this.rd);
-                }
+                this.drawContOsByDistance(totalContOStorage, 0, this.nob);
                 //xt.pauseimage(this.offImage);
                 if (xt.starcnt == 0) {
                 	
@@ -520,69 +442,22 @@ public class GameSparker extends Applet implements Runnable
                 }
             }
             if (xt.fase == -1) {
-                if (n7 == 0) {
+                if (recorderCursor == 0) {
                     for (int n67 = 0; n67 < xt.nplayers; ++n67) {
                         record.ocar[n67] = new ContO(totalContOStorage[n67], 0, 0, 0, 0);
                         totalContOStorage[n67] = new ContO(record.car[0][n67], 0, 0, 0, 0);
                     }
                 }
                 medium.d(this.rd);
-                int n68 = 0;
-                final int[] array26 = new int[this.nob];
-                for (int n69 = 0; n69 < this.nob; ++n69) {
-                    if (totalContOStorage[n69].dist != 0) {
-                        array26[n68] = n69;
-                        ++n68;
-                    }
-                    else {
-                        totalContOStorage[n69].d(this.rd);
-                    }
-                }
-                final int[] array27 = new int[n68];
-                for (int n70 = 0; n70 < n68; ++n70) {
-                    array27[n70] = 0;
-                }
-                for (int n71 = 0; n71 < n68; ++n71) {
-                    for (int n72 = n71 + 1; n72 < n68; ++n72) {
-                        if (totalContOStorage[array26[n71]].dist != totalContOStorage[array26[n72]].dist) {
-                            if (totalContOStorage[array26[n71]].dist < totalContOStorage[array26[n72]].dist) {
-                                final int[] array28 = array27;
-                                final int n73 = n71;
-                                ++array28[n73];
-                            }
-                            else {
-                                final int[] array29 = array27;
-                                final int n74 = n72;
-                                ++array29[n74];
-                            }
-                        }
-                        else if (n72 > n71) {
-                            final int[] array30 = array27;
-                            final int n75 = n71;
-                            ++array30[n75];
-                        }
-                        else {
-                            final int[] array31 = array27;
-                            final int n76 = n72;
-                            ++array31[n76];
-                        }
-                    }
-                }
-                for (int n77 = 0; n77 < n68; ++n77) {
-                    for (int n78 = 0; n78 < n68; ++n78) {
-                        if (array27[n78] == n77) {
-                            totalContOStorage[array26[n78]].d(this.rd);
-                        }
-                    }
-                }
+                this.drawContOsByDistance(totalContOStorage, 0, this.nob);
                 if (this.u[0].enter || this.u[0].handb || this.mouses == 1) {
-                    n7 = 299;
+                    recorderCursor = 299;
                     this.u[0].enter = false;
                     this.u[0].handb = false;
                     this.mouses = 0;
                 }
                 for (int n79 = 0; n79 < xt.nplayers; ++n79) {
-                    if (record.fix[n79] == n7) {
+                    if (record.fix[n79] == recorderCursor) {
                         if (totalContOStorage[n79].dist == 0) {
                             totalContOStorage[n79].fcnt = 8;
                         }
@@ -594,13 +469,13 @@ public class GameSparker extends Applet implements Runnable
                         totalContOStorage[n79] = new ContO(totalContOModels[array3[n79].cn], 0, 0, 0, 0);
                         record.cntdest[n79] = 0;
                     }
-                    if (n7 == 299) {
+                    if (recorderCursor == 299) {
                         totalContOStorage[n79] = new ContO(record.ocar[n79], 0, 0, 0, 0);
                     }
-                    record.play(totalContOStorage[n79], array3[n79], n79, n7);
+                    record.play(totalContOStorage[n79], array3[n79], n79, recorderCursor);
                 }
-                if (++n7 == 300) {
-                    n7 = 0;
+                if (++recorderCursor == 300) {
+                    recorderCursor = 0;
                     xt.fase = -6;
                 }
                 else {
@@ -625,20 +500,20 @@ public class GameSparker extends Applet implements Runnable
                     else {
                         medium.vert = true;
                     }
-                    medium.adv = (int)(900.0f * medium.random());
-                    medium.vxz = (int)(360.0f * medium.random());
-                    n7 = 0;
+                    medium.adv = (int)(900F * medium.random());
+                    medium.vxz = (int)(360F * medium.random());
+                    recorderCursor = 0;
                     xt.fase = -3;
                     recordTimer = 0;
                     n9 = 0;
                 }
                 else {
-                    n7 = -2;
+                    recorderCursor = -2;
                     xt.fase = -4;
                 }
             }
             if (xt.fase == -3) {
-                if (n7 == 0) {
+                if (recorderCursor == 0) {
                     if (record.wasted == 0) {
                         if (record.whenwasted == 229) {
                             n10 = 67;
@@ -646,7 +521,7 @@ public class GameSparker extends Applet implements Runnable
                             medium2.vxz += 90;
                         }
                         else {
-                            n10 = (int)(medium.random() * 4.0f);
+                            n10 = (int)(medium.random() * 4F);
                             if (n10 == 1 || n10 == 3) {
                                 n10 = 69;
                             }
@@ -664,56 +539,9 @@ public class GameSparker extends Applet implements Runnable
                     }
                 }
                 medium.d(this.rd);
-                int n81 = 0;
-                final int[] array32 = new int[200];
-                for (int n82 = 0; n82 < this.nob; ++n82) {
-                    if (totalContOStorage[n82].dist != 0) {
-                        array32[n81] = n82;
-                        ++n81;
-                    }
-                    else {
-                        totalContOStorage[n82].d(this.rd);
-                    }
-                }
-                final int[] array33 = new int[n81];
-                for (int n83 = 0; n83 < n81; ++n83) {
-                    array33[n83] = 0;
-                }
-                for (int n84 = 0; n84 < n81; ++n84) {
-                    for (int n85 = n84 + 1; n85 < n81; ++n85) {
-                        if (totalContOStorage[array32[n84]].dist != totalContOStorage[array32[n85]].dist) {
-                            if (totalContOStorage[array32[n84]].dist < totalContOStorage[array32[n85]].dist) {
-                                final int[] array34 = array33;
-                                final int n86 = n84;
-                                ++array34[n86];
-                            }
-                            else {
-                                final int[] array35 = array33;
-                                final int n87 = n85;
-                                ++array35[n87];
-                            }
-                        }
-                        else if (n85 > n84) {
-                            final int[] array36 = array33;
-                            final int n88 = n84;
-                            ++array36[n88];
-                        }
-                        else {
-                            final int[] array37 = array33;
-                            final int n89 = n85;
-                            ++array37[n89];
-                        }
-                    }
-                }
-                for (int n90 = 0; n90 < n81; ++n90) {
-                    for (int n91 = 0; n91 < n81; ++n91) {
-                        if (array33[n91] == n90) {
-                            totalContOStorage[array32[n91]].d(this.rd);
-                        }
-                    }
-                }
+                this.drawContOsByDistance(totalContOStorage, 0, this.nob);
                 for (int n92 = 0; n92 < xt.nplayers; ++n92) {
-                    if (record.hfix[n92] == n7) {
+                    if (record.hfix[n92] == recorderCursor) {
                         if (totalContOStorage[n92].dist == 0) {
                             totalContOStorage[n92].fcnt = 8;
                         }
@@ -725,20 +553,20 @@ public class GameSparker extends Applet implements Runnable
                         totalContOStorage[n92] = new ContO(totalContOModels[array3[n92].cn], 0, 0, 0, 0);
                         record.cntdest[n92] = 0;
                     }
-                    record.playh(totalContOStorage[n92], array3[n92], n92, n7, xt.im);
+                    record.playh(totalContOStorage[n92], array3[n92], n92, recorderCursor, xt.im);
                 }
-                if (n9 == 2 && n7 == 299) {
+                if (n9 == 2 && recorderCursor == 299) {
                     this.u[0].enter = true;
                 }
                 if (this.u[0].enter || this.u[0].handb) {
                     xt.fase = -4;
                     this.u[0].enter = false;
                     this.u[0].handb = false;
-                    n7 = -7;
+                    recorderCursor = -7;
                 }
                 else {
-                    xt.levelhigh(record.wasted, record.whenwasted, record.closefinish, n7, checkPoints.stage);
-                    if (n7 == 0 || n7 == 1 || n7 == 2) {
+                    xt.levelhigh(record.wasted, record.whenwasted, record.closefinish, recorderCursor, checkPoints.stage);
+                    if (recorderCursor == 0 || recorderCursor == 1 || recorderCursor == 2) {
                         this.rd.setColor(Color.BLACK);
                         this.rd.fillRect(0, 0, 800, 450);
                     }
@@ -757,11 +585,11 @@ public class GameSparker extends Applet implements Runnable
                             if (recordTimer == 20) {
                                 medium.around(totalContOStorage[record.wasted], false);
                             }
-                            if (n7 > record.whenwasted && recordTimer != 20) {
+                            if (recorderCursor > record.whenwasted && recordTimer != 20) {
                                 ++recordTimer;
                             }
-                            if ((recordTimer == 0 || recordTimer == 20) && ++n7 == 300) {
-                                n7 = 0;
+                            if ((recordTimer == 0 || recordTimer == 20) && ++recorderCursor == 300) {
+                                recorderCursor = 0;
                                 recordTimer = 0;
                                 ++n9;
                             }
@@ -788,17 +616,17 @@ public class GameSparker extends Applet implements Runnable
                             if (recordTimer == 60) {
                                 medium.around(totalContOStorage[record.wasted], false);
                             }
-                            if (n7 > 160 && recordTimer < 20) {
+                            if (recorderCursor > 160 && recordTimer < 20) {
                                 ++recordTimer;
                             }
-                            if (n7 > 230 && recordTimer < 40) {
+                            if (recorderCursor > 230 && recordTimer < 40) {
                                 ++recordTimer;
                             }
-                            if (n7 > 280 && recordTimer < 60) {
+                            if (recorderCursor > 280 && recordTimer < 60) {
                                 ++recordTimer;
                             }
-                            if ((recordTimer == 0 || recordTimer == 20 || recordTimer == 40 || recordTimer == 60) && ++n7 == 300) {
-                                n7 = 0;
+                            if ((recordTimer == 0 || recordTimer == 20 || recordTimer == 40 || recordTimer == 60) && ++recorderCursor == 300) {
+                                recorderCursor = 0;
                                 recordTimer = 0;
                                 ++n9;
                             }
@@ -831,20 +659,20 @@ public class GameSparker extends Applet implements Runnable
                             if (recordTimer == 80) {
                                 medium.around(totalContOStorage[xt.im], false);
                             }
-                            if (n7 > 90 && recordTimer < 20) {
+                            if (recorderCursor > 90 && recordTimer < 20) {
                                 ++recordTimer;
                             }
-                            if (n7 > 160 && recordTimer < 40) {
+                            if (recorderCursor > 160 && recordTimer < 40) {
                                 ++recordTimer;
                             }
-                            if (n7 > 230 && recordTimer < 60) {
+                            if (recorderCursor > 230 && recordTimer < 60) {
                                 ++recordTimer;
                             }
-                            if (n7 > 280 && recordTimer < 80) {
+                            if (recorderCursor > 280 && recordTimer < 80) {
                                 ++recordTimer;
                             }
-                            if ((recordTimer == 0 || recordTimer == 20 || recordTimer == 40 || recordTimer == 60 || recordTimer == 80) && ++n7 == 300) {
-                                n7 = 0;
+                            if ((recordTimer == 0 || recordTimer == 20 || recordTimer == 40 || recordTimer == 60 || recordTimer == 80) && ++recorderCursor == 300) {
+                                recorderCursor = 0;
                                 recordTimer = 0;
                                 ++n9;
                             }
@@ -860,7 +688,7 @@ public class GameSparker extends Applet implements Runnable
                             this.rd.fillRect(0, 0, 800, 450);
                         }
                         if (n10 == 30 && recordTimer >= 1 && recordTimer < 30) {
-                            if (recordTimer % (int)(2.0f + medium.random() * 3.0f) == 0 && n11 == 0) {
+                            if (recordTimer % (int)(2F + medium.random() * 3F) == 0 && n11 == 0) {
                                 this.rd.setColor(Color.WHITE);
                                 this.rd.fillRect(0, 0, 800, 450);
                                 n11 = 1;
@@ -869,12 +697,12 @@ public class GameSparker extends Applet implements Runnable
                                 n11 = 0;
                             }
                         }
-                        if (n7 > record.whenwasted && recordTimer != n10) {
+                        if (recorderCursor > record.whenwasted && recordTimer != n10) {
                             ++recordTimer;
                         }
                         medium.around(totalContOStorage[xt.im], false);
-                        if ((recordTimer == 0 || recordTimer == n10) && ++n7 == 300) {
-                            n7 = 0;
+                        if ((recordTimer == 0 || recordTimer == n10) && ++recorderCursor == 300) {
+                            recorderCursor = 0;
                             recordTimer = 0;
                             ++n9;
                         }
@@ -882,7 +710,7 @@ public class GameSparker extends Applet implements Runnable
                 }
             }
             if (xt.fase == -4) {
-                if (n7 == 0) {
+                if (recorderCursor == 0) {
                     xt.sendwin(checkPoints);
                     if (xt.winner && checkPoints.stage != 32 && checkPoints.stage == xt.stagbeat) {
                     	xt.stagbeat++;
@@ -890,17 +718,17 @@ public class GameSparker extends Applet implements Runnable
                     	xt.stagbeat--;
                     }
                 }
-                if (n7 <= 0) {
+                if (recorderCursor <= 0) {
                     this.rd.drawImage(xt.madness, 289, 30, null);
                     this.rd.drawImage(xt.dude[0], 135, 10, null);
                 }
-                if (n7 >= 0) {
+                if (recorderCursor >= 0) {
                     if (xt.winner)
-                    	xt.fleximage(this.offImage, n7);
+                    	xt.fleximage2(this.offImage, recorderCursor);
                     else
-                    	xt.fleximage2(this.offImage, n7);
+                    	xt.fleximage(this.offImage, recorderCursor);
                 }
-                if (++n7 == 7) {
+                if (++recorderCursor == 7) {
                     xt.fase = -5;
                 }
             }
@@ -912,6 +740,9 @@ public class GameSparker extends Applet implements Runnable
             }
             if (xt.fase == -7) {
                 xt.pausedgame(checkPoints.stage, this.u[0], record);
+                if (recorderCursor != 0) {
+                    recorderCursor = 0;
+                }
                 xt.ctachm(this.xm, this.ym, this.mouses, this.u[0]);
                 if (this.mouses == 2) {
                     this.mouses = 0;
@@ -922,7 +753,7 @@ public class GameSparker extends Applet implements Runnable
             }
             if (xt.fase == -8) {
                 xt.cantreply();
-                if (++n7 == 150 || this.u[0].enter || this.u[0].handb || this.mouses == 1) {
+                if (++recorderCursor == 150 || this.u[0].enter || this.u[0].handb || this.mouses == 1) {
                     xt.fase = -7;
                     this.mouses = 0;
                     this.u[0].enter = false;
@@ -954,13 +785,13 @@ public class GameSparker extends Applet implements Runnable
             boolean isGaming = (xt.fase == 0 || xt.fase == -1 || xt.fase == -3);
             if (isGaming && !startFrame) {
             	startFrame = !startFrame;
-            	actat = 350;
+            	actat = 430;
             } else if (!isGaming && startFrame) {
             	startFrame = !startFrame;
             	actat = 350;
             }
-            	if (nfr == 10) {
-            		if (endTime - lastTime < (isGaming ? 400 : 400)) {
+            	if (newFrame == 10) {
+            		if (endTime - lastTime < (isGaming ? 500 : 400)) {
             			actat++;
             		}
             		else {
@@ -971,10 +802,10 @@ public class GameSparker extends Applet implements Runnable
             		}
             		if (xt.starcnt == 0 && isGaming) medium.adjstfade(actat);
             		lastTime = startTime;
-            		nfr = 0;
+            		newFrame = 0;
             	}
             	else {
-            		++nfr;
+            		++newFrame;
             	}
             if (this.exwist) {
                 System.gc();
@@ -997,21 +828,37 @@ public class GameSparker extends Applet implements Runnable
             catch (final InterruptedException ex) {}
         }
     }
+
+    private void drawContOsByDistance(final ContO[] contOs, final int start, final int end) {
+        final ArrayList<ContO> sortedContOs = new ArrayList<ContO>();
+        for (int i = start; i < end; ++i) {
+            if (contOs[i].dist == 0) {
+                contOs[i].d(this.rd);
+            }
+            else {
+                sortedContOs.add(contOs[i]);
+            }
+        }
+        Collections.sort(sortedContOs, Collections.reverseOrder());
+        for (final ContO contO : sortedContOs) {
+            contO.d(this.rd);
+        }
+    }
     
     @Override
     public void paint(final Graphics graphics) {
         final Graphics2D graphics2D = (Graphics2D)graphics;
         // Always scale offImage to fit inside the window
-        float scaleW = this.getWidth() / 800.0f;
-        float scaleH = this.getHeight() / 450.0f;
+        float scaleW = this.getWidth() / 800F;
+        float scaleH = this.getHeight() / 450F;
         this.apmult = Math.min(scaleW, scaleH);
         if (this.apmult < 0.01f) {
             this.apmult = 0.01f;
         }
-        this.bufferX = (int)(this.getWidth() / 2 - 400.0f * this.apmult);
-        this.bufferY = (int)(this.getHeight() / 2 - 225.0f * this.apmult);
-        this.bufferW = (int)(800.0f * this.apmult);
-        this.bufferH = (int)(450.0f * this.apmult);
+        this.bufferX = (int)(this.getWidth() / 2 - 400F * this.apmult);
+        this.bufferY = (int)(this.getHeight() / 2 - 225F * this.apmult);
+        this.bufferW = (int)(800F * this.apmult);
+        this.bufferH = (int)(450F * this.apmult);
         int shakX = 0;
         int shakY = 0;
         if (Madness.moto == 1 && this.shaka > 0) {
@@ -1019,13 +866,13 @@ public class GameSparker extends Applet implements Runnable
         	shakY = (int)((this.shaka * 2 * Math.random() - this.shaka) * this.apmult);
             --this.shaka;
         }
-        	if (Madness.smooth == 1 && this.apmult != 1.0f) {
+        	if (Madness.smooth == 1 && this.apmult != 1F) {
         		graphics2D.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR);
         	} else {
         		graphics2D.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_NEAREST_NEIGHBOR);
         	}
         	if (Madness.moto == 1) {
-        		graphics2D.setComposite(AlphaComposite.getInstance(3, this.mvect / 100.0f));
+        		graphics2D.setComposite(AlphaComposite.getInstance(3, this.mvect / 100F));
         		this.rd.setRenderingHint(RenderingHints.KEY_ALPHA_INTERPOLATION, RenderingHints.VALUE_ALPHA_INTERPOLATION_SPEED);
         		graphics2D.drawImage(this.offImage, this.bufferX + shakX, this.bufferY + shakY, bufferW, bufferH, this);
 
@@ -1056,12 +903,12 @@ public class GameSparker extends Applet implements Runnable
     
     public void movefield(final Component component, int x, int y, final int width, final int height) {
         if (width == 360 || width == 576) {
-            x = (int)(x * this.apmult + this.bufferX + component.getWidth() / 2 * (this.apmult - 1.0f));
-            y = (int)(y * this.apmult + this.bufferY + 12.0f * (this.apmult - 1.0f));
+            x = (int)(x * this.apmult + this.bufferX + component.getWidth() / 2 * (this.apmult - 1F));
+            y = (int)(y * this.apmult + this.bufferY + 12F * (this.apmult - 1F));
         }
         else {
             x = (int)(x * this.apmult + this.bufferX);
-            y = (int)(y * this.apmult + this.bufferY + 12.0f * (this.apmult - 1.0f));
+            y = (int)(y * this.apmult + this.bufferY + 12F * (this.apmult - 1F));
         }
         if (component.getX() != x || component.getY() != y) {
             component.setBounds(x, y, width, height);
@@ -1077,12 +924,12 @@ public class GameSparker extends Applet implements Runnable
                         textField.requestFocus();
                     }
                     if (width == 360 || width == 576) {
-                        n = (int)(n * this.apmult + this.bufferX + textField.getWidth() / 2 * (this.apmult - 1.0f));
-                        n2 = (int)(n2 * this.apmult + this.bufferY + 12.0f * (this.apmult - 1.0f));
+                        n = (int)(n * this.apmult + this.bufferX + textField.getWidth() / 2 * (this.apmult - 1F));
+                        n2 = (int)(n2 * this.apmult + this.bufferY + 12F * (this.apmult - 1F));
                     }
                     else {
                         n = (int)(n * this.apmult + this.bufferX);
-                        n2 = (int)(n2 * this.apmult + this.bufferY + 12.0f * (this.apmult - 1.0f));
+                        n2 = (int)(n2 * this.apmult + this.bufferY + 12F * (this.apmult - 1F));
                     }
                     if (textField.getX() != n || textField.getY() != n2) {
                         textField.setBounds(n, n2, width, height);
@@ -1116,12 +963,12 @@ public class GameSparker extends Applet implements Runnable
                     textArea.requestFocus();
                 }
                 if (width == 360 || width == 576) {
-                    n = (int)(n * this.apmult + this.bufferX + textArea.getWidth() / 2 * (this.apmult - 1.0f));
-                    n2 = (int)(n2 * this.apmult + this.bufferY + 12.0f * (this.apmult - 1.0f));
+                    n = (int)(n * this.apmult + this.bufferX + textArea.getWidth() / 2 * (this.apmult - 1F));
+                    n2 = (int)(n2 * this.apmult + this.bufferY + 12F * (this.apmult - 1F));
                 }
                 else {
                     n = (int)(n * this.apmult + this.bufferX);
-                    n2 = (int)(n2 * this.apmult + this.bufferY + 12.0f * (this.apmult - 1.0f));
+                    n2 = (int)(n2 * this.apmult + this.bufferY + 12F * (this.apmult - 1F));
                 }
                 if (textArea.getX() != n || textArea.getY() != n2) {
                     textArea.setBounds(n, n2, width, height);
@@ -1231,6 +1078,7 @@ public class GameSparker extends Applet implements Runnable
                             checkPoints.x[checkPoints.n] = Utils.getint("set", string, 1);
                             checkPoints.z[checkPoints.n] = Utils.getint("set", string, 2);
                             checkPoints.y[checkPoints.n] = 0;
+                            checkPoints.xz[checkPoints.n] = Utils.getint("set", string, 3);
                             checkPoints.typ[checkPoints.n] = 0;
                             if (string.indexOf(")pt") != -1) {
                                 checkPoints.typ[checkPoints.n] = -1;
@@ -1285,7 +1133,7 @@ public class GameSparker extends Applet implements Runnable
                     checkPoints.fx[checkPoints.fn] = Utils.getint("fix", string, 1);
                     checkPoints.fz[checkPoints.fn] = Utils.getint("fix", string, 2);
                     checkPoints.fy[checkPoints.fn] = Utils.getint("fix", string, 3);
-                    //checkPoints.fxz[checkPoints.fn] = Utils.getint("fix", string, 4);
+                    checkPoints.fxz[checkPoints.fn] = Utils.getint("fix", string, 4);
                     array[this.nob].elec = true;
                     if (Utils.getint("fix", string, 4) != 0) {
                         checkPoints.roted[checkPoints.fn] = true;
@@ -1452,10 +1300,10 @@ public class GameSparker extends Applet implements Runnable
             }
             xtGraphics.resetstat(checkPoints.stage);
             checkPoints.calprox();
-            for (int n9 = 0; n9 < xtGraphics.nplayers; ++n9) {
-                if (n9 >= 0 && n9 < 16 && array2[xtGraphics.sc[n9]] != null) {
-                	array[n9] = new ContO(array2[xtGraphics.sc[n9]], xtGraphics.xstart[n9], 250 - array2[xtGraphics.sc[n9]].grat, xtGraphics.zstart[n9], 0);
-                	array3[n9].reseto(xtGraphics.sc[n9], array[n9], checkPoints);
+            for (int i = 0; i < xtGraphics.nplayers; ++i) {
+                if (i >= 0 && i < 16 && array2[xtGraphics.sc[i]] != null) {
+                	array[i] = new ContO(array2[xtGraphics.sc[i]], xtGraphics.xstart[i], 250 - array2[xtGraphics.sc[i]].grat, xtGraphics.zstart[i], 0);
+                	array3[i].reseto(xtGraphics.sc[i], array[i], checkPoints);
                 }
             }
             if (xtGraphics.fase == 2) {
@@ -1475,7 +1323,7 @@ public class GameSparker extends Applet implements Runnable
                 xtGraphics.fase = 5;
             }
                 xtGraphics.asay = "Stage " + checkPoints.stage + ":  " + checkPoints.name + " ";
-            record.reset(array);
+            if (checkPoints.stage != -1) record.reset(array);
         if (xtGraphics.fase == 2) {
             xtGraphics.fase = 1;
         }

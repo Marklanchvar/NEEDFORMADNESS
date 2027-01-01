@@ -666,41 +666,52 @@ public class Plane implements Comparable<Plane>
 		
 		Utils.rot(this.x, this.y, Medium.scrnX, 0, Medium.xz, this.n);
 		boolean backfacing = false;
-		final int[] windingX = new int[this.n];
-		final int[] windingY = new int[this.n];
-		int n36 = 500;
-		for (int n37 = 0; n37 < this.n; ++n37) {
-			windingX[n37] = Utils.xs(this.x[n37], this.y[n37]);
-			windingY[n37] = Utils.ys(this.z[n37], this.y[n37]);
+		final float[] projectedX = new float[this.n];
+		final float[] projectedY = new float[this.n];
+		// Project each vertex once so the edge-pair comparison uses screen-space coordinates.
+		for (int vertexIndex = 0; vertexIndex < this.n; ++vertexIndex) {
+			projectedX[vertexIndex] = Utils.xs(this.x[vertexIndex], this.y[vertexIndex]);
+			projectedY[vertexIndex] = Utils.ys(this.z[vertexIndex], this.y[vertexIndex]);
 		}
-		int n38 = 0;
-		int n39 = 1;
+		int lowerScreenVertexIndex = 0;
+		int upperScreenVertexIndex = 1;
+		// Find the vertex pair with the smallest horizontal-minus-vertical separation.
+		float bestAxisDifference = 0;
 		for (int i = 0; i < this.n; ++i) {
 			for (int j = i; j < this.n; ++j) {
-				if (i != j && Math.abs(windingX[i] - windingX[j]) - Math.abs(windingY[i] - windingY[j]) < n36) {
-					n39 = i;
-					n38 = j;
-					n36 = Math.abs(windingX[i] - windingX[j]) - Math.abs(windingY[i] - windingY[j]);
+				if (i != j) {
+					final float axisDifference = Math.abs(projectedX[i] - projectedX[j])
+							- Math.abs(projectedY[i] - projectedY[j]);
+					if (axisDifference < bestAxisDifference) {
+						lowerScreenVertexIndex = j;
+						upperScreenVertexIndex = i;
+						bestAxisDifference = axisDifference;
+					}
 				}
 			}
 		}
-		if (windingY[n38] < windingY[n39]) {
-			final int n42 = n38;
-			n38 = n39;
-			n39 = n42;
+		// Keep the vertex with the larger projected Y (lower on screen) first.
+		if (projectedY[lowerScreenVertexIndex] < projectedY[upperScreenVertexIndex]) {
+			final int vertexIndex = lowerScreenVertexIndex;
+			lowerScreenVertexIndex = upperScreenVertexIndex;
+			upperScreenVertexIndex = vertexIndex;
 		}
-		if (this.spy(this.x[n38], this.y[n38]) > this.spy(this.x[n39], this.y[n39])) {
+		if (this.spy(this.x[lowerScreenVertexIndex], this.y[lowerScreenVertexIndex])
+				> this.spy(this.x[upperScreenVertexIndex], this.y[upperScreenVertexIndex])) {
 			backfacing = true;
-			int n43 = 0;
-			for (int n44 = 0; n44 < this.n; ++n44) {
-				if (this.y[n44] < 50 && this.z[n44] > Medium.scrnY) {
+			int verticesAtFirstDepth = 0;
+			for (int vertexIndex = 0; vertexIndex < this.n; ++vertexIndex) {
+				// A vertex above the top threshold and beyond screen depth cancels the result.
+				if (this.y[vertexIndex] < 50 && this.z[vertexIndex] > Medium.scrnY) {
 					backfacing = false;
 				}
-				else if (this.z[n44] == this.z[0]) {
-					++n43;
+				else if (this.z[vertexIndex] == this.z[0]) {
+					// Count vertices at the first vertex's depth for the all-equal-depth exception.
+					++verticesAtFirstDepth;
 				}
 			}
-			if (n43 == this.n && this.z[0] > Medium.scrnY) {
+			// A polygon entirely at one depth beyond the screen is not considered backfacing.
+			if (verticesAtFirstDepth == this.n && this.z[0] > Medium.scrnY) {
 				backfacing = false;
 			}
 		}
@@ -714,8 +725,8 @@ public class Plane implements Comparable<Plane>
 		int up = 0;
 		int down = 0;
 		for (int i = 0; i < this.n; ++i) {
-			polygon2DX[i] = Utils.xs(this.x[i], this.y[i]);
-			polygon2DY[i] = Utils.ys(this.z[i], this.y[i]);
+			polygon2DX[i] = (int) Utils.xs(this.x[i], this.y[i]);
+			polygon2DY[i] = (int) Utils.ys(this.z[i], this.y[i]);
 			if (polygon2DY[i] < Medium.ih || this.y[i] < Medium.nearZ) {
 				++up;
 			}
@@ -1084,8 +1095,8 @@ public class Plane implements Comparable<Plane>
 			Utils.rot(shadow3DZ, shadow3DY, Medium.scrnY, 0, Medium.zy, this.n);
 			int outOfBounds = 0;
 			for (int n31 = 0; n31 < this.n; ++n31) {
-				shadow2DX[n31] = Utils.xs(shadow3DX[n31], shadow3DY[n31]);
-				shadow2DY[n31] = Utils.ys(shadow3DZ[n31], shadow3DY[n31]);
+				shadow2DX[n31] = (int) Utils.xs(shadow3DX[n31], shadow3DY[n31]);
+				shadow2DY[n31] = (int) Utils.ys(shadow3DZ[n31], shadow3DY[n31]);
 				if (shadow2DY[n31] < Medium.ih || shadow3DY[n31] < Medium.nearZ) {
 					++outOfBounds;
 				}
@@ -1118,13 +1129,13 @@ public class Plane implements Comparable<Plane>
 	public float py(final float n, final float n2) {
 		return (n * n + n2 * n2);
 	}
-	
-	 @Override
-	    public int compareTo(Plane other) {
-	        return Float.compare(this.av, other.av);
-	    }
+
+	@Override
+	public int compareTo(Plane other) {
+		return Float.compare(this.av, other.av);
+	}
 }
-	
+
 class Vertex {
 	float[] vertX;
 	float[] vertY;

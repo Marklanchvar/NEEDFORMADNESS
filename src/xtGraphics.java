@@ -347,7 +347,7 @@ public class xtGraphics extends Panel implements Runnable
         this.stagbeat = 1;
         this.looped = 1;
         this.warning = 0;
-        this.nplayers = 8;
+        this.nplayers = 1;
         this.im = 0;
         this.osc = 10;
         this.minsl = 0;
@@ -2180,7 +2180,8 @@ public class xtGraphics extends Panel implements Runnable
         array[i].wxz = 0;
         }
 
-        this.m.around(array[menuCar], false);
+        //this.m.around(array[menuCar], false);
+        this.m.transaround(array[menuCar], array[menuCar], flipo % 20);
         
         this.m.d(this.rd);
         array[menuCar].d(this.rd);
@@ -2470,7 +2471,6 @@ public class xtGraphics extends Panel implements Runnable
     public void inishcarselect(final ContO[] array) {
     	this.intertrack[1].loadimod(false);
     	this.intertrack[1].play();
-        this.nplayers = 8;
         this.im = 0;
         this.xstart = new int[] { 0, -350, 350, -350, 350, -350, 350, 0 };
         this.zstart = new int[] { -380, -760, -760, 0, 0, 760, 760, 380 };
@@ -4519,8 +4519,8 @@ public class xtGraphics extends Panel implements Runnable
         }
         Utils.rot(arrowX, arrowZ, offsetX, offsetZ, this.ana, 7);
         for (int i = 0; i < 7; i++) {
-        	arrow2DX[i] = Utils.xs(arrowX[i], arrowZ[i]);
-        	arrow2DY[i] = Utils.ys(arrowY[i], arrowZ[i]);
+        	arrow2DX[i] = (int) Utils.xs(arrowX[i], arrowZ[i]);
+        	arrow2DY[i] = (int) Utils.ys(arrowY[i], arrowZ[i]);
         }
         final int abs = (int) Math.abs(this.ana);
         if (!b) {

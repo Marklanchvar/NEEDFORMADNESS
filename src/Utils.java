@@ -36,18 +36,18 @@ public class Utils
 
 	Medium m;
 	
-    public static int xs(final float f, float n5) {
+    public static float xs(final float f, float n5) {
         if (n5 < Medium.nearZ) {
             n5 = Medium.nearZ;
         }
-        return (int) ((n5 - Medium.focus_point) * (Medium.scrnX - f) / n5 + f);
+        return ((n5 - Medium.focus_point) * (Medium.scrnX - f) / n5 + f);
     }
     
-    public static int ys(final float n, float n2) {
+    public static float ys(final float n, float n2) {
         if (n2 < Medium.nearZ) {
             n2 = Medium.nearZ;
         }
-        return (int) ((n2 - Medium.focus_point) * (Medium.scrnY - n) / n2 + n);
+        return ((n2 - Medium.focus_point) * (Medium.scrnY - n) / n2 + n);
     }
     
     public static void rot(final float[] pointX, final float[] pointY, final float originX, final float originY, final float angle, final int count) {

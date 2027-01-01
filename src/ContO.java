@@ -7,7 +7,7 @@ import java.util.Random;
 import java.io.DataInputStream;
 import java.io.ByteArrayInputStream;
 
-public class ContO
+public class ContO implements Comparable<ContO>
 {
     Medium m;
     Trackers t;
@@ -85,7 +85,6 @@ public class ContO
     boolean errd;
     String err;
     float roofat;
-    int wh;
     float wrad;
     
     public ContO(final byte[] buf, final Medium m, final Trackers t) {
@@ -131,7 +130,6 @@ public class ContO
     	this.errd = false;
     	this.err = "";
     	this.roofat = 0;
-    	this.wh = 0;
     	this.m = m;
     	this.t = t;
     	this.p = new ArrayList<Plane>(210 + 160);
@@ -452,7 +450,6 @@ public class ContO
         this.errd = false;
         this.err = "";
         this.roofat = 0;
-        this.wh = 0;
         this.m = contO.m;
         this.t = contO.t;
         this.npl = contO.npl;
@@ -571,7 +568,6 @@ public class ContO
         this.disappearLine = 14;
         this.shadow = false;
         this.noline = false;
-        this.decor = false;
         this.grounded = 1.0f;
         this.grat = 0;
         this.keyx = new float[4];
@@ -597,7 +593,6 @@ public class ContO
         this.errd = false;
         this.err = "";
         this.roofat = 0;
-        this.wh = 0;
         this.m = m;
         this.t = t;
         this.x = x3;
@@ -612,7 +607,7 @@ public class ContO
         this.noline = true;
         this.shadow = false;
         this.grounded = 115.0f;
-        this.decor = true;
+        this.decor = false;
         this.npl = 5;
         this.p = new ArrayList<Plane>(5);
         final Random random = new Random((long)srz2);
@@ -807,33 +802,21 @@ public class ContO
                 }
                 this.t.zy[this.t.nt] = 0;
             }
-            final float[] x2 = this.t.x;
-            final int nt = this.t.nt;
-            x2[nt] += this.x;
-            final float[] z2 = this.t.z;
-            final int nt2 = this.t.nt;
-            z2[nt2] += this.z;
-            final float[] y2 = this.t.y;
-            final int nt3 = this.t.nt;
-            y2[nt3] += this.y;
+            this.t.x[this.t.nt] += this.x;
+            this.t.z[this.t.nt] += this.z;
+            this.t.y[this.t.nt] += this.y;
             for (int n27 = 0; n27 < 3; ++n27) {
                 this.t.c[this.t.nt][n27] = this.p.get(n23).oc[n27];
             }
             this.t.skd[this.t.nt] = 2;
             this.t.dam[this.t.nt] = 1;
             this.t.notwall[this.t.nt] = false;
-            this.t.decor[this.t.nt] = true;
-            final float[] rady = this.t.rady;
-            final int nt4 = this.t.nt;
-            rady[nt4] += 10;
-            final Trackers t2 = this.t;
-            ++t2.nt;
+            this.t.rady[this.t.nt] += 10;
+            ++this.t.nt;
         }
         this.t.y[this.t.nt] = 0;
         for (int n28 = 0; n28 < 8; ++n28) {
-            final float[] y3 = this.t.y;
-            final int nt5 = this.t.nt;
-            y3[nt5] += array5[n28];
+            this.t.y[this.t.nt] += array5[n28];
         }
         this.t.y[this.t.nt] /= 8;
         final float[] y4 = this.t.y;
@@ -852,7 +835,6 @@ public class ContO
         this.t.skd[this.t.nt] = 4;
         this.t.dam[this.t.nt] = 1;
         this.t.notwall[this.t.nt] = false;
-        this.t.decor[this.t.nt] = true;
         final Trackers t3 = this.t;
         ++t3.nt;
     }
@@ -866,11 +848,11 @@ public class ContO
         final float[] contZ = {this.z - Medium.z};
         Utils.rot(contX, contZ, Medium.scrnX, 0, Medium.xz, 1);
         Utils.rot(contY, contZ, Medium.scrnY, 0, Medium.zy, 1);
-        int left = Utils.xs(contX[0] + this.maxR * 2, contZ[0]);
-        int right = Utils.xs(contX[0] - this.maxR * 2, contZ[0]);
-        int up = Utils.ys(contY[0] + this.maxR, contZ[0]);
-        int down = Utils.ys(contY[0] - this.maxR, contZ[0]);
-        int apparentSize = Utils.xs(contX[0] + this.maxR, contZ[0]) - Utils.xs(contX[0] - this.maxR, contZ[0]);
+        float left = Utils.xs(contX[0] + this.maxR * 2, contZ[0]);
+        float right = Utils.xs(contX[0] - this.maxR * 2, contZ[0]);
+        float up = Utils.ys(contY[0] + this.maxR, contZ[0]);
+        float down = Utils.ys(contY[0] - this.maxR, contZ[0]);
+        float apparentSize = Utils.xs(contX[0] + this.maxR, contZ[0]) - Utils.xs(contX[0] - this.maxR, contZ[0]);
         if (left > Medium.iw && right < Medium.w && contZ[0] > -this.maxR && (contZ[0] < this.m.fade[this.disappearLine] + this.maxR || this.m.trk) && (apparentSize > this.disp || this.m.trk) && (!this.decor || !this.m.trk)) {
             if (this.shadow) {
                 if (!this.m.crs) {
@@ -1064,8 +1046,8 @@ public class ContO
         int n10 = 0;
         int n11 = 0;
         for (int n12 = 0; n12 < 4; ++n12) {
-            array[n12] = Utils.xs(array[n12], array3[n12]);
-            array2[n12] = Utils.ys(array2[n12], array3[n12]);
+            array[n12] = (int) Utils.xs(array[n12], array3[n12]);
+            array2[n12] = (int) Utils.ys(array2[n12], array3[n12]);
             if (array2[n12] < Medium.ih || array3[n12] < Medium.nearZ) {
                 ++n8;
             }
@@ -1173,22 +1155,22 @@ public class ContO
             final float n5 = ((this.x - Medium.x - Medium.scrnX) * Utils.sin(Medium.xz) + (this.z - Medium.z ) * Utils.cos(Medium.xz));
             final float n6 = Medium.scrnY + ((this.y - Medium.y - Medium.scrnY) * Utils.cos(Medium.zy) - (n5 ) * Utils.sin(Medium.zy));
             final float n7 = ((this.y - Medium.y - Medium.scrnY) * Utils.sin(Medium.zy) + (n5 ) * Utils.cos(Medium.zy));
-            array[0] = Utils.xs((int)(n4 - abs / .8F - this.m.random() * (abs / 2.4F)), n7);
-            array2[0] = Utils.ys((int)(n6 - abs2 / 1.92F - this.m.random() * (abs2 / 5.67F)), n7);
-            array[1] = Utils.xs((int)(n4 - abs / .8F - this.m.random() * (abs / 2.4F)), n7);
-            array2[1] = Utils.ys((int)(n6 + abs2 / 1.92F + this.m.random() * (abs2 / 5.67F)), n7);
-            array[2] = Utils.xs((int)(n4 - abs / 1.92F - this.m.random() * (abs / 5.67F)), n7);
-            array2[2] = Utils.ys((int)(n6 + abs2 / .8F + this.m.random() * (abs2 / 2.4F)), n7);
-            array[3] = Utils.xs((int)(n4 + abs / 1.92F + this.m.random() * (abs / 5.67F)), n7);
-            array2[3] = Utils.ys((int)(n6 + abs2 / .8F + this.m.random() * (abs2 / 2.4F)), n7);
-            array[4] = Utils.xs((int)(n4 + abs / .8F + this.m.random() * (abs / 2.4F)), n7);
-            array2[4] = Utils.ys((int)(n6 + abs2 / 1.92F + this.m.random() * (abs2 / 5.67F)), n7);
-            array[5] = Utils.xs((int)(n4 + abs / .8F + this.m.random() * (abs / 2.4F)), n7);
-            array2[5] = Utils.ys((int)(n6 - abs2 / 1.92F - this.m.random() * (abs2 / 5.67F)), n7);
-            array[6] = Utils.xs((int)(n4 + abs / 1.92F + this.m.random() * (abs / 5.67F)), n7);
-            array2[6] = Utils.ys((int)(n6 - abs2 / .8F - this.m.random() * (abs2 / 2.4F)), n7);
-            array[7] = Utils.xs((int)(n4 - abs / 1.92F - this.m.random() * (abs / 5.67F)), n7);
-            array2[7] = Utils.ys((int)(n6 - abs2 / .8F - this.m.random() * (abs2 / 2.4F)), n7);
+            array[0] = (int) Utils.xs((n4 - abs / .8F - this.m.random() * (abs / 2.4F)), n7);
+            array2[0] = (int) Utils.ys((n6 - abs2 / 1.92F - this.m.random() * (abs2 / 5.67F)), n7);
+            array[1] = (int) Utils.xs((n4 - abs / .8F - this.m.random() * (abs / 2.4F)), n7);
+            array2[1] = (int) Utils.ys((n6 + abs2 / 1.92F + this.m.random() * (abs2 / 5.67F)), n7);
+            array[2] = (int) Utils.xs((n4 - abs / 1.92F - this.m.random() * (abs / 5.67F)), n7);
+            array2[2] = (int) Utils.ys((n6 + abs2 / .8F + this.m.random() * (abs2 / 2.4F)), n7);
+            array[3] = (int) Utils.xs((n4 + abs / 1.92F + this.m.random() * (abs / 5.67F)), n7);
+            array2[3] = (int) Utils.ys((n6 + abs2 / .8F + this.m.random() * (abs2 / 2.4F)), n7);
+            array[4] = (int) Utils.xs((n4 + abs / .8F + this.m.random() * (abs / 2.4F)), n7);
+            array2[4] = (int) Utils.ys((n6 + abs2 / 1.92F + this.m.random() * (abs2 / 5.67F)), n7);
+            array[5] = (int) Utils.xs((n4 + abs / .8F + this.m.random() * (abs / 2.4F)), n7);
+            array2[5] = (int) Utils.ys((n6 - abs2 / 1.92F - this.m.random() * (abs2 / 5.67F)), n7);
+            array[6] = (int) Utils.xs((n4 + abs / 1.92F + this.m.random() * (abs / 5.67F)), n7);
+            array2[6] = (int) Utils.ys((n6 - abs2 / .8F - this.m.random() * (abs2 / 2.4F)), n7);
+            array[7] = (int) Utils.xs((n4 - abs / 1.92F - this.m.random() * (abs / 5.67F)), n7);
+            array2[7] = (int) Utils.ys((n6 - abs2 / .8F - this.m.random() * (abs2 / 2.4F)), n7);
             if (this.fcnt == 3) {
                 Utils.rot(array, array2, Utils.xs(n4, n7), Utils.ys(n6, n7), 22, 8);
             }
@@ -1227,22 +1209,22 @@ public class ContO
             }
             graphics2D.setColor(new Color(r2, g2, b2));
             graphics2D.fillPolygon(array, array2, 8);
-            array[0] = Utils.xs((int)(n4 - abs - this.m.random() * (abs / 4)), n7);
-            array2[0] = Utils.ys((int)(n6 - abs2 / 2.4 - this.m.random() * (abs2 / 9.6)), n7);
-            array[1] = Utils.xs((int)(n4 - abs - this.m.random() * (abs / 4)), n7);
-            array2[1] = Utils.ys((int)(n6 + abs2 / 2.4 + this.m.random() * (abs2 / 9.6)), n7);
-            array[2] = Utils.xs((int)(n4 - abs / 2.4 - this.m.random() * (abs / 9.6)), n7);
-            array2[2] = Utils.ys((int)(n6 + abs2 + this.m.random() * (abs2 / 4)), n7);
-            array[3] = Utils.xs((int)(n4 + abs / 2.4 + this.m.random() * (abs / 9.6)), n7);
-            array2[3] = Utils.ys((int)(n6 + abs2 + this.m.random() * (abs2 / 4)), n7);
-            array[4] = Utils.xs((int)(n4 + abs + this.m.random() * (abs / 4)), n7);
-            array2[4] = Utils.ys((int)(n6 + abs2 / 2.4 + this.m.random() * (abs2 / 9.6)), n7);
-            array[5] = Utils.xs((int)(n4 + abs + this.m.random() * (abs / 4)), n7);
-            array2[5] = Utils.ys((int)(n6 - abs2 / 2.4 - this.m.random() * (abs2 / 9.6)), n7);
-            array[6] = Utils.xs((int)(n4 + abs / 2.4 + this.m.random() * (abs / 9.6)), n7);
-            array2[6] = Utils.ys((int)(n6 - abs2 - this.m.random() * (abs2 / 4)), n7);
-            array[7] = Utils.xs((int)(n4 - abs / 2.4 - this.m.random() * (abs / 9.6)), n7);
-            array2[7] = Utils.ys((int)(n6 - abs2 - this.m.random() * (abs2 / 4)), n7);
+            array[0] = (int) Utils.xs((n4 - abs - this.m.random() * (abs / 4)), n7);
+            array2[0] = (int) Utils.ys((n6 - abs2 / 2.4F - this.m.random() * (abs2 / 9.6F)), n7);
+            array[1] = (int) Utils.xs((n4 - abs - this.m.random() * (abs / 4)), n7);
+            array2[1] = (int) Utils.ys((n6 + abs2 / 2.4F + this.m.random() * (abs2 / 9.6F)), n7);
+            array[2] = (int) Utils.xs((n4 - abs / 2.4F - this.m.random() * (abs / 9.6F)), n7);
+            array2[2] = (int) Utils.ys((n6 + abs2 + this.m.random() * (abs2 / 4)), n7);
+            array[3] = (int) Utils.xs((n4 + abs / 2.4F + this.m.random() * (abs / 9.6F)), n7);
+            array2[3] = (int) Utils.ys((n6 + abs2 + this.m.random() * (abs2 / 4)), n7);
+            array[4] = (int) Utils.xs((n4 + abs + this.m.random() * (abs / 4)), n7);
+            array2[4] = (int) Utils.ys((n6 + abs2 / 2.4F + this.m.random() * (abs2 / 9.6F)), n7);
+            array[5] = (int) Utils.xs((n4 + abs + this.m.random() * (abs / 4)), n7);
+            array2[5] = (int) Utils.ys((n6 - abs2 / 2.4F - this.m.random() * (abs2 / 9.6F)), n7);
+            array[6] = (int) Utils.xs((n4 + abs / 2.4F + this.m.random() * (abs / 9.6F)), n7);
+            array2[6] = (int) Utils.ys((n6 - abs2 - this.m.random() * (abs2 / 4)), n7);
+            array[7] = (int) Utils.xs((n4 - abs / 2.4F - this.m.random() * (abs / 9.6F)), n7);
+            array2[7] = (int) Utils.ys((n6 - abs2 - this.m.random() * (abs2 / 4)), n7);
             int r3 = (int)(213.0f + 213.0f * (this.m.snap[0] / 350.0f));
             if (r3 > 255) {
                 r3 = 255;
@@ -1322,8 +1304,8 @@ public class ContO
             final int[] array4 = new int[8];
             final int[] array5 = new int[8];
             for (int k = 0; k < 8; ++k) {
-                array4[k] = Utils.xs(electroX[k], electroZ[k]);
-                array5[k] = Utils.ys(electroY[k], electroZ[k]);
+                array4[k] = (int) Utils.xs(electroX[k], electroZ[k]);
+                array5[k] = (int) Utils.ys(electroY[k], electroZ[k]);
                 if (array5[k] < Medium.ih || electroZ[k] < Medium.nearZ) {
                     ++left;
                 }
@@ -1535,22 +1517,22 @@ public class ContO
             sz[n] += this.scz[n] / (this.stg[n] + 1);
             final int[] array2 = new int[8];
             final int[] array3 = new int[8];
-            array2[0] = Utils.xs((int)(n8 + this.smag[n][0] * 0.9238f * 1.5f), n11);
-            array3[0] = Utils.ys((int)(n10 + this.smag[n][0] * 0.3826f * 1.5f), n11);
-            array2[1] = Utils.xs((int)(n8 + this.smag[n][1] * 0.9238f * 1.5f), n11);
-            array3[1] = Utils.ys((int)(n10 - this.smag[n][1] * 0.3826f * 1.5f), n11);
-            array2[2] = Utils.xs((int)(n8 + this.smag[n][2] * 0.3826f), n11);
-            array3[2] = Utils.ys((int)(n10 - this.smag[n][2] * 0.9238f), n11);
-            array2[3] = Utils.xs((int)(n8 - this.smag[n][3] * 0.3826f), n11);
-            array3[3] = Utils.ys((int)(n10 - this.smag[n][3] * 0.9238f), n11);
-            array2[4] = Utils.xs((int)(n8 - this.smag[n][4] * 0.9238f * 1.5f), n11);
-            array3[4] = Utils.ys((int)(n10 - this.smag[n][4] * 0.3826f * 1.5f), n11);
-            array2[5] = Utils.xs((int)(n8 - this.smag[n][5] * 0.9238f * 1.5f), n11);
-            array3[5] = Utils.ys((int)(n10 + this.smag[n][5] * 0.3826f * 1.5f), n11);
-            array2[6] = Utils.xs((int)(n8 - this.smag[n][6] * 0.3826f * 1.7f), n11);
-            array3[6] = Utils.ys((int)(n10 + this.smag[n][6] * 0.9238f), n11);
-            array2[7] = Utils.xs((int)(n8 + this.smag[n][7] * 0.3826f * 1.7f), n11);
-            array3[7] = Utils.ys((int)(n10 + this.smag[n][7] * 0.9238f), n11);
+            array2[0] = (int) Utils.xs((n8 + this.smag[n][0] * 0.9238f * 1.5f), n11);
+            array3[0] = (int) Utils.ys((n10 + this.smag[n][0] * 0.3826f * 1.5f), n11);
+            array2[1] = (int) Utils.xs((n8 + this.smag[n][1] * 0.9238f * 1.5f), n11);
+            array3[1] = (int) Utils.ys((n10 - this.smag[n][1] * 0.3826f * 1.5f), n11);
+            array2[2] = (int) Utils.xs((n8 + this.smag[n][2] * 0.3826f), n11);
+            array3[2] = (int) Utils.ys((n10 - this.smag[n][2] * 0.9238f), n11);
+            array2[3] = (int) Utils.xs((n8 - this.smag[n][3] * 0.3826f), n11);
+            array3[3] = (int) Utils.ys((n10 - this.smag[n][3] * 0.9238f), n11);
+            array2[4] = (int) Utils.xs((n8 - this.smag[n][4] * 0.9238f * 1.5f), n11);
+            array3[4] = (int) Utils.ys((n10 - this.smag[n][4] * 0.3826f * 1.5f), n11);
+            array2[5] = (int) Utils.xs((n8 - this.smag[n][5] * 0.9238f * 1.5f), n11);
+            array3[5] = (int) Utils.ys((n10 + this.smag[n][5] * 0.3826f * 1.5f), n11);
+            array2[6] = (int) Utils.xs((n8 - this.smag[n][6] * 0.3826f * 1.7f), n11);
+            array3[6] = (int) Utils.ys((n10 + this.smag[n][6] * 0.9238f), n11);
+            array2[7] = (int) Utils.xs((n8 + this.smag[n][7] * 0.3826f * 1.7f), n11);
+            array3[7] = (int) Utils.ys((n10 + this.smag[n][7] * 0.9238f), n11);
             for (int n12 = 0; n12 < 7; ++n12) {
                 final float[] array4 = this.smag[n];
                 final int n13 = n12;
@@ -1712,10 +1694,10 @@ public class ContO
                 final float n15 = ((this.rx[j] - Medium.x - Medium.scrnX + this.vrx[j]) * Utils.sin(Medium.xz) + (this.rz[j] - Medium.z  + this.vrz[j]) * Utils.cos(Medium.xz));
                 final float n16 = Medium.scrnY + ((this.ry[j] - Medium.y - Medium.scrnY + this.vry[j]) * Utils.cos(Medium.zy) - (n15 ) * Utils.sin(Medium.zy));
                 final float n17 = ((this.ry[j] - Medium.y - Medium.scrnY + this.vry[j]) * Utils.sin(Medium.zy) + (n15 ) * Utils.cos(Medium.zy));
-                final int xs = Utils.xs(n10, n13);
-                final int ys = Utils.ys(n12, n13);
-                final int xs2 = Utils.xs(n14, n17);
-                final int ys2 = Utils.ys(n16, n17);
+                final int xs = (int) Utils.xs(n10, n13);
+                final int ys = (int) Utils.ys(n12, n13);
+                final int xs2 = (int) Utils.xs(n14, n17);
+                final int ys2 = (int) Utils.ys(n16, n17);
                 if (xs < Medium.iw && xs2 < Medium.iw) {
                     this.rtg[j] = 0;
                 }
@@ -1788,4 +1770,9 @@ public class ContO
     public int py(final int n, final int n2, final int n3, final int n4) {
         return (n - n2) * (n - n2) + (n3 - n4) * (n3 - n4);
     }
+    
+    @Override
+	public int compareTo(ContO other) {
+		return Float.compare(this.dist, other.dist);
+	}
 }
