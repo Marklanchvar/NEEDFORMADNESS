@@ -1135,10 +1135,3 @@ public class Plane implements Comparable<Plane>
 		return Float.compare(this.av, other.av);
 	}
 }
-
-class Vertex {
-	float[] vertX;
-	float[] vertY;
-	float[] vertZ;
-	int vertCnt;
-}

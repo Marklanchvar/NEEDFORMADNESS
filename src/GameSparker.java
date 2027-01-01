@@ -1277,7 +1277,7 @@ public class GameSparker extends Applet implements Runnable
             }
             dataInputStream.close();
             medium.newpolys(getint2, getint - getint2, getint4, getint3 - getint4, trackers, this.notb);
-            medium.newclouds(getint2, getint, getint4, getint3);
+            medium.newclouds();
             medium.newmountains(getint2, getint, getint4, getint3);
             medium.newstars();
             trackers.devidetrackers(getint2, getint - getint2, getint4, getint3 - getint4);

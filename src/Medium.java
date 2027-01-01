@@ -354,8 +354,7 @@ public class Medium
         }
         Medium.xz = -this.vxz - 90;
         if (-Medium.y - Medium.scrnY < 0) {}
-        //something
-        final float n = (float) Math.sqrt(((this.trz - Medium.z) * (this.trz - Medium.z) + (this.trx - Medium.x - Medium.scrnX) * (this.trx - Medium.x - Medium.scrnX)));
+        Math.sqrt(((this.trz - Medium.z) * (this.trz - Medium.z) + (this.trx - Medium.x - Medium.scrnX) * (this.trx - Medium.x - Medium.scrnX)));
         
         if (this.cpflik) {
             this.cpflik = false;
@@ -567,9 +566,9 @@ public class Medium
     }
     
     public void transaround(final ContO contO, final ContO contO2, final int n) {
-        final float camX = (contO.x * (20 - n) + contO2.x * n) * .05F;
-        final float camY = (contO.y * (20 - n) + contO2.y * n) * .05F;
-        final float camZ = (contO.z * (20 - n) + contO2.z * n) * .05F;
+        final float camX = (contO.x * (20 - n) + contO2.x * n) / 20F;
+        final float camY = (contO.y * (20 - n) + contO2.y * n) / 20F;
+        final float camZ = (contO.z * (20 - n) + contO2.z * n) / 20F;
         if (!this.vert) {
             this.adv += 2;
         }
@@ -979,7 +978,7 @@ public class Medium
         }
     }
     
-	public void newclouds(int n, int n2, int n3, int n4) {
+	public void newclouds() {
         this.clx = null;
         this.clz = null;
         this.cmx = null;
@@ -987,11 +986,7 @@ public class Medium
         this.clay = null;
         this.claz = null;
         this.clc = null;
-        n = n / 20 - 10000;
-        n2 = n2 / 20 + 10000;
-        n3 = n3 / 20 - 10000;
-        n4 = n4 / 20 + 10000;
-        this.noc = (n2 - n) * (n4 - n3) / 16666667;
+        this.noc = 40;
         this.clx = new float[this.noc];
         this.clz = new float[this.noc];
         this.cmx = new int[this.noc];
@@ -1000,8 +995,8 @@ public class Medium
         this.claz = new float[this.noc][3][12];
         this.clc = new int[this.noc][2][6][3];
         for (int i = 0; i < this.noc; ++i) {
-            this.clx[i] = (float)(n + (n2 - n) * Math.random());
-            this.clz[i] = (float)(n3 + (n4 - n3) * Math.random());
+            this.clx[i] = (float)(20000 * Math.random() - 10000);
+            this.clz[i] = (float)(20000 * Math.random() - 10000);
             final float n5 = (float)(.25F + Math.random() * 1.25F);
             final float n6 = (float)((200F + Math.random() * 700F) * n5);
             this.clax[i][0][0] = (n6 * .3826F);
@@ -1116,13 +1111,25 @@ public class Medium
     }
     
     public void drawclouds(final Graphics2D graphics2D) {
-    	float constant = 1F;
+        final float[] centerX = new float[1];
+        final float[] centerY = new float[1];
+        final float[] centerZ = new float[1];
         for (int i = 0; i < this.noc; ++i) {
-            final float n = Medium.scrnX + ((this.clx[i] - Medium.x * constant - Medium.scrnX) * Utils.cos(Medium.xz) - (this.clz[i] - Medium.z * constant) * Utils.sin(Medium.xz));
-            final float n2 = ((this.cldd[4] - Medium.y * constant - Medium.scrnY) * Utils.sin(Medium.zy) + (((this.clx[i] - Medium.x * constant - Medium.scrnX) * Utils.sin(Medium.xz) + (this.clz[i] - Medium.z * constant) * Utils.cos(Medium.xz))) * Utils.cos(Medium.zy));
+            final float cloudX = this.clx[i] - Medium.x / 2F;
+            final float cloudZ = this.clz[i] - Medium.z / 2F;
+            final float cloudY = this.cldd[4] - Medium.y / 2F;
+            final float relativeX = (float) (cloudX - Math.floor((cloudX + 10000) / 20000) * 20000);
+            final float relativeZ = (float) (cloudZ - Math.floor((cloudZ + 10000) / 20000) * 20000);
+            centerX[0] = relativeX;
+            centerY[0] = cloudY;
+            centerZ[0] = relativeZ;
+            Utils.rot(centerX, centerZ, Medium.scrnX, 0, Medium.xz, 1);
+            Utils.rot(centerY, centerZ, Medium.scrnY, 0, Medium.zy, 1);
+            final float n = centerX[0];
+            final float n2 = centerZ[0];
             final int xs = (int) Utils.xs(n + this.cmx[i], n2);
             final int xs2 = (int) Utils.xs(n - this.cmx[i], n2);
-            if (xs > 0 && xs2 < Medium.w && n2 > -this.cmx[i] && xs - xs2 > 1F / constant) {
+            if (xs > 0 && xs2 < Medium.w && n2 > -this.cmx[i] && xs - xs2 > 20) {
                 final float[][] array = new float[3][12];
                 final float[][] array2 = new float[3][12];
                 final float[][] array3 = new float[3][12];
@@ -1130,9 +1137,9 @@ public class Medium
                 final int[] array5 = new int[12];
                 for (int j = 0; j < 3; ++j) {
                     for (int k = 0; k < 12; ++k) {
-                        array[j][k] = this.clax[i][j][k] + this.clx[i] - Medium.x * constant;
-                        array3[j][k] = this.claz[i][j][k] + this.clz[i] - Medium.z * constant;
-                        array2[j][k] = this.clay[i][j][k] + this.cldd[4] - Medium.y * constant;
+                        array[j][k] = this.clax[i][j][k] + relativeX;
+                        array3[j][k] = this.claz[i][j][k] + relativeZ;
+                        array2[j][k] = this.clay[i][j][k] + cloudY;
                     }
                     Utils.rot(array[j], array3[j], Medium.scrnX, 0, Medium.xz, 12);
                     Utils.rot(array2[j], array3[j], Medium.scrnY, 0, Medium.zy, 12);
@@ -1401,14 +1408,14 @@ public class Medium
             float n10;
             int n11;
             if (random.nextFloat() > random.nextFloat()) {
-                n9 = (float)(0.2 + random.nextFloat() * .35);
-                n10 = (float)(0.2 + random.nextFloat() * .35);
+                n9 = (.2F + random.nextFloat() * .35F);
+                n10 = (.2F + random.nextFloat() * .35F);
                 this.nmv[i] = (int)(n9 * (24F + 16F * random.nextFloat()));
                 n11 = (int)(85F + 10F * random.nextFloat());
             }
             else {
-                n9 = (float)(0.3 + random.nextFloat() * 1.1);
-                n10 = (float)(0.2 + random.nextFloat() * .35);
+                n9 = (.3F + random.nextFloat() * 1.1F);
+                n10 = (.2F + random.nextFloat() * .35F);
                 this.nmv[i] = (int)(n9 * (12F + 8F * random.nextFloat()));
                 n11 = (int)(104F - 10F * random.nextFloat());
             }
@@ -1433,7 +1440,7 @@ public class Medium
                 this.mty[i][j + this.nmv[i]] = this.ground - 70;
                 this.mtz[i][j] = n6 + n7 + array[i];
                 this.mtz[i][j + this.nmv[i]] = n6 + n7 + array[i];
-                final float n12 = (float)(0.5 + random.nextFloat() * .5);
+                final float n12 = (float)(0.5 + random.nextFloat() * .5F);
                 this.mtc[i][j][0] = (int)(170F * n12 + 170F * n12 * (this.snap[0] * .01F));
                 if (this.mtc[i][j][0] > 255) {
                     this.mtc[i][j][0] = 255;
@@ -1523,7 +1530,7 @@ public class Medium
                     if (b) {
                         float n10 = n4 / 2500F + (8000F - this.fade[0]) / 1000F - 2F - (Math.abs(Medium.y) - 250F) / 5000F;
                         if (n10 > 0F && n10 < 10F) {
-                            if (n10 < 3.5) {
+                            if (n10 < 3.5F) {
                                 n10 = 3.5f;
                             }
                             graphics2D.setColor(new Color((int)((this.mtc[n][k][0] + this.cgrnd[0] + this.csky[0] * n10 + this.cfade[0] * n10) / (2F + n10 * 2F)), (int)((this.mtc[n][k][1] + this.cgrnd[1] + this.csky[1] * n10 + this.cfade[1] * n10) / (2F + n10 * 2F)), (int)((this.mtc[n][k][2] + this.cgrnd[2] + this.csky[2] * n10 + this.cfade[2] * n10) / (2F + n10 * 2F))));
@@ -1542,10 +1549,9 @@ public class Medium
         this.stc = null;
         this.bst = null;
         this.twn = null;
-        this.nst = 0;
+        this.nst = 40;
         if (this.lightson) {
             final Random random = new Random(this.mgen);
-            this.nst = 40;
             this.stx = new float[this.nst];
             this.sty = new float[this.nst];
             this.stz = new float[this.nst];

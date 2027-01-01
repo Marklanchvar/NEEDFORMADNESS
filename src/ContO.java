@@ -12,7 +12,6 @@ public class ContO implements Comparable<ContO>
     Medium m;
     Trackers t;
     ArrayList<Plane> p;
-    ArrayList<Vertex> v;
     int npl;
     float x;
     float y;
