@@ -218,7 +218,7 @@ public class GameSparker extends Applet implements Runnable
                 Medium.z = 0;
                 medium.trk = false;
                 medium.crs = false;
-                Medium.focus_point = 400;
+                Medium.focus_point = 800;
                 Medium.scrnX = 200;
                 Medium.scrnY = 300;
                 xt.maini(this.u[0], totalContOModels);
@@ -389,8 +389,7 @@ public class GameSparker extends Applet implements Runnable
                         this.rd.fillRect(0, 0, 800, 450);
                     }
                     if (xt.starcnt != 0) {
-                        final xtGraphics xtGraphics2 = xt;
-                        --xtGraphics2.starcnt;
+                        --xt.starcnt;
                     }
                 }
                 if (xt.starcnt < 38) {
@@ -724,9 +723,9 @@ public class GameSparker extends Applet implements Runnable
                 }
                 if (recorderCursor >= 0) {
                     if (xt.winner)
-                    	xt.fleximage2(this.offImage, recorderCursor);
-                    else
                     	xt.fleximage(this.offImage, recorderCursor);
+                    else
+                    	xt.fleximage2(this.offImage, recorderCursor);
                 }
                 if (++recorderCursor == 7) {
                     xt.fase = -5;

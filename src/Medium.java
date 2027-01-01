@@ -111,7 +111,7 @@ public class Medium
     
     public Medium() {
         Medium.focus_point = 400;
-        this.ground = 250;
+        this.ground = 0;
         this.skyline = -300;
         this.fade = new int[] { 3000, 4500, 6000, 7500, 9000, 10500, 12000, 13500, 15000, 16500, 18000, 19500, 21000, 22500, 24000, 25500 };
         this.cldd = new int[] { 210, 210, 210, 1, -1000 };
@@ -421,150 +421,6 @@ public class Medium
         Medium.zy += (rzy - Medium.zy) * .1F;
     }
     
-    public void getaround(final ContO contO) {
-        if (!this.vert) {
-            this.adv += 2;
-        }
-        else {
-            this.adv -= 2;
-        }
-        if (this.adv > 1700) {
-            this.vert = true;
-        }
-        if (this.adv < -500) {
-            this.vert = false;
-        }
-        if (contO.y - this.adv > 10) {
-            this.vert = false;
-        }
-        int amp = 500 + this.adv;
-        if (amp < 1000) {
-            amp = 1000;
-        }
-        final float y = contO.y - this.adv;
-        final float x = contO.x - (amp * Utils.sin(xz)) - Medium.scrnX;
-        final float z = contO.z - (amp * Utils.cos(-xz));
-        int n2 = 0;
-        if (Math.abs(y - Medium.y) > this.fvect) {
-            if (Medium.y < y) {
-                Medium.y += this.fvect;
-            }
-            else {
-                Medium.y -= this.fvect;
-            }
-        }
-        else {
-            Medium.y = y;
-            ++n2;
-        }
-        if (Math.abs(x - Medium.x) > this.fvect) {
-            if (Medium.x < x) {
-                Medium.x += this.fvect;
-            }
-            else {
-                Medium.x -= this.fvect;
-            }
-        }
-        else {
-            Medium.x = x;
-            ++n2;
-        }
-        if (Math.abs(z - Medium.z) > this.fvect) {
-            if (Medium.z < z) {
-                Medium.z += this.fvect;
-            }
-            else {
-                Medium.z -= this.fvect;
-            }
-        }
-        else {
-            Medium.z = z;
-            ++n2;
-        }
-        if (n2 == 3) {
-            this.fvect = 200;
-        }
-        else {
-            this.fvect += 2;
-        }
-        this.vxz += 2;
-        while (this.vxz > 360) {
-            this.vxz -= 360;
-        }
-        float i = -this.vxz + 90;
-        int n3 = 0;
-        if (contO.x - Medium.x - Medium.scrnX > 0) {
-            n3 = 180;
-        }
-        float j = (float) -(90 + n3 + Math.toDegrees(Math.atan((contO.z - Medium.z) / (contO.x - Medium.x - Medium.scrnX))));
-        float y2 = Medium.y;
-        int n4 = 0;
-        if (y2 > 0) {
-            y2 = 0;
-        }
-        if (contO.y - y2 - Medium.scrnY < 0) {
-            n4 = -180;
-        }
-        final float n5 = (float) Math.sqrt((contO.z - Medium.z) * (contO.z - Medium.z) + (contO.x - Medium.x - Medium.scrnX) * (contO.x - Medium.x - Medium.scrnX));
-        float n6 = 25;
-        if (n5 != 0) {
-            n6 = (float) (90 + n4 - Math.toDegrees(Math.atan(n5 / (contO.y - y2 - Medium.scrnY))));
-        }
-        while (i < 0) {
-            i += 360;
-        }
-        while (i > 360) {
-            i -= 360;
-        }
-        while (j < 0) {
-            j += 360;
-        }
-        while (j > 360) {
-            j -= 360;
-        }
-        if ((Math.abs(i - j) < 30 || Math.abs(i - j) > 330) && n2 == 3) {
-            if (Math.abs(i - Medium.xz) > 7 && Math.abs(i - Medium.xz) < 353) {
-                if (Math.abs(i - Medium.xz) > 180) {
-                    if (Medium.xz > i) {
-                        Medium.xz += 7;
-                    }
-                    else {
-                        Medium.xz -= 7;
-                    }
-                }
-                else if (Medium.xz < i) {
-                    Medium.xz += 7;
-                }
-                else {
-                    Medium.xz -= 7;
-                }
-            }
-            else {
-                Medium.xz = i;
-            }
-        }
-        else if (Math.abs(j - Medium.xz) > 6 && Math.abs(j - Medium.xz) < 354) {
-            if (Math.abs(j - Medium.xz) > 180) {
-                if (Medium.xz > j) {
-                    Medium.xz += 3;
-                }
-                else {
-                    Medium.xz -= 3;
-                }
-            }
-            else if (Medium.xz < j) {
-                Medium.xz += 3;
-            }
-            else {
-                Medium.xz -= 3;
-            }
-        }
-        else {
-            Medium.xz = j;
-        }
-        Medium.zy += (n6 - Medium.zy) / 10;
-    }
-    
     public void transaround(final ContO contO, final ContO contO2, final int n) {
         final float camX = (contO.x * (20 - n) + contO2.x * n) / 20F;
         final float camY = (contO.y * (20 - n) + contO2.y * n) / 20F;
@@ -581,7 +437,7 @@ public class Medium
         if (this.adv < -500) {
             this.vert = false;
         }
-        int amp = 500 + this.adv;
+        int amp = this.adv;
         if (amp < 1000) {
             amp = 1000;
         }
@@ -590,21 +446,22 @@ public class Medium
             this.vert = false;
         }
         Medium.xz = -this.vxz;
-        Medium.x = camX - (amp * Utils.cos(xz)) - Medium.scrnX;
-        Medium.z = camZ - (amp * Utils.sin(-xz));
+        Medium.x = camX - (amp * Utils.sin(xz)) - Medium.scrnX;
+        Medium.z = camZ - (amp * Utils.cos(-xz));
         
         this.vxz += 2;
         int xz180 = 0;
-        float camYcopy = Medium.y;
-        if (camYcopy > 0) {
-            camYcopy = 0;
+        float yCopy = Medium.y;
+        if (yCopy > 0) {
+            yCopy = 0;
         }
-        if (camY - camYcopy - Medium.scrnY < 0) {
+        if (camY - yCopy - Medium.scrnY < 0) {
             xz180 = -180;
         }
-        final float n7 = (float) (90 + xz180 - Math.toDegrees(Math.atan(Math.sqrt((camZ - Medium.z) * (camZ - Medium.z) + (camX - Medium.x - Medium.scrnX) * (camX - Medium.x - Medium.scrnX)) / (camY - camYcopy - Medium.scrnY))));
-        Medium.zy += (n7 - Medium.zy) * .1F;
+        final float rzy = 90 + xz180 - (float) Math.toDegrees(Math.atan(Math.sqrt((camZ - Medium.z) * (camZ - Medium.z) + (camX - Medium.x - Medium.scrnX) * (camX - Medium.x - Medium.scrnX)) / (camY - yCopy - Medium.scrnY)));
+        Medium.zy += (rzy - Medium.zy) * .1F;
     }
+    
     
     public void follow(final ContO contO, float n, final int n2, int view) {
         float[] dist = {500, 250, 1000};
@@ -648,91 +505,6 @@ public class Medium
         Medium.x = contO.x - Medium.scrnX + amp * Utils.sin(n);
         Medium.z = contO.z - amp * Utils.cos(n);
         Medium.y = contO.y - Medium.scrnY - amp * Utils.sin(20);
-    }
-    
-    public void getfollow(final ContO contO, float cxz, final int n2) {
-        Medium.zy = 10;
-        int n3 = 2 + Math.abs(this.bcxz) / 4;
-        if (n3 > 20) {
-            n3 = 20;
-        }
-        if (n2 != 0) {
-            if (n2 == 1) {
-                if (this.bcxz < 180) {
-                    this.bcxz += n3;
-                }
-                if (this.bcxz > 180) {
-                    this.bcxz = 180;
-                }
-            }
-            if (n2 == -1) {
-                if (this.bcxz > -180) {
-                    this.bcxz -= n3;
-                }
-                if (this.bcxz < -180) {
-                    this.bcxz = -180;
-                }
-            }
-        }
-        else if (Math.abs(this.bcxz) > n3) {
-            if (this.bcxz > 0) {
-                this.bcxz -= n3;
-            }
-            else {
-                this.bcxz += n3;
-            }
-        }
-        else if (this.bcxz != 0) {
-            this.bcxz = 0;
-        }
-        cxz += this.bcxz;
-        Medium.xz = -cxz;
-        final float x = contO.x - Medium.scrnX + (-(contO.z - 800 - contO.z) * Utils.sin(cxz));
-        final float z = contO.z + ((contO.z - 800 - contO.z) * Utils.cos(cxz));
-        final float y = contO.y - 250 - Medium.scrnY;
-        int n4 = 0;
-        if (Math.abs(y - Medium.y) > this.fvect) {
-            if (Medium.y < y) {
-                Medium.y += this.fvect;
-            }
-            else {
-                Medium.y -= this.fvect;
-            }
-        }
-        else {
-            Medium.y = y;
-            ++n4;
-        }
-        if (Math.abs(x - Medium.x) > this.fvect) {
-            if (Medium.x < x) {
-                Medium.x += this.fvect;
-            }
-            else {
-                Medium.x -= this.fvect;
-            }
-        }
-        else {
-            Medium.x = x;
-            ++n4;
-        }
-        if (Math.abs(z - Medium.z) > this.fvect) {
-            if (Medium.z < z) {
-                Medium.z += this.fvect;
-            }
-            else {
-                Medium.z -= this.fvect;
-            }
-        }
-        else {
-            Medium.z = z;
-            ++n4;
-        }
-        if (n4 == 3) {
-            this.fvect = 200;
-        }
-        else {
-            this.fvect += 2;
-        }
     }
     
     public void newpolys(final int n, final int n2, final int n3, final int n4, final Trackers trackers, final int n5) {
@@ -826,7 +598,7 @@ public class Medium
         }
     }
     
-    public void groundpolys(final Graphics2D graphics2D) {
+    public void drawgroundpolys(final Graphics2D graphics2D) {
         int n =  (int) ((Medium.x - this.sgpx) / 1200 - 12);
         if (n < 0) {
             n = 0;
@@ -1115,9 +887,9 @@ public class Medium
         final float[] centerY = new float[1];
         final float[] centerZ = new float[1];
         for (int i = 0; i < this.noc; ++i) {
-            final float cloudX = this.clx[i] - Medium.x / 2F;
-            final float cloudZ = this.clz[i] - Medium.z / 2F;
-            final float cloudY = this.cldd[4] - Medium.y / 2F;
+            final float cloudX = this.clx[i] - Medium.x / 20F;
+            final float cloudZ = this.clz[i] - Medium.z / 20F;
+            final float cloudY = this.cldd[4] - Medium.y / 20F;
             final float relativeX = (float) (cloudX - Math.floor((cloudX + 10000) / 20000) * 20000);
             final float relativeZ = (float) (cloudZ - Math.floor((cloudZ + 10000) / 20000) * 20000);
             centerX[0] = relativeX;
@@ -1616,7 +1388,6 @@ public class Medium
     	}
     	Utils.rot(starX, starZ, Medium.scrnX, 0, Medium.xz, this.nst);
     	Utils.rot(starY, starZ, Medium.scrnY, 0, Medium.zy, this.nst);
-    	graphics2D.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
         for (int i = 0; i < this.nst; ++i) {
             final int xs = (int) Utils.xs(starX[i], starZ[i]);
             final int ys = (int) Utils.ys(starY[i], starZ[i]);
@@ -1664,8 +1435,7 @@ public class Medium
                 graphics2D.setColor(new Color(this.stc[i][0][0], this.stc[i][0][1], this.stc[i][0][2]));
                 graphics2D.fillOval(xs, ys, 1 + n10, 1 + n10);
             }
-        }
-        graphics2D.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_OFF);
+        };
     }
     
     public void d(final Graphics2D graphics2D) {
@@ -1879,7 +1649,7 @@ public class Medium
             this.drawmountains(graphics2D);
             this.drawclouds(graphics2D);
         
-        this.groundpolys(graphics2D);
+        this.drawgroundpolys(graphics2D);
         if (this.noelec != 0) {
             --this.noelec;
         }
@@ -1900,16 +1670,16 @@ public class Medium
         }
     }
     
-    public void setsnap(final int n, final int n2, final int n3) {
-        this.snap[0] = n;
-        this.snap[1] = n2;
-        this.snap[2] = n3;
+    public void setsnap(final int sunR, final int sunG, final int sunB) {
+        this.snap[0] = sunR;
+        this.snap[1] = sunG;
+        this.snap[2] = sunB;
     }
     
-    public void setsky(final int n, final int n2, final int n3) {
-        this.osky[0] = n;
-        this.osky[1] = n2;
-        this.osky[2] = n3;
+    public void setsky(final int skyR, final int skyG, final int skyB) {
+        this.osky[0] = skyR;
+        this.osky[1] = skyG;
+        this.osky[2] = skyB;
         for (int i = 0; i < 3; ++i) {
             this.clds[i] = (this.osky[i] * this.cldd[3] + this.cldd[i]) / (this.cldd[3] + 1);
             this.clds[i] += (this.clds[i] * (this.snap[i] * .01F));
@@ -1920,21 +1690,21 @@ public class Medium
                 this.clds[i] = 0;
             }
         }
-        this.csky[0] = (int)(n + n * (this.snap[0] * .01F));
+        this.csky[0] = (int)(skyR + skyR * (this.snap[0] * .01F));
         if (this.csky[0] > 255) {
             this.csky[0] = 255;
         }
         if (this.csky[0] < 0) {
             this.csky[0] = 0;
         }
-        this.csky[1] = (int)(n2 + n2 * (this.snap[1] * .01F));
+        this.csky[1] = (int)(skyG + skyG * (this.snap[1] * .01F));
         if (this.csky[1] > 255) {
             this.csky[1] = 255;
         }
         if (this.csky[1] < 0) {
             this.csky[1] = 0;
         }
-        this.csky[2] = (int)(n3 + n3 * (this.snap[2] * .01F));
+        this.csky[2] = (int)(skyB + skyB * (this.snap[2] * .01F));
         if (this.csky[2] > 255) {
             this.csky[2] = 255;
         }
@@ -1951,24 +1721,24 @@ public class Medium
         }
     }
     
-    public void setcloads(final int n, final int n2, final int n3, int n4, int n5) {
-        if (n4 < 0) {
-            n4 = 0;
+    public void setcloads(final int cloudR, final int cloudG, final int cloudB, int cloudBlend, int cloudHeight) {
+        if (cloudBlend < 0) {
+            cloudBlend = 0;
         }
-        if (n4 > 10) {
-            n4 = 10;
+        if (cloudBlend > 10) {
+            cloudBlend = 10;
         }
-        if (n5 < -1500) {
-            n5 = -1500;
+        if (cloudHeight < -1500) {
+            cloudHeight = -1500;
         }
-        if (n5 > -500) {
-            n5 = -500;
+        if (cloudHeight > -500) {
+            cloudHeight = -500;
         }
-        this.cldd[0] = n;
-        this.cldd[1] = n2;
-        this.cldd[2] = n3;
-        this.cldd[3] = n4;
-        this.cldd[4] = n5;
+        this.cldd[0] = cloudR;
+        this.cldd[1] = cloudG;
+        this.cldd[2] = cloudB;
+        this.cldd[3] = cloudBlend;
+        this.cldd[4] = cloudHeight;
         for (int i = 0; i < 3; ++i) {
             this.clds[i] = (this.osky[i] * this.cldd[3] + this.cldd[i]) / (this.cldd[3] + 1);
             this.clds[i] += (this.clds[i] * (this.snap[i] * .01F));
@@ -1981,10 +1751,10 @@ public class Medium
         }
     }
     
-    public void setgrnd(final int n, final int n2, final int n3) {
-        this.ogrnd[0] = n;
-        this.ogrnd[1] = n2;
-        this.ogrnd[2] = n3;
+    public void setgrnd(final int grndR, final int grndG, final int grndB) {
+        this.ogrnd[0] = grndR;
+        this.ogrnd[1] = grndG;
+        this.ogrnd[2] = grndB;
         for (int i = 0; i < 3; ++i) {
             this.cpol[i] = (this.ogrnd[i] * this.texture[3] + this.texture[i]) / (1 + this.texture[3]);
             this.cpol[i] += (this.cpol[i] * (this.snap[i] * .01F));
@@ -1995,21 +1765,21 @@ public class Medium
                 this.cpol[i] = 0;
             }
         }
-        this.cgrnd[0] = (int)(n + n * (this.snap[0] * .01F));
+        this.cgrnd[0] = (int)(grndR + grndR * (this.snap[0] * .01F));
         if (this.cgrnd[0] > 255) {
             this.cgrnd[0] = 255;
         }
         if (this.cgrnd[0] < 0) {
             this.cgrnd[0] = 0;
         }
-        this.cgrnd[1] = (int)(n2 + n2 * (this.snap[1] * .01F));
+        this.cgrnd[1] = (int)(grndG + grndG * (this.snap[1] * .01F));
         if (this.cgrnd[1] > 255) {
             this.cgrnd[1] = 255;
         }
         if (this.cgrnd[1] < 0) {
             this.cgrnd[1] = 0;
         }
-        this.cgrnd[2] = (int)(n3 + n3 * (this.snap[2] * .01F));
+        this.cgrnd[2] = (int)(grndB + grndB * (this.snap[2] * .01F));
         if (this.cgrnd[2] > 255) {
             this.cgrnd[2] = 255;
         }
@@ -2021,35 +1791,35 @@ public class Medium
         }
     }
     
-    public void setexture(int n, int n2, int n3, int n4) {
-        if (n4 < 20) {
-            n4 = 20;
+    public void setexture(int textureR, int textureG, int textureB, int blend) {
+        if (blend < 20) {
+            blend = 20;
         }
-        if (n4 > 60) {
-            n4 = 60;
+        if (blend > 60) {
+            blend = 60;
         }
-        this.texture[0] = n;
-        this.texture[1] = n2;
-        this.texture[2] = n3;
-        this.texture[3] = n4;
-        n = (this.ogrnd[0] * n4 + n) / (1 + n4);
-        n2 = (this.ogrnd[1] * n4 + n2) / (1 + n4);
-        n3 = (this.ogrnd[2] * n4 + n3) / (1 + n4);
-        this.cpol[0] = (int) (n + n * (this.snap[0] * .01F));
+        this.texture[0] = textureR;
+        this.texture[1] = textureG;
+        this.texture[2] = textureB;
+        this.texture[3] = blend;
+        textureR = (this.ogrnd[0] * blend + textureR) / (1 + blend);
+        textureG = (this.ogrnd[1] * blend + textureG) / (1 + blend);
+        textureB = (this.ogrnd[2] * blend + textureB) / (1 + blend);
+        this.cpol[0] = (int) (textureR + textureR * (this.snap[0] * .01F));
         if (this.cpol[0] > 255) {
             this.cpol[0] = 255;
         }
         if (this.cpol[0] < 0) {
             this.cpol[0] = 0;
         }
-        this.cpol[1] = (int)(n2 + n2 * (this.snap[1] * .01F));
+        this.cpol[1] = (int)(textureG + textureG * (this.snap[1] * .01F));
         if (this.cpol[1] > 255) {
             this.cpol[1] = 255;
         }
         if (this.cpol[1] < 0) {
             this.cpol[1] = 0;
         }
-        this.cpol[2] = (int)(n3 + n3 * (this.snap[2] * .01F));
+        this.cpol[2] = (int)(textureB + textureB * (this.snap[2] * .01F));
         if (this.cpol[2] > 255) {
             this.cpol[2] = 255;
         }
@@ -2061,22 +1831,22 @@ public class Medium
         }
     }
     
-    public void setpolys(final int n, final int n2, final int n3) {
-        this.cpol[0] = (int)(n + n * (this.snap[0] * .01F));
+    public void setpolys(final int polyR, final int polyG, final int polyB) {
+        this.cpol[0] = (int)(polyR + polyR * (this.snap[0] * .01F));
         if (this.cpol[0] > 255) {
             this.cpol[0] = 255;
         }
         if (this.cpol[0] < 0) {
             this.cpol[0] = 0;
         }
-        this.cpol[1] = (int)(n2 + n2 * (this.snap[1] * .01F));
+        this.cpol[1] = (int)(polyG + polyG * (this.snap[1] * .01F));
         if (this.cpol[1] > 255) {
             this.cpol[1] = 255;
         }
         if (this.cpol[1] < 0) {
             this.cpol[1] = 0;
         }
-        this.cpol[2] = (int)(n3 + n3 * (this.snap[2] * .01F));
+        this.cpol[2] = (int)(polyB + polyB * (this.snap[2] * .01F));
         if (this.cpol[2] > 255) {
             this.cpol[2] = 255;
         }
@@ -2088,22 +1858,22 @@ public class Medium
         }
     }
     
-    public void setfade(final int n, final int n2, final int n3) {
-        this.cfade[0] = (int)(n + n * (this.snap[0] * .01F));
+    public void setfade(final int fadeR, final int fadeG, final int fadeB) {
+        this.cfade[0] = (int)(fadeR + fadeR * (this.snap[0] * .01F));
         if (this.cfade[0] > 255) {
             this.cfade[0] = 255;
         }
         if (this.cfade[0] < 0) {
             this.cfade[0] = 0;
         }
-        this.cfade[1] = (int)(n2 + n2 * (this.snap[1] * .01F));
+        this.cfade[1] = (int)(fadeG + fadeG * (this.snap[1] * .01F));
         if (this.cfade[1] > 255) {
             this.cfade[1] = 255;
         }
         if (this.cfade[1] < 0) {
             this.cfade[1] = 0;
         }
-        this.cfade[2] = (int)(n3 + n3 * (this.snap[2] * .01F));
+        this.cfade[2] = (int)(fadeB + fadeB * (this.snap[2] * .01F));
         if (this.cfade[2] > 255) {
             this.cfade[2] = 255;
         }

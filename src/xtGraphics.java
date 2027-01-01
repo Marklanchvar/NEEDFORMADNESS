@@ -288,8 +288,8 @@ public class xtGraphics extends Panel implements Runnable
     String[] lcmsg;
     int flkat;
     int movly;
-    int gxdu;
-    int gydu;
+    float gxdu;
+    float gydu;
     int playhi;
     int mouson;
     boolean noclass;
@@ -324,8 +324,8 @@ public class xtGraphics extends Panel implements Runnable
 	Image logomadnes2;
 	int menuCar;
 	int changeCar;
-	int xdu;
-	int ydu;
+	float xdu;
+	float ydu;
 	boolean grabable;
 	float carrot;
 	float[] proba;
@@ -2180,8 +2180,7 @@ public class xtGraphics extends Panel implements Runnable
         array[i].wxz = 0;
         }
 
-        //this.m.around(array[menuCar], false);
-        this.m.transaround(array[menuCar], array[menuCar], flipo % 20);
+        this.m.around(array[menuCar], false);
         
         this.m.d(this.rd);
         array[menuCar].d(this.rd);
@@ -2257,8 +2256,8 @@ public class xtGraphics extends Panel implements Runnable
 
 	private void dudeMove() {
 		int dudeAlert = 0;
-		if (this.overon(this.xdu,
-				this.ydu,
+		if (this.overon((int) this.xdu,
+				(int) this.ydu,
 				this.dude[0].getWidth(null),
 				this.dude[0].getHeight(null), app.xm, app.ym)) {
 			dudeAlert = 1;
@@ -2271,12 +2270,12 @@ public class xtGraphics extends Panel implements Runnable
 		 ++this.flipo;
 	        if (this.flipo > this.flkat + 36) {
 	            this.flipo = 1;
-	            this.flkat = (int)(60.0 + 140.0 * Math.random());
+	            this.flkat = (int)(60F+ 140F* Math.random());
 	        }
 	        if (this.movly <= 10) {
 	            if (this.movly == 10 || this.movly == 8 || this.movly == 6 || this.movly == 4 || this.movly == 2) {
-	                this.gxdu = (int)((800 - this.dude[0].getWidth(null)) * Math.random());
-	                this.gydu = (int)((450 - this.dude[0].getHeight(null)) * Math.random());
+	                this.gxdu = (800 - this.dude[0].getWidth(null)) * (float) Math.random();
+	                this.gydu = (450 - this.dude[0].getHeight(null)) * (float) Math.random();
 	                if (this.movly == 2) {
 	                    this.gxdu = -14;
 	                    this.gydu = 283;
@@ -2285,26 +2284,13 @@ public class xtGraphics extends Panel implements Runnable
 	            }
 	            this.xdu += (this.gxdu - this.xdu) / 15;
 	            this.ydu += (this.gydu - this.ydu) / 15;
+            	dudeAlert = 0;
 	            if (this.movly != 1) {
-	            	dudeAlert = 0;
 	                if (this.pys(this.xdu, this.gxdu, this.ydu, this.gydu) < 20F) {
 	                    --this.movly;
 	                }
 	            }
 	            else {
-	            	dudeAlert = 0;
-	                if (this.xdu > this.gxdu) {
-	                    --this.xdu;
-	                }
-	                else {
-	                    ++this.xdu;
-	                }
-	                if (this.ydu > this.gydu) {
-	                    --this.ydu;
-	                }
-	                else {
-	                    ++this.ydu;
-	                }
 	                if (this.pys(this.xdu, this.gxdu, this.ydu, this.gydu) < 2F) {
 	                    --this.movly;
 	                }
@@ -2313,7 +2299,7 @@ public class xtGraphics extends Panel implements Runnable
 	            	grabable = true;
 	                this.xdu = -14;
 	                this.ydu = 283;
-	                this.movly = (int)(100.0 + 100.0 * Math.random());
+	                this.movly = (int)(100F+ 100F* Math.random());
 	            }
 	        }
 	        else if (this.flipo >= this.movly) {
@@ -2322,7 +2308,7 @@ public class xtGraphics extends Panel implements Runnable
             	dudeAlert = 0;
 	        }
         if (!grabable || !(this.xdu == -14 && this.ydu == 283)) {
-				this.rd.drawImage(this.dude[dudeAlert], this.xdu, this.ydu, null);
+				this.rd.drawImage(this.dude[dudeAlert], (int) this.xdu, (int) this.ydu, null);
 	        } else {
 	        	this.rd.drawImage(this.peek, 0, 275, null);
 	        }
@@ -3871,7 +3857,9 @@ public class xtGraphics extends Panel implements Runnable
                         this.duds = 2;
                     }
                     if (this.dudo != -1) {
+                    	this.rd.setComposite(AlphaComposite.getInstance(3, .25f));
                         this.rd.drawImage(this.dude[this.duds], this.dudo, 0, null);
+                        this.rd.setComposite(AlphaComposite.getInstance(3));
                     }
                     if (this.gocnt != 0) {
                         this.rd.drawImage(this.cntdn[this.gocnt], 385, 50, null);
@@ -5088,7 +5076,7 @@ public class xtGraphics extends Panel implements Runnable
     }
     
     public void scrape(final float scx, final float scy, final float scz) {
-        if (this.bfscrape == 0 && Math.sqrt(scx * scx + scy * scy + scz * scz) / 10.0 > 10.0) {
+        if (this.bfscrape == 0 && Math.sqrt(scx * scx + scy * scy + scz * scz) / 10F> 10.0) {
             int n4 = 0;
             if (this.m.random() > this.m.random()) {
                 n4 = 1;
@@ -5119,7 +5107,7 @@ public class xtGraphics extends Panel implements Runnable
     }
     
     public void gscrape(final float scx, final float scy, final float scz) {
-        if ((this.bfsc1 == 0 || this.bfsc2 == 0) && Math.sqrt(scx * scx + scy * scy + scz * scz) / 10.0 > 15.0) {
+        if ((this.bfsc1 == 0 || this.bfsc2 == 0) && Math.sqrt(scx * scx + scy * scy + scz * scz) / 10F> 15.0) {
             if (this.bfsc1 == 0) {
                 if (!this.mutes) {
                     this.scrape[2].stop();
@@ -5171,7 +5159,7 @@ public class xtGraphics extends Panel implements Runnable
         return (f - g) * (f - g) + (h - i) * (h - i);
     }
     
-    public float pys(final int n, final int n2, final int n3, final int n4) {
+    public float pys(final float n, final float n2, final float n3, final float n4) {
         return (float)Math.sqrt((n - n2) * (n - n2) + (n3 - n4) * (n3 - n4));
     }
     
